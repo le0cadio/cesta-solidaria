@@ -19,12 +19,23 @@ Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thin
 
 ## Objetivos
 
-Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. 
+Desenvolver uma aplicação web que conecte doadores de alimentos não perecíveis — como mercados, atacadistas, estabelecimentos do setor alimentício, pessoas físicas e eventos solidários — às instituições beneficiárias, incluindo ONGs, igrejas e demais projetos filantrópicos aptos a receber e distribuir cestas básicas. A plataforma permitirá o cadastro, gerenciamento e acompanhamento das doações, otimizando a redistribuição de alimentos e contribuindo para o combate à fome de forma mais eficiente e organizada. 
 
-Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
- 
-> **Links Úteis**:
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
+Objetivos Específicos 
+
+- Criar uma plataforma web intuitiva onde doadores possam registrar doações de alimentos não perecíveis, permitindo que instituições visualizem e solicitem as doações disponíveis. 
+
+- Desenvolver um sistema de categorização e filtragem que possibilite a busca de doações por localização e disponibilidade. 
+
+- Permitir que as empresas e pessoas físicas façam doações tanto na forma de cestas básicas prontas quanto na doação de itens avulsos que façam parte da composição de uma cesta básica, para que as instituições beneficiárias possam montar as cestas conforme suas necessidades. 
+
+- Implementar notificações automatizadas para informar instituições cadastradas sobre novas doações disponíveis na região, otimizando a redistribuição dos alimentos. 
+
+- Garantir a rastreabilidade das doações por meio de um histórico detalhado, permitindo que doadores e instituições acompanhem o impacto das suas contribuições. 
+
+- Gerar relatórios de impacto, fornecendo dados sobre a quantidade de alimentos doados, número de cestas básicas formadas e distribuídas, e estatísticas relevantes para o acompanhamento da iniciativa. 
+
+A plataforma visa aliar tecnologia e impacto social, oferecendo uma solução eficiente e abrangente para conectar doadores e instituições, reduzindo desperdícios e promovendo uma distribuição organizada e acessível de alimentos não perecíveis para quem mais precisa. 
 
 ## Justificativa
 
