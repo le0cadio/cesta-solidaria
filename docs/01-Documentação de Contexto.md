@@ -1,6 +1,9 @@
 # Introdução
 
-Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
+Em 2022, foi registrado o desperdício a nível global de aproximadamente 1,05 bilhão de toneladas de alimentos nos setores de varejo, serviços de alimentação e doméstico combinados. O Brasil tem estimativas que variam de 23 milhões a 82,1 milhões de toneladas de alimentos desperdiçados por ano (UNITED NATIONS ENVIRONMENT PROGRAMME, 2024). Enquanto uma quantidade de comida imensa está sendo desperdiçada, o cenário mundial de desnutrição e insegurança alimentar é preocupante. Em 2023, foi estimado que 9,1% da população mundial (733 milhões de pessoas) se encontrava em um estado de desnutrição. Além disso, 28,9% (2,33 bilhões) estava em uma situação de insegurança alimentar de moderada a severa, sem acesso regular a comida adequada. O Brasil encontra-se em um cenário melhor do que o mundial, com uma média de 3,9% (8,4 milhões) da população brasileira em estado de desnutrição no período de 2021 a 2023. Apesar disso, 18,4% (39,7 milhões) da população do país ainda se encontrava em estado de insegurança alimentar moderada a grave no mesmo período (FOOD AND AGRICULTURE ORGANIZATION OF THE UNITED NATIONS <i>et al</i>, 2024).
+
+O cenário de desperdício de alimentos e de insegurança alimentar e desnutrição impacta diretamente o bem-estar da população global e são abordados em dois dos Objetivos de Desenvolvimento Sustentável (ODS) propostos pela Organização das Nações Unidas (ONU) para 2030: “Fome Zero e Agricultura Sustentável” (ODS 2) e “Consumo e Produção Responsáveis” (ODS 12). Nesse contexto, as ONGs e Bancos de Alimentos realizam um papel essencial na redistribuição de alimentos que seriam desperdiçados para pessoas em situação de insegurança alimentar. Diante disso, o objetivo do projeto é desenvolver uma aplicação que faça conexão entre empresas e pessoas físicas que queiram doar alimentos não perecíveis e cestas básicas completas a ONGs e outras instituições solidárias que redistribuam essas doações a pessoas que precisam.
+
 
 ## Problema
 Nesse momento você deve apresentar o problema que a sua aplicação deve  resolver. No entanto, não é a hora de comentar sobre a aplicação.
@@ -25,12 +28,11 @@ Apresente também alguns (pelo menos 2) objetivos específicos dependendo de ond
 
 ## Justificativa
 
-Descreva a importância ou a motivação para trabalhar com esta aplicação que você escolheu. Indique as razões pelas quais você escolheu seus objetivos específicos ou as razões para aprofundar em certos aspectos do software.
+Apesar da proposta do ODS 2 e ODS 12, ainda são registradas quantidades imensas de desperdício de alimentos e de pessoas em situação de desnutrição e insegurança alimentar. Nesse contexto, os bancos de alimentos e ONGs oferecem serviços de captação e distribuição gratuita de alimentos doados pelos setores público e privado para pessoas em situações de vulnerabilidade e insegurança alimentar. A modalidade convencional conta com estrutura física para realização de triagem, armazenamento e distribuição dos alimentos, o que possibilita a montagem e doação de cestas básicas de alimentos diretamente para quem precisa.
 
-O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estatísticos, que podem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pelo grupo. Ou, o grupo poderá consultar e justificar o impacto do problema para o público-alvo por meio de pesquisas em outras fontes. Neste caso, é essencial que todos os dados apresentados estejam acompanhados de suas fontes (conforme padrão ABNT).
+Em 2023, foram efetivamente doadas 68.892 toneladas de alimentos por meio do trabalho realizado pelos bancos de alimentos da Rede Brasileira de Bancos de Alimentos (RBBA), sendo que a maior fonte de arrecadação de alimentos é a recuperação de perdas e desperdícios (MINISTÉRIO DO DESENVOLVIMENTO E ASSISTÊNCIA SOCIAL, FAMÍLIA E COMBATE À FOME <i>et al</i>, 2024). As contribuições proporcionadas por essas instituições permitem que pessoas em risco tenham acesso a cestas básicas de alimentos, garantindo uma alimentação adequada e saudável, com todos os nutrientes essenciais, ao mesmo tempo em que contribui na redução do desperdício e consumo sustentável. 
 
-> **Links Úteis**:
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+Diante desse cenário, o desenvolvimento da solução proposta torna-se relevante como um meio de facilitar a conexão entre empresas que desejam fazer doações de alimentos não perecíveis, especialmente aqueles que seriam desperdiçados, e instituições que façam a sua captação e redistribuição adequada, no formato de cestas básicas. Dessa forma, a aplicação contribuirá com o ODS 2, ao facilitar o acesso de pessoas em situação de vulnerabilidade a alimentos, e ODS 12, por auxiliar a redução do desperdício de alimentos.
 
 ## Público-Alvo
 
