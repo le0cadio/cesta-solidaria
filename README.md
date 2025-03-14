@@ -1,23 +1,25 @@
 # TÍTULO DO PROJETO
 
-`CURSO`
+`Análise e desenvolvimento de sistemas`
 
-`DISCIPLINA`
+`Eixo 2 - Projeto: Desenvolvimento de uma Aplicação Interativa `
 
-`SEMESTRE`
+`Segundo`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O projeto Cesta Solidária é uma plataforma web que conecta doadores de cestas básicas e alimentos não perecíveis a ONGs e instituições beneficentes, facilitando a redistribuição para famílias em situação de insegurança alimentar. A solução otimiza a logística de doação, permitindo que empresas, mercados, restaurantes e pessoas físicas cadastrem doações, enquanto instituições podem visualizar, reservar e coordenar a retirada dos alimentos. Com funcionalidades como notificações automáticas, rastreamento de doações e geração de relatórios de impacto, a plataforma busca reduzir o desperdício e combater a fome, alinhando-se aos Objetivos de Desenvolvimento Sustentável
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* Agamenon Salustino dos Santos
+* Guilherme Moreira Leocadio
+* Harrison Costa Oliveira
+* Isabela Borges
+* Marcelo Silverio Batista
+* Michelle Rossi Broch
 
 ## Orientador
 
-* Nome completo do professor 1
+* Rosilane Ribeiro da Mota
 
 ## Instruções de utilização
 
