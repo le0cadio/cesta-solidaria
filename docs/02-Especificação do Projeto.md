@@ -8,24 +8,11 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ## Personas
 
-Identifique, em torno de, 5 personas. Para cada persona, lembre-se de descrever suas angústicas, frustrações e expectativas de vida relacionadas ao problema. Além disso, defina uma "aparência" para a persona. Para isso, você poderá utilizar sites como [https://this-person-does-not-exist.com/pt#google_vignette](https://this-person-does-not-exist.com/pt) ou https://thispersondoesnotexist.com/ 
-
-Utilize também como referência o exemplo abaixo:
-
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/IntApplicationProject-Template/blob/main/docs/img/AnaClara1.png" alt="Persona1"/>
-
-Enumere e detalhe as personas da sua solução. Para tanto, baseie-se tanto nos documentos disponibilizados na disciplina e/ou nos seguintes links:
-
-> **Links Úteis**:
-> 
-> - [Rock Content](https://rockcontent.com/blog/personas/)
-> - [Hotmart](https://blog.hotmart.com/pt-br/como-criar-persona-negocio/)
-> - [O que é persona?](https://resultadosdigitais.com.br/blog/persona-o-que-e/)
-> - [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
-> - [Mapa de Empatia](https://resultadosdigitais.com.br/blog/mapa-da-empatia/)
-> - [Mapa de Stalkeholders](https://www.racecomunicacao.com.br/blog/como-fazer-o-mapeamento-de-stakeholders/)
->
-Lembre-se que você deve ser enumerar e descrever precisamente e personalizada todos os clientes ideais que sua solução almeja.
+![Representante de uma ONG - Distribuição de Cestas Básicas](https://github.com/user-attachments/assets/7ee6877d-0c0c-43d8-a4b5-e37e218d5667)
+![Comerciante varejista (1)](https://github.com/user-attachments/assets/4a74df65-c626-4057-a866-039cc85e653d)
+![Pessoa Física (Doador Individual)](https://github.com/user-attachments/assets/001dabfa-60d3-4e95-9be5-1762a76bdd10)
+![Organizadora de Eventos](https://github.com/user-attachments/assets/7274a575-be59-4448-920d-0714a40bc1d3)
+![Beneficiário (Família que recebe as cestas básicas)](https://github.com/user-attachments/assets/748b029d-90b9-4ebb-b25e-8a5310d329fd)
 
 ## Histórias de Usuários
 
