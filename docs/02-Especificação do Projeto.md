@@ -20,17 +20,28 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 |EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
 |--------------------|------------------------------------|----------------------------------------|
-|Ana Clara  | Uma forma de identificar se uma agência é realmente confiável           | Me sentir mais segura ao contratar seus serviços               |
-|Ana Clara       | Ter um mecanismo eficiente e rápido de comunicação                 | Que eu possa sanar todas as minhas dúvidas rapidamente |
+|Mariana Soares - Representante de uma ONG| Receber notificações de novas doações disponíveis de comerciantes e pessoas físicas| Que eu possa planejar melhor a distribuição dos alimentos e atender as famílias de forma mais eficiente|
+|Mariana Soares - Representante de uma ONG| Poder acompanhar o histórico de doações recebidas| Que eu possa verificar a quantidade de alimentos que já recebemos e organizar melhor as cestas básicas|
 
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
+|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
+|--------------------|------------------------------------|----------------------------------------|
+|Antônio Silva - Comerciante Varejista| Cadastrar facilmente os alimentos próximos do vencimento na plataforma| Que eu possa doar esses produtos rapidamente e evitar o desperdício|
+|Antônio Silva - Comerciante Varejista| Receber sugestões de ONGs ou doadores que possam receber meus alimentos| Que eu possa garantir que as doações cheguem a quem realmente precisa de forma eficiente|
 
-> **Links Úteis**:
-> - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-> - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
-> - [User Stories: requisitos que humanos entendem](https://www.luiztools.com.br/post/user-stories-descricao-de-requisitos-que-humanos-entendem/)
-> - [Histórias de Usuários: mais exemplos](https://www.reqview.com/doc/user-stories-example.html)
-> - [9 Common User Story Mistakes](https://airfocus.com/blog/user-story-mistakes/)
+|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
+|--------------------|------------------------------------|----------------------------------------|
+|Carlos Lima – Pessoa Física| Poder fazer a doação de alimentos de forma simples e rápida através da plataforma| Que eu possa ajudar famílias carentes sem complicação|
+|Carlos Lima – Pessoa Física| Receber uma confirmação de que minha doação foi recebida e está sendo distribuída| Que eu tenha a certeza de que minha contribuição está fazendo a diferença|
+
+|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
+|--------------------|------------------------------------|----------------------------------------|
+|Lara Costa – Organizadora de Eventos Solidários| Cadastrar campanhas de doação no aplicativo| Que doadores e voluntários possam visualizar, participar e contribuir facilmente|
+|Lara Costa – Organizadora de Eventos Solidários| Compartilhar minhas campanhas de arrecadação em redes sociais diretamente pelo app| Que mais pessoas saibam e possam contribuir com doações|
+
+|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
+|--------------------|------------------------------------|----------------------------------------|
+|Maria Santos - Beneficiária| Ter a certeza de que os alimentos da cesta atendem às necessidades básicas de minha família| Que eu possa contar com a doação para uma alimentação adequada e saudável|
+|Maria Santos - Beneficiária| Poder receber a cesta em casa ou em um local próximo| Que eu não precise gastar tempo e dinheiro com o deslocamento, facilitando o acesso à ajuda|
 
 ## Requisitos
 
