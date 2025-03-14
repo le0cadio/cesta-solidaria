@@ -48,7 +48,7 @@ Apresente a divisão de papéis entre os membros do grupo.
 
 ### Processo
 
-Coloque  informações sobre detalhes da implementação do Scrum seguido pelo grupo. O grupo poderá fazer uso de ferramentas on-line para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
+Para acompanhamento do andamento do projeto utilizamos o próprio board de "Projects" do github, onde tivemos controle sobre as taks como quem estava tocando, qual o status da tarefa e se havia algum impeditivo utilizando o padrão de projeto  "Backlog, To Do, Doing, Done".
  
 > **Links Úteis**:
 > - [Project management, made simple](https://github.com/features/project-management/)
@@ -71,6 +71,9 @@ diagramas utilizamos essa ferramenta por melhor captar as
 necessidades da nossa solução.
 
 Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
+Para o controle de versionamento utilizamos o github, para desenvolvimento do código utilizamos a linguagem C# com as ferramentas Vscode
+(Visual Studio Code) e Microsoft Visual studio. De framework utilizamos o XXXX, além de sistemas operacionais que utilizamos em sua maioria
+MacOS e Microsoft Windows.
  
 > **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
 > - [Slack](https://slack.com/)
