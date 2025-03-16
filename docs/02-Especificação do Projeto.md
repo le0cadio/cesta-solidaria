@@ -1,10 +1,6 @@
 # Especificações do Projeto
 
-<span style="color:red">Pré-requisitos: <a href="1-Documentação de Contexto.md"> Documentação de Contexto</a></span>
-
 Definição do problema e ideia de solução a partir da perspectiva do usuário. É composta pela definição do  diagrama de personas, histórias de usuários, requisitos funcionais e não funcionais além das restrições do projeto.
-
-Apresente uma visão geral do que será abordado nesta parte do documento, enumerando as técnicas e/ou ferramentas utilizadas para realizar a especificações do projeto
 
 ## Personas
 
@@ -51,47 +47,54 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 |ID    | Descrição do Requisito  | Prioridade |
 |------|-----------------------------------------|----|
-|RF-001| A aplicação deve permitir que o usuário avalie uma agência de intercâmbio com base na sua experiência| ALTA | 
-|RF-002| A aplicação deve permitir que o usuário inclua comentários ao fazer uma avaliação de uma agência de intercâmbio    | ALTA |
-|RF-003| A aplicação deve permitir que o usuário consulte todas as agências de intercâmbio cadastradas ordenando-as com base em suas notas | ALTA |
+|RF-001| A aplicação deve permitir que os usuários façam o seu cadastro. | ALTA | 
+|RF-002| A aplicação deve permitir que os usuários cadastrados realizem o login. | ALTA |
+|RF-003| A aplicação deve exibir funcionalidades específicas de acordo com o perfil cadastrado (doadores de alimentos e organizações que recebem doações de alimentos).  | ALTA |
+|RF-004| A aplicação deve permitir que sejam cadastradas solicitações e ofertas de doações de alimentos não perecíveis e cestas básicas completas, incluindo detalhes de localização e horários disponíveis para entrega ou retirada, e a categorização de acordo com tipo, quantidade, urgência e validade do alimento. | ALTA |
+|RF-005| A aplicação deve permitir a visualização das solicitações e ofertas de doações em aberto no momento. | ALTA |
+|RF-006| A aplicação deve permitir que os usuários filtrem as solicitações e ofertas de doações exibidos de acordo com localização e categorias. | ALTA |
+|RF-007| A aplicação deve permitir que os usuários solicitem o agendamento de um dos horários disponibilizados para retirada ou entrega. | ALTA |
+|RF-008| A aplicação deve apresentar uma lista padrão de alimentos aceitos para cadastro de ofertas de doação, baseando-se na composição padrão de uma cesta básica de alimentos.  | MÉDIA |
+|RF-009| A aplicação deve permitir que organizações que recebem doações definam os itens da cesta básica de alimentos que serão aceitos para doação. | MÉDIA |
+|RF-010| A aplicação deve exibir solicitações de agendamento e permitir que os usuários aceitem ou não o horário solicitado. | MÉDIA |
+|RF-011| A aplicação deve permitir que os usuários acompanhem o progresso das doações em que está contribuindo. | MÉDIA |
+|RF-012| A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. | MÉDIA |
+|RF-013| A aplicação deve enviar notificações a respeito de agendamentos, cancelamentos, alterações e novas solicitações ou ofertas de doações cadastrados.  | MÉDIA |
+|RF-014| A aplicação deve permitir que os usuários visualizem o histórico completo de doações em que participou. | BAIXA |
+|RF-015| A aplicação deve exibir gráficos e estatísticas sobre as contribuições realizadas. | BAIXA |
+
 
 ### Requisitos não Funcionais
 
 |ID     | Descrição do Requisito  |Prioridade |
 |-------|-------------------------|----|
-|RNF-001| A aplicação deve ser responsiva | MÉDIA | 
-|RNF-002| A aplicação deve processar requisições do usuário em no máximo 3s |  BAIXA | 
+|RNF-001| O sistema deve ser compatível com os principais navegadores do mercado: Google Chrome, Firefox e Microsoft Edge. | ALTA | 
+|RNF-002| O sistema deve utilizar um banco de dados relacional. | ALTA |
+|RNF-003| O sistema deve ser responsivo, permitindo a visualização em dispositivos com diferentes tamanhos de tela de forma adequada. | ALTA |
+|RNF-004| O sistema deve permitir múltiplos acessos simultâneos. | ALTA |
+|RNF-005| O sistema deve possuir uma interface simples e intuitiva para facilitar o uso. | MÉDIA |
+|RNF-006| O sistema deve ser desenvolvido com código bem estruturado, seguindo as melhores práticas. | MÉDIA |
 
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
-
-- [Requisitos Funcionais
- (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
- correspondem a uma funcionalidade que deve estar presente na
-  plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais
-  (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
-  correspondem a uma característica técnica, seja de usabilidade,
-  desempenho, confiabilidade, segurança ou outro (ex: suporte a
-  dispositivos iOS e Android).
-Lembre-se que cada requisito deve corresponder à uma e somente uma
-característica alvo da sua solução. Além disso, certifique-se de que
-todos os aspectos capturados nas Histórias de Usuário foram cobertos.
 
 ## Restrições
 
-O projeto está restrito pelos itens apresentados na tabela a seguir.
+O projeto está restrito pelos itens apresentados nas tabelas a seguir.
 
-|ID| Restrição                                             |
+|ID| Restrições de gestão                                  |
 |--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
+|01| O projeto deverá ser entregue até o final do semestre letivo; |
+|02| O projeto deverá ser desenvolvido utilizando ferramentas e softwares gratuitos ou com licenças acadêmicas, de forma que todos os membros da equipe tenham acesso às tecnologias necessárias. |
+|03| O projeto deverá ser desenvolvido utilizando uma metodologia ágil, com reuniões semanais de acompanhamento para garantir o controle das atividades e o cumprimento do cronograma estabelecido. |
 
 
-Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
+|ID| Restrições de negócio                                 |
+|--|-------------------------------------------------------|
+|01| O sistema deve estar em conformidade com a Lei nº 14.016/2020, que dispõe sobre o combate ao desperdício de alimentos e a doação de excedentes de alimentos para o consumo humano. |
+|02| As doações devem seguir a Portaria MDS nº 966/2024, que define a relação de alimentos que podem compor a Cesta Básica de Alimentos. |
+|03| Organizações que irão receber doações de alimentos precisam ter CNPJ ativo. |
+|04| O sistema não pode permitir a revenda de doações, apenas a distribuição gratuita para beneficiários finais. |
+|05| O backend precisa ser implementado utilizando C#. |
 
-> **Links Úteis**:
-> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
 
 ## Diagrama de Casos de Uso
 
