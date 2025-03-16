@@ -47,7 +47,17 @@ Diante desse cenário, o desenvolvimento da solução proposta torna-se relevant
 
 ## Público-Alvo
 
-Descreva quem serão as pessoas que usarão a sua aplicação indicando os diferentes perfis. O objetivo aqui não é definir quem serão os clientes ou quais serão os papéis dos usuários na aplicação. A ideia é, dentro do possível, conhecer um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações hierárquicas, etc.
+O sistema tem como público-alvo, ONGs, restaurantes, padarias e mercados. A plataforma foi idealizada a partir de um diagnostico inicial que identificou lacunas na logística de redistribuição de alimentos próximos ao vencimento ou fora dos padrões comerciais, mas que ainda são próprios para consumo.  
+
+O Brasil está entre os 10 países que mais desperdiçam alimentos. 
+
+Restaurantes e serviços de alimentação são os segundos maiores responsáveis pelo desperdício no Brasil, atrás apenas das residências. Em 2019, globalmente, 17% dos alimentos disponíveis (equivalente a 931 milhões de toneladas) foram para o lixo. O setor enfrenta desafios como preparo excessivo de refeições, dificuldade em reaproveitar sobras e falta de planejamento para doações.  
+
+Supermercados desperdiçam alimentos devido a padrões estéticos rígidos (que rejeitam produtos com pequenos defeitos), falhas no armazenamento e gestão ineficiente de estoque. 
+
+Pessoas físicas também podem contribuir para a redução do desperdício, doando alimentos que não serão consumidos antes do vencimento ou excedentes de compras. Ao incluir pessoas físicas como doadoras, A plataforma amplia seu impacto, facilitando a redistribuição de alimentos e promovendo uma cultura de consumo consciente e solidariedade.  
+
+Coletar e redistribuir alimentos não perecíveis e cestas básicas exige uma logística eficiente, com coordenação ágil entre doadores e comunidades. Muitas ONGs enfrentam o medo de responsabilidade civil: a falta de leis que as protejam judicialmente caso alimentos doados causem problemas de saúde desencoraja parcerias e ampliação de doações. A plataforma busca superar esses desafios, facilitando a conexão entre doadores e organizações que possam redistribuir esses alimentos de forma segura e eficiente. 
 
 > **Links Úteis**:
 > - [Público-alvo](https://blog.hotmart.com/pt-br/publico-alvo/)
