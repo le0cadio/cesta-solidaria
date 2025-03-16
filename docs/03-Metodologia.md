@@ -70,11 +70,15 @@ integração semelhante e por isso foram selecionadas. Por fim, para criar
 diagramas utilizamos essa ferramenta por melhor captar as
 necessidades da nossa solução.
 
-Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
-Para o controle de versionamento utilizamos o github, para desenvolvimento do código utilizamos a linguagem C# com as ferramentas Vscode
-(Visual Studio Code) e Microsoft Visual studio. De framework utilizamos o XXXX, além de sistemas operacionais que utilizamos em sua maioria
-MacOS e Microsoft Windows.
+As ferramentas empregadas no projeto são:
+| Ferramenta |   Link   |
+|--|-------------------------------------------------------|
+| Visual Studio Code |   |
+| GitHub | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria.git |
+| Git |  |
+|Microsoft Teams||
+| Figma |  |
+
  
 > **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
 > - [Slack](https://slack.com/)
-> - [Github](https://github.com/)
