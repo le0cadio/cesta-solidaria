@@ -26,42 +26,29 @@ etiquetas:
 
 Discuta como a configuração do projeto foi feita na ferramenta de versionamento escolhida. Exponha como a gerência de tags, merges, commits e branchs é realizada. Discuta como a gerência de issues foi realizada.
 
-> **Links Úteis**:
-> - [Tutorial GitHub](https://guides.github.com/activities/hello-world/)
-> - [Git e Github](https://www.youtube.com/playlist?list=PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA)
->  - [Comparando fluxos de trabalho](https://www.atlassian.com/br/git/tutorials/comparing-workflows)
-> - [Understanding the GitHub flow](https://guides.github.com/introduction/flow/)
-> - [The gitflow workflow - in less than 5 mins](https://www.youtube.com/watch?v=1SXpE08hvGs)
-
 ## Gerenciamento de Projeto
 A metodologia ágil escolhida para o desenvolvimento deste projeto foi o SCRUM, pois como citam Amaral, Fleury e Isoni (2019, p. 68), seus benefícios são a
 
 “visão clara dos resultados a entregar; ritmo e disciplina necessários à execução; definição de papéis e responsabilidades dos integrantes do projeto (Scrum Owner, Scrum Master e Team); empoderamento dos membros da equipe de projetos para atingir o desafio; conhecimento distribuído e compartilhado de forma colaborativa; ambiência favorável para crítica às ideias e não às pessoas.”
 
 ### Divisão de Papéis
+A equipe utiliza o Scrum com base:
 
-Cada membro da nossa equipe ficou responsável por diversos papeis dentro do desenvolvimento desse projeto, e aqui vamos listar todos esses:
-* Agamenon Salustino dos Santos:
-* Guilherme Moreira Leocadio:
-* Harrison Costa Oliveira:
-* Isabela Borges:
-* Marcelo Silverio Batista:
-* Michelle Rossi Broch:
-
-> **Links Úteis**:
-> - [11 Passos Essenciais para Implantar Scrum no seu 
-> Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
+- Scrum Master: 
+- Product Owner:
+- Equipe de Desenvolvimento: 
+- Equipe de Design: 
 
 ### Processo
+Utilizando o Github Project como ferramenta de apoio, o processo é estruturado da seguinte maneira:
 
-Para acompanhamento do andamento do projeto utilizamos o próprio board de "Projects" do github, onde tivemos controle sobre as taks como quem estava tocando, qual o status da tarefa e se havia algum impeditivo utilizando o padrão de projeto  "Backlog, To Do, Doing, Done".
- 
-> **Links Úteis**:
-> - [Project management, made simple](https://github.com/features/project-management/)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
-> - [Como criar Backlogs no Github](https://www.youtube.com/watch?v=RXEy6CFu9Hk)
-> - [Tutorial Slack](https://slack.com/intl/en-br/)
+- Backlog: Recebe as tarefas a serem trabalhadas e representa o Product Backlog. Todas as tividades devem ser incorporadas a esta lista.
+
+- ToDo: Representa atividades que devemos trabalhar.
+
+- Doing: Quando uma tarefa for iniciada, ela deve ser movida para essa lista.
+
+- Done: Aqui ficam as tarefas finalizadas por todo o processo.
 
 ### Ferramentas
 
@@ -78,14 +65,14 @@ diagramas utilizamos essa ferramenta por melhor captar as
 necessidades da nossa solução.
 
 As ferramentas empregadas no projeto são:
-| Ferramenta |   Link   |
-|--|-------------------------------------------------------|
-| Visual Studio Code |   |
-| GitHub | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria.git |
-| Git |  |
-|Microsoft Teams||
-| Figma |  |
+| AMBIENTE                            | PLATAFORMA                         | LINK DE ACESSO                         |
+|-------------------------------------|------------------------------------|----------------------------------------|
+| Repositório de código fonte         | GitHub                             | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria |
+| Documentos do projeto               | GitHub                             | http://....                            |
+| Projeto de Interface                | Figma                              | https://www.figma.com/files/team/1472257228900137019/project/356507321/Cesta-Solidária?fuid=1485711008903072748                           |
+| Gerenciamento do Projeto            | GitHub Projects                    | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/projects?query=is%3Aopen     |
+| Hospedagem                          | GitHub Pages                       | http://....                            |
 
- 
-> **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
-> - [Slack](https://slack.com/)
+### Organização de código
+
+Todos os artefatos relacionados a implementação e visualização dos conteúdos do projeto do site deverão ser inseridos na pasta src.
