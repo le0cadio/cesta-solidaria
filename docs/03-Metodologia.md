@@ -39,7 +39,13 @@ Discuta como a configuração do projeto foi feita na ferramenta de versionament
 
 ### Divisão de Papéis
 
-Apresente a divisão de papéis entre os membros do grupo.
+Cada membro da nossa equipe ficou responsável por diversos papeis dentro do desenvolvimento desse projeto, e aqui vamos listar todos esses:
+* Agamenon Salustino dos Santos:
+* Guilherme Moreira Leocadio:
+* Harrison Costa Oliveira:
+* Isabela Borges:
+* Marcelo Silverio Batista:
+* Michelle Rossi Broch:
 
 > **Links Úteis**:
 > - [11 Passos Essenciais para Implantar Scrum no seu 
