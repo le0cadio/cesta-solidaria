@@ -53,15 +53,14 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-004| A aplicação deve permitir que sejam cadastradas solicitações e ofertas de doações de alimentos não perecíveis e cestas básicas completas, incluindo detalhes de localização e horários disponíveis para entrega ou retirada, e a categorização de acordo com tipo, quantidade, urgência e validade do alimento. | ALTA |
 |RF-005| A aplicação deve permitir a visualização das solicitações e ofertas de doações em aberto no momento. | ALTA |
 |RF-006| A aplicação deve permitir que os usuários filtrem as solicitações e ofertas de doações exibidos de acordo com localização e categorias. | ALTA |
-|RF-007| A aplicação deve permitir que os usuários solicitem o agendamento de um dos horários disponibilizados para retirada ou entrega. | ALTA |
+|RF-007| A aplicação deve permitir que os usuários agendem um dos horários disponibilizados para retirada ou entrega. | ALTA |
 |RF-008| A aplicação deve apresentar uma lista padrão de alimentos aceitos para cadastro de ofertas de doação, baseando-se na composição padrão de uma cesta básica de alimentos.  | MÉDIA |
 |RF-009| A aplicação deve permitir que organizações que recebem doações definam os itens da cesta básica de alimentos que serão aceitos para doação. | MÉDIA |
-|RF-010| A aplicação deve exibir solicitações de agendamento e permitir que os usuários aceitem ou não o horário solicitado. | MÉDIA |
-|RF-011| A aplicação deve permitir que os usuários acompanhem o progresso das doações em que está contribuindo. | MÉDIA |
-|RF-012| A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. | MÉDIA |
-|RF-013| A aplicação deve enviar notificações a respeito de agendamentos, cancelamentos, alterações e novas solicitações ou ofertas de doações cadastrados.  | MÉDIA |
-|RF-014| A aplicação deve permitir que os usuários visualizem o histórico completo de doações em que participou. | BAIXA |
-|RF-015| A aplicação deve exibir gráficos e estatísticas sobre as contribuições realizadas. | BAIXA |
+|RF-010| A aplicação deve permitir que os usuários acompanhem o progresso das doações em que está contribuindo. | MÉDIA |
+|RF-011| A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. | MÉDIA |
+|RF-012| A aplicação deve enviar notificações a respeito de agendamentos, cancelamentos, alterações e novas solicitações ou ofertas de doações cadastrados.  | MÉDIA |
+|RF-013| A aplicação deve permitir que os usuários visualizem o histórico completo de doações em que participou. | BAIXA |
+|RF-014| A aplicação deve exibir gráficos e estatísticas sobre as contribuições realizadas. | BAIXA |
 
 
 ### Requisitos não Funcionais
