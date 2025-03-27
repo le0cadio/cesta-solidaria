@@ -31,18 +31,48 @@ Os testes funcionais a serem realizados no aplicativo são descritos a seguir:
 | **Caso de Teste** 	| **CT03 -** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-03 - A aplicação deve exibir funcionalidades específicas de acordo com o perfil cadastrado (doadores de alimentos e organizações que recebem doações de alimentos). |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
-|**Critério de Êxito** |  |
-|  	|  	|
+|**Objetivo do Teste** 	| Verificar se a aplicação exibe corretamente as funcionalidades adequadas para cada perfil de usuário (Doador PF, Doador PJ e ONG) após o login. |
+| **Passos** 	| 
+- Acessar a tela de login da aplicação.
+
+- Inserir credenciais válidas de um Doador PF e realizar login.
+
+- Verificar se a interface exibe funcionalidades específicas para doadores, como "Cadastrar Doação" e "Gerenciar Minhas Doações".
+
+- Deslogar e realizar login com um Doador PJ.
+
+- Verificar se as funcionalidades exibidas são compatíveis com este perfil.
+
+- Deslogar e realizar login com um usuário ONG.
+
+- Verificar se as funcionalidades exibidas incluem a opção de "Buscar Doações", "Solicitar Doação" e "Gerenciar Entregas". 
+
+|**Critério de Êxito** |
+- Cada tipo de usuário deve visualizar apenas as funcionalidades destinadas ao seu perfil.
+
+- Usuários não devem ter acesso a funcionalidades que não pertencem ao seu perfil.
+
+- O sistema deve garantir a navegação correta sem erros ou inconsistências ao alternar entre os perfis.  
 
 | **Caso de Teste** 	| **CT04 -** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-04 - A aplicação deve permitir que sejam cadastradas solicitações e ofertas de doações de alimentos não perecíveis e cestas básicas completas, incluindo detalhes de localização e horários disponíveis para entrega ou retirada, e a categorização de acordo com tipo, quantidade, urgência e validade do alimento. |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
-|**Critério de Êxito** |  |
-|  	|  	|
+|**Objetivo do Teste** 	|Verificar se a aplicação permite corretamente o cadastro de solicitações e ofertas de doações, garantindo que todos os campos obrigatórios sejam preenchidos e exibidos corretamente.
+  |
+| **Passos** 	| 
+1. Acessar a aplicação e realizar login com um perfil de doador ou ONG.
+2. Para um Doador: Acessar a opção "Cadastrar Doação".
+3. Inserir os detalhes da doação, incluindo tipo de alimento, quantidade, validade, localização e horários disponíveis.
+4. Confirmar o cadastro e verificar se a doação aparece na listagem.
+5. Para uma ONG: Acessar a opção "Solicitar Doação".
+6. Inserir os detalhes da solicitação, incluindo tipo de alimento, quantidade, urgência, localização e horários disponíveis.
+7. Confirmar o cadastro e verificar se a solicitação aparece na listagem. 
+
+
+**Critério de Êxito**  - As doações e solicitações devem ser cadastradas corretamente e aparecer na listagem de doações/solicitações.
+- Todos os campos obrigatórios devem ser preenchidos e validados corretamente.
+- O sistema deve impedir o cadastro de solicitações ou doações sem informações essenciais.
+- O usuário deve receber uma confirmação visual ou notificação após o cadastro bem-sucedido. 
 
 | **Caso de Teste** 	| **CT05 -** 	|
 |---	|---	|

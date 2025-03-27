@@ -1,71 +1,68 @@
 # Plano de Testes de Usabilidade
 
-Os testes de usabilidade permitem avaliar a qualidade da interface com o usuário da aplicação interativa.
+O planejamento dos testes de usabilidade a serem realizados com usuários são descritos na tabela a seguir:
 
-Um plano de teste de usabilidade deverá conter: 
 
-## Definição do(s) objetivo(s)
+| **Caso de Teste** | |
+|:---:|---|
+| **Requisito Associado** | RNF - 001 - O sistema deve ser compatível com os principais navegadores do mercado: Google Chrome, Firefox e Microsoft Edge. | 
+| **Objetivo do Teste** |  | 
+| **Passos** |
+| **Critério de Êxito** |  |
 
-Antes de iniciar os testes, é essencial definir o que se deseja avaliar na usabilidade do sistema. 
-Alguns exemplos de objetivos são:
-- Verificar se os usuários conseguem concluir tarefas essenciais sem dificuldades.
-- Identificar barreiras na navegação e interação com o sistema.
-- Avaliar a eficiência e a satisfação do usuário ao utilizar a interface.
-- Testar a acessibilidade para diferentes perfis de usuários.
 
-## Seleção dos participantes
+| **Caso de Teste** |Implementação de banco de dados relacional. | 
+|:---:|---|
+| **Requisito Associado** | RNF - 002 -  O sistema deve utilizar um banco de dados relacional  |
+| **Objetivo do Teste** |Verificar se a implementação do banco de dados segue o modelo relacional, garantindo a integridade, normalização e correta estruturação das tabelas e relacionamentos. | 
+| **Passos** | 
+1. Acessar o banco de dados e validar a existência das tabelas conforme o modelo definido.
+2. Verificar se as chaves primárias e estrangeiras estão corretamente implementadas.
+3. Inserir registros de teste para verificar a consistência dos dados.
+4. Realizar consultas SQL para validar a integridade e os relacionamentos entre as tabelas.
+5. Testar restrições, como NOT NULL, UNIQUE e CASCADE DELETE, para garantir conformidade com os requisitos do sistema.
+6. Avaliar a performance de consultas em relação ao volume esperado de dados. 
 
-Para garantir que o teste reflita o uso real do sistema, escolha participantes representativos do público-alvo.
+ **Critério de Êxito** 
+- Todas as tabelas e relacionamentos devem estar implementados conforme o modelo relacional.
+- As chaves primárias e estrangeiras devem garantir integridade referencial.
+- As consultas devem retornar dados consistentes, respeitando os relacionamentos definidos.
+- O banco de dados deve impedir a inserção de dados inconsistentes ou duplicados indevidamente.
+- O desempenho das operações deve estar dentro dos parâmetros aceitáveis para o sistema. 
 
-**Critérios para selecionar participantes:**
-- Perfis variados (experientes e iniciantes no sistema).
-- Diferentes níveis de familiaridade com tecnologia.
-- Pessoas com necessidades especiais (se aplicável).
+| **Caso de Teste** |  |
+|:---:|---|
+| **Requisito Associado** | RNF - 003 - O sistema deve ser responsivo, permitindo a visualização em dispositivos com diferentes tamanhos de tela de forma adequada. |
+| **Objetivo do Teste** |  |
+| **Passos** |  |
+| **Critério de Êxito** | |
 
-**Quantidade recomendada:**
-Mínimo: 5 participantes.
-Ideal: Entre 8 e 12 para maior diversidade.
 
-## Definição de cenários de teste
+| **Caso de Teste** |  | 
+|:---:|---|
+| **Requisito Associado** | RNF - 004 - O sistema deve permitir múltiplos acessos simultâneos.  | 
+| **Objetivo do Teste** | | 
+| **Critério de Êxito** | |
 
-Os cenários representam tarefas reais que os usuários executam no sistema. Neste projeto, cada grupo deverá definir, no mínimo, **CINCO cenários para a aplicação** e cada cenário deve incluir:
 
-- Objetivo: O que será avaliado.
-- Contexto: A situação que leva o usuário a interagir com o sistema.
-- Tarefa: A ação que o usuário deve realizar.
-- Critério de sucesso: Como determinar se a tarefa foi concluída corretamente.
+| **Caso de Teste** |  | 
+|:---:|---|
+| **Requisito Associado** | RNF - 005 - O sistema deve possuir uma interface simples e intuitiva para facilitar o uso. | 
+| **Objetivo do Teste** |  | 
+| **Critério de Êxito** |  |
 
-**Exemplo: Cenário 1**
 
-**Objetivo:** Avaliar a facilidade e eficiência do usuário em pesquisar, adicionar um produto ao carrinho e finalizar a compra sem dificuldades.
+| **Caso de Teste** |  | 
+|:---:|---|
+| **Requisito Associado** | RNF - 006 - O sistema deve ser desenvolvido com código bem estruturado, seguindo as melhores práticas. | 
+| **Objetivo do Teste** |  | 
+| **Critério de Êxito** |  |
 
-**Contexto:** O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.
 
-**Tarefa(s):** 
-- Acessar o site e localizar a barra de pesquisa.
-- Pesquisar por "notebook" e utilizar os filtros para refinar a busca (exemplo: marca, preço, processador).
-- Escolher um dos notebooks listados e acessar a página do produto.
-- Adicionar o produto ao carrinho.
-- Finalizar a compra, preenchendo os dados de pagamento e endereço de entrega.
-- Confirmar a transação e verificar a tela de pedido concluído.
 
-**Critério(s) de Sucesso(s):**
-- O usuário consegue encontrar e filtrar os produtos sem dificuldades.
-- O produto é adicionado ao carrinho corretamente.
-- O usuário consegue preencher as informações de pagamento e entrega sem erros.
-- A compra é finalizada com sucesso, e o usuário visualiza a confirmação do pedido.
-- Todo o processo ocorre em menos de 5 minutos, sem necessidade de assistência.
-
-## Métodos de coleta de dados
-
-Os dados coletados devem ajudar a entender a experiência dos usuários e os dados podem ser coletados por observação direta incluindo métricas quantitativas (quantidade de cliques, número de erros, tempo gasto para cada tarefa etc.), métricas qualitativas (dificuldades, comentários etc.) e questionários pós-teste (A interface foi fácil de entender? Você encontrou dificuldades em alguma etapa? O que poderia ser melhorado?)
-
-Para cada voluntário do teste, é fundamental coletar e apresentar todos os dados/métricas previamente definidos, mas não se esqueça: atendendo à LGPD (Lei Geral de Proteção de Dados), nenhum dado sensível, que permita identificar o voluntário, deverá ser apresentado).
-
-As referências abaixo irão auxiliá-lo na geração do artefato "Plano de Testes de Usabilidade".
-
-> **Links Úteis**:
-> - [Teste De Usabilidade: O Que É e Como Fazer Passo a Passo (neilpatel.com)](https://neilpatel.com/br/blog/teste-de-usabilidade/)
-> - [Teste de usabilidade: tudo o que você precisa saber! | by Jon Vieira | Aela.io | Medium](https://medium.com/aela/teste-de-usabilidade-o-que-voc%C3%AA-precisa-saber-39a36343d9a6/)
-> - [Planejando testes de usabilidade: o que (e o que não) fazer | iMasters](https://imasters.com.br/design-ux/planejando-testes-de-usabilidade-o-que-e-o-que-nao-fazer/)
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+| **Caso de Teste** | CT-20 – Conformidade com a LGPD | 
+|:---:|---|
+| **Requisito Associado** | RNF - 007 | 
+| **Objetivo do Teste** |  | 
+| **Passos** |  | 
+| **Critério de Êxito** | |
