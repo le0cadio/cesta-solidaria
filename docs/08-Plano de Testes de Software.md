@@ -130,26 +130,26 @@ Os testes funcionais a serem realizados no aplicativo são descritos a seguir:
 |**Critério de Êxito** |  |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT12 -** 	|
+| **Caso de Teste** 	| **CT12 - Enviar notificações sobre doações** 	|
 |---	|---	|
-|	**Requisito Associado** 	| RF-12 - A aplicação deve enviar notificações a respeito de agendamentos, cancelamentos, alterações e novas solicitações ou ofertas de doações cadastrados. |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
-|**Critério de Êxito** |  |
+|**Requisito Associado** | RF-012 - A aplicação deve enviar notificações a respeito de agendamentos, cancelamentos, alterações e novas solicitações ou ofertas de doações cadastrados. |
+|**Objetivo do Teste** | Verificar se os usuários recebem corretamente as notificações em diferentes cenários relacionados às doações. |
+|**Passos** | <i>Contexto: O usuário está logado como doador ou ONG</i> <br> - Realizar o agendamento de uma doação; <br> - Cancelar um agendamento existente; <br> - Alterar a data ou horário de um agendamento; <br> - Cadastrar uma nova solicitação (ONG) ou oferta de doação (doador). |
+|**Critério de Êxito** | O usuário deve receber notificações instantâneas em cada uma das ações mencionadas, seja via push, e-mail ou alertas internos no sistema. |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT13 -** 	|
+| **Caso de Teste** 	| **CT13 - Visualizar histórico de doações** 	|
 |---	|---	|
-|	**Requisito Associado** 	| RF-13 - A aplicação deve permitir que os usuários visualizem o histórico completo de doações em que participou. |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
-|**Critério de Êxito** |  |
+|**Requisito Associado** | RF-013 - A aplicação deve permitir que os usuários visualizem o histórico completo de doações em que participou. |
+|**Objetivo do Teste** | Verificar se os usuários conseguem acessar e visualizar corretamente o histórico completo de doações feitas ou recebidas. |
+|**Passos** | <i>Contexto: O usuário está logado como doador ou ONG</i> <br> - Acessar o perfil do usuário; <br> - Navegar até a seção "Histórico de Doações"; <br> - Visualizar a lista completa de doações realizadas e recebidas. |
+|**Critério de Êxito** | A lista de doações deve exibir corretamente os registros, com data, horário, tipo (oferta ou solicitação) e status (realizada, cancelada, agendada). |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT14 -** 	|
+| **Caso de Teste** 	| **CT14 - Exibir gráficos e estatísticas de contribuições** 	|
 |---	|---	|
-|	**Requisito Associado** 	| RF-14 - A aplicação deve exibir gráficos e estatísticas sobre as contribuições realizadas. |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
-|**Critério de Êxito** |  |
+|**Requisito Associado** | RF-014 - A aplicação deve exibir gráficos e estatísticas sobre as contribuições realizadas. |
+|**Objetivo do Teste** | Verificar se os gráficos e estatísticas são apresentados corretamente com base nos dados de doações do usuário. |
+|**Passos** | <i>Contexto: O usuário está logado como doador ou ONG</i> <br> - Acessar o painel de estatísticas no perfil; <br> - Visualizar os gráficos com dados de doações feitas ou recebidas; <br> - Verificar se os dados refletem corretamente o histórico do usuário. |
+|**Critério de Êxito** | Os gráficos e estatísticas devem estar visíveis, atualizados e consistentes com os dados reais de doações realizadas pelo usuário. |
 |  	|  	|
