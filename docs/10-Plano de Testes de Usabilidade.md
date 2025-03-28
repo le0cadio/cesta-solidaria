@@ -41,9 +41,10 @@ O planejamento dos testes de usabilidade a serem realizados com usuários são d
 | **Critério de Êxito** |  |
 
 
-| **Caso de Teste** | CT20 - | 
+| **Caso de Teste** | CT20 - Avaliação de estabilidade e desempenho com base em boas práticas de código | 
 |:---:|---|
 | **Requisito Associado** | RNF - 006 - O sistema deve ser desenvolvido com código bem estruturado, seguindo as melhores práticas. | 
-| **Objetivo do Teste** |  | 
-| **Critério de Êxito** |  |
+| **Objetivo do Teste** | Verificar se o sistema apresenta comportamento estável, desempenho adequado e consistência visual/interativa, como reflexo de um código bem estruturado. | 
+|**Passos** | <i>Contexto: Usuário logado como doador ou ONG</i> <br> - Navegar por diferentes seções da aplicação (dashboard, histórico, agendamentos, etc.); <br> - Realizar ações comuns (cadastro de doação, agendamento, edição de perfil); <br> - Observar a consistência nos elementos visuais e ausência de bugs visuais ou travamentos; <br> - Avaliar o tempo de resposta nas interações. |
+| **Critério de Êxito** |  O sistema deve manter estabilidade, apresentar respostas rápidas e fluídas, e demonstrar consistência visual e funcional durante toda a navegação, sem apresentar erros ou lentidão. |
 
