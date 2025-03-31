@@ -1,15 +1,5 @@
 # Plano de Testes de Software
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>
- 
-> **Links Úteis**:
-> - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
-> - [Práticas e Técnicas de Testes Ágeis](http://assiste.serpro.gov.br/serproagil/Apresenta/slides.pdf)
-> -  [Teste de Software: Conceitos e tipos de testes](https://blog.onedaytesting.com.br/teste-de-software/)
-> - [Criação e Geração de Planos de Teste de Software](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
-> - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
-> - [UX Tools](https://uxdesign.cc/ux-user-research-and-user-testing-tools-2d339d379dc7)
-
 Os testes funcionais a serem realizados no aplicativo são descritos a seguir:
 
 | **Caso de Teste** 	| **CT01 -** 	|
@@ -168,51 +158,19 @@ Passos:
 
 - Critério de Êxito: O sistema impede o login e exibe uma mensagem de erro adequada.
 
-| **Caso de Teste** 	| **CT03 -** 	|
+| **Caso de Teste** 	| **CT03 - Exibir funcionalidades específicas de acordo com o perfil de usuário** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-03 - A aplicação deve exibir funcionalidades específicas de acordo com o perfil cadastrado (doadores de alimentos e organizações que recebem doações de alimentos). |
 |**Objetivo do Teste** 	| Verificar se a aplicação exibe corretamente as funcionalidades adequadas para cada perfil de usuário (Doador PF, Doador PJ e ONG) após o login. |
-| **Passos** 	| 
-- Acessar a tela de login da aplicação.
+| **Passos** 	| - Acessar a tela de login da aplicação. <br>- Inserir credenciais válidas de um Doador PF e realizar login.<br>- Verificar se a interface exibe funcionalidades específicas para doadores, como "Cadastrar Doação" e "Gerenciar Minhas Doações".<br>- Deslogar e realizar login com um Doador PJ.<br>- Verificar se as funcionalidades exibidas são compatíveis com este perfil.<br>- Deslogar e realizar login com um usuário ONG.<br>- Verificar se as funcionalidades exibidas incluem a opção de "Buscar Doações", "Solicitar Doação" e "Gerenciar Entregas". |
+| **Critério de Êxito** | - Cada tipo de usuário deve visualizar apenas as funcionalidades destinadas ao seu perfil. <br>- Usuários não devem ter acesso a funcionalidades que não pertencem ao seu perfil.<br>- O sistema deve garantir a navegação correta sem erros ou inconsistências ao alternar entre os perfis.  |
 
-- Inserir credenciais válidas de um Doador PF e realizar login.
-
-- Verificar se a interface exibe funcionalidades específicas para doadores, como "Cadastrar Doação" e "Gerenciar Minhas Doações".
-
-- Deslogar e realizar login com um Doador PJ.
-
-- Verificar se as funcionalidades exibidas são compatíveis com este perfil.
-
-- Deslogar e realizar login com um usuário ONG.
-
-- Verificar se as funcionalidades exibidas incluem a opção de "Buscar Doações", "Solicitar Doação" e "Gerenciar Entregas". 
-
-|**Critério de Êxito** |
-- Cada tipo de usuário deve visualizar apenas as funcionalidades destinadas ao seu perfil.
-
-- Usuários não devem ter acesso a funcionalidades que não pertencem ao seu perfil.
-
-- O sistema deve garantir a navegação correta sem erros ou inconsistências ao alternar entre os perfis.  
-
-| **Caso de Teste** 	| **CT04 -** 	|
+| **Caso de Teste** 	| **CT04 - Cadastrar ofertas e solicitações de cestas básicas** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-04 - A aplicação deve permitir que sejam cadastradas solicitações e ofertas de doações de alimentos não perecíveis e cestas básicas completas, incluindo detalhes de localização e horários disponíveis para entrega ou retirada, e a categorização de acordo com tipo, quantidade, urgência e validade do alimento. |
-|**Objetivo do Teste** 	|Verificar se a aplicação permite corretamente o cadastro de solicitações e ofertas de doações, garantindo que todos os campos obrigatórios sejam preenchidos e exibidos corretamente.
-  |
-| **Passos** 	| 
-1. Acessar a aplicação e realizar login com um perfil de doador ou ONG.
-2. Para um Doador: Acessar a opção "Cadastrar Doação".
-3. Inserir os detalhes da doação, incluindo tipo de alimento, quantidade, validade, localização e horários disponíveis.
-4. Confirmar o cadastro e verificar se a doação aparece na listagem.
-5. Para uma ONG: Acessar a opção "Solicitar Doação".
-6. Inserir os detalhes da solicitação, incluindo tipo de alimento, quantidade, urgência, localização e horários disponíveis.
-7. Confirmar o cadastro e verificar se a solicitação aparece na listagem. 
-
-
-**Critério de Êxito**  - As doações e solicitações devem ser cadastradas corretamente e aparecer na listagem de doações/solicitações.
-- Todos os campos obrigatórios devem ser preenchidos e validados corretamente.
-- O sistema deve impedir o cadastro de solicitações ou doações sem informações essenciais.
-- O usuário deve receber uma confirmação visual ou notificação após o cadastro bem-sucedido. 
+|**Objetivo do Teste** 	|Verificar se a aplicação permite corretamente o cadastro de solicitações e ofertas de doações, garantindo que todos os campos obrigatórios sejam preenchidos e exibidos corretamente.|
+| **Passos** 	| 1. Acessar a aplicação e realizar login com um perfil de doador ou ONG.<br>2. Para um Doador: Acessar a opção "Cadastrar Doação".<br>3. Inserir os detalhes da doação, incluindo tipo de alimento, quantidade, validade, localização e horários disponíveis.<br>4. Confirmar o cadastro e verificar se a doação aparece na listagem.<br>5. Para uma ONG: Acessar a opção "Solicitar Doação".<br>6. Inserir os detalhes da solicitação, incluindo tipo de alimento, quantidade, urgência, localização e horários disponíveis.<br>7. Confirmar o cadastro e verificar se a solicitação aparece na listagem. |
+| **Critério de Êxito** | - As doações e solicitações devem ser cadastradas corretamente e aparecer na listagem de doações/solicitações.<br>- Todos os campos obrigatórios devem ser preenchidos e validados corretamente.<br>- O sistema deve impedir o cadastro de solicitações ou doações sem informações essenciais.<br>- O usuário deve receber uma confirmação visual ou notificação após o cadastro bem-sucedido. |
 
 | **Caso de Teste** 	| **CT05 - Visualizar as solicitações e ofertas de doações disponíveis** 	|
 |---	|---	|
@@ -254,39 +212,20 @@ Passos:
 |**Critério de Êxito**| A configuração da cesta básica de alimentos da ONG é salva corretamente e é exibida como padrão na solicitação de novas doações. |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT10 -** 	|
+| **Caso de Teste** 	| **CT10 - Acompanhar progresso das doações** 	|
 |---	|---	|
 |**Requisito Associado** 	| RF-10 - A aplicação deve permitir que os usuários acompanhem o progresso das doações em que está contribuindo. |
 |**Objetivo do Teste** 	|  Verificar se os usuários conseguem acompanhar o progresso das doações em que participam.|
-| **Passos** 	|  Contexto: O usuário fez o login como doador 
-
-- Acessar o painel de doador 
-- Clicar em acompanhar doações 
-- Selecionar doação desejada 
-- Visualizar status da doação 
-
-|
+| **Passos** 	|  Contexto: O usuário fez o login como doador <br>- Acessar o painel de doador<br>- Clicar em acompanhar doações<br>- Selecionar doação desejada<br>- Visualizar status da doação |
 |**Critério de Êxito** |  A tela acompanhar doação deve retornar todas as doações em que o usuário participa, assim selecionada ele deve ser capaz de visualizar detalhes do status da doação. |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT11 -** 	|
+| **Caso de Teste** 	| **CT11 - Cancelar ofertas e solicitações de doações** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-11 - A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. |
 |**Objetivo do Teste** 	|  Verificar se os usuários conseguem cancelar solicitações e ofertas de doações e justifiquem o cancelamento.|
-| **Passos** 	|  Contexto 1: O usuário fez o login como doador;
-- Acessar o painel do doador 
-- Clicar em acompanhar doações 
-- Selecionar doação desejada 
-- Clicar em cancelar doação
-
-Contexto 2: O usuário fez login como ONG;
-- Acessar o painel de ONG 
-- Clicar em solicitações 
-- Selecionar solicitação 
-- Clicar em cancelar solicitação |
-|**Critério de Êxito** |  O usuário doador após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da doação. 
-
-O usuário de ONG após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da solicitação. |
+| **Passos** 	|  Contexto 1: O usuário fez o login como doador;<br>- Acessar o painel do doador<br>- Clicar em acompanhar doações<br>- Selecionar doação desejada<br>- Clicar em cancelar doação<br>Contexto 2: O usuário fez login como ONG;<br>- Acessar o painel de ONG<br>- Clicar em solicitações<br>- Selecionar solicitação<br>- Clicar em cancelar solicitação |
+|**Critério de Êxito** |  O usuário doador após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da doação.<br>O usuário de ONG após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da solicitação. |
 |  	|  	|
 
 | **Caso de Teste** 	| **CT12 - Enviar notificações sobre doações** 	|
