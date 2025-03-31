@@ -6,9 +6,17 @@ O planejamento dos testes de usabilidade a serem realizados com usuários são d
 | **Caso de Teste** | CT15 - |  
 |:---:|---|
 | **Requisito Associado** | RNF - 001 - O sistema deve ser compatível com os principais navegadores do mercado: Google Chrome, Firefox e Microsoft Edge. | 
-| **Objetivo do Teste** |  | 
+| **Objetivo do Teste** | verificar se o sistema funciona corretamente nos principais navegadores do mercado (Google Chrome, Mozilla Firefox e Microsoft Edge), garantindo compatibilidade, responsividade e usabilidade adequadas para os usuários. | 
 | **Passos** |
-| **Critério de Êxito** |  |
+
+- Abrir o sistema no Google Chrome.
+
+- Verificar se todas as funcionalidades são carregadas corretamente.
+
+- Repetir o processo no Mozilla Firefox.
+
+- Repetir o processo no Microsoft Edge.
+| **Critério de Êxito** | O sistema deve carregar corretamente em todos os navegadores, sem erros de layout ou funcionalidades quebradas. |
 
 
 | **Caso de Teste** | CT16 - Implementação de banco de dados relacional. | 
