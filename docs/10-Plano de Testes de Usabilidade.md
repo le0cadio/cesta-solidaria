@@ -18,12 +18,12 @@ O planejamento dos testes de usabilidade a serem realizados com usuários são d
 | **Passos** | 1. Acessar o banco de dados e validar a existência das tabelas conforme o modelo definido.<br>2. Verificar se as chaves primárias e estrangeiras estão corretamente implementadas.<br>3. Inserir registros de teste para verificar a consistência dos dados.<br>4. Realizar consultas SQL para validar a integridade e os relacionamentos entre as tabelas.<br>5. Testar restrições, como NOT NULL, UNIQUE e CASCADE DELETE, para garantir conformidade com os requisitos do sistema.<br>6. Avaliar a performance de consultas em relação ao volume esperado de dados. |
  **Critério de Êxito** | - Todas as tabelas e relacionamentos devem estar implementados conforme o modelo relacional.<br>- As chaves primárias e estrangeiras devem garantir integridade referencial.<br>- As consultas devem retornar dados consistentes, respeitando os relacionamentos definidos.<br>- O banco de dados deve impedir a inserção de dados inconsistentes ou duplicados indevidamente.<br>- O desempenho das operações deve estar dentro dos parâmetros aceitáveis para o sistema. | 
 
-| **Caso de Teste** | CT17 - |
+| **Caso de Teste** | CT17 - Sistema responsivo |
 |:---:|---|
 | **Requisito Associado** | RNF - 003 - O sistema deve ser responsivo, permitindo a visualização em dispositivos com diferentes tamanhos de tela de forma adequada. |
-| **Objetivo do Teste** |  |
-| **Passos** |  |
-| **Critério de Êxito** | |
+| **Objetivo do Teste** | Verificar se o sistema se adapta corretamente a diferentes tamanhos de tela, garantindo uma boa experiência de uso em desktops, tablets e smartphones. |
+| **Passos** | - 1. Abrir o sistema no Google Chrome. <br>2. Acessar a aplicação e navegar pelas principais telas.<br>3. Pressionar F12 para abrir as ferramentas de desenvolvedor.<br>4. Ativar o modo "Toggle Device Toolbar" para simular diferentes tamanhos de tela.<br>5. Testar as resoluções:<br>- Desktop (1920x1080, 1366x768)<br>- Tablet (768x1024, 800x1280)<br>- Mobile (360x640, 375x812, 414x896)<br>6. Observar se todos os elementos da interface são ajustados corretamente (botões, imagens, textos e menus).<br>7. Testar a usabilidade, verificando se a navegação e interações funcionam corretamente.|
+| **Critério de Êxito** | - O conteúdo e os elementos da interface devem se ajustar corretamente às diferentes resoluções.<br>- Não devem ocorrer quebras de layout ou sobreposição de elementos.<br>- O sistema deve manter sua funcionalidade e navegabilidade em todas as resoluções testadas.|
 
 
 | **Caso de Teste** | CT18 - Suporte a múltiplos acessos simultâneos | 
