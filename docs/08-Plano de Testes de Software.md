@@ -222,13 +222,12 @@ Passos:
 |**Critério de Êxito** | O usuário doador deve conseguir fazer o login, acessar o painel e visualizar as solicitações de doações disponíveis. <br> O usuário de ONG deve conseguir fazer o login, acessar o painel e visualizar as ofertas de doações cadastradas. |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT06 - Filtrar as solicitações e ofertas de doações por localização e categorias ** 	|
+| **Caso de Teste** 	| **CT06 - Filtrar as solicitações e ofertas de doações por localização e categorias** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-06 - A aplicação deve permitir que os usuários filtrem as solicitações e ofertas de doações exibidos de acordo com localização e categorias. |
 |**Objetivo do Teste** 	| 1. Verificar se os usuários doadores conseguem filtrar as solicitações de doações por localização e categorias. <br> 2. Verificar se os usuários de ONGs conseguem filtrar as ofertas de doações por localização e categorias. |
 | **Passos** 	| Contexto 1: O usuário fez o login como doador <br> - Acessar o painel de doador <br> - Clicar em solicitações de doações <br> - Clicar em filtros <br> - Selecionar o que deseja filtrar (localização e outras categorias) <br> - Aplicar filtros. <br> Contexto 2: O usuário fez login como ONG <br> - Acessar o painel de ONG <br> - Clicar em ofertas de doações <br> - Clicar em filtros <br> - Selecionar o que deseja filtrar (localização e outras categorias) <br> Aplicar filtros. |
-|**Critério de Êxito** | O usuário doador deve conseguir fazer o login, acessar o painel de solicitações de doações e aplicar os filtros desejados. <br>
-O usuário de ONG deve conseguir fazer o login, acessar o painel de ofertas de doações e aplicar os filtros desejados. |
+|**Critério de Êxito** | O usuário doador deve conseguir fazer o login, acessar o painel de solicitações de doações e aplicar os filtros desejados. <br> O usuário de ONG deve conseguir fazer o login, acessar o painel de ofertas de doações e aplicar os filtros desejados. |
 |  	|  	|
 
 | **Caso de Teste** 	| **CT07 - Agendar a entrega da doação** 	|
