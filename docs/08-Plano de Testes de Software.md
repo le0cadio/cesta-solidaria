@@ -257,17 +257,36 @@ Passos:
 | **Caso de Teste** 	| **CT10 -** 	|
 |---	|---	|
 |**Requisito Associado** 	| RF-10 - A aplicação deve permitir que os usuários acompanhem o progresso das doações em que está contribuindo. |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
-|**Critério de Êxito** |  |
+|**Objetivo do Teste** 	|  Verificar se os usuários conseguem acompanhar o progresso das doações em que participam.|
+| **Passos** 	|  Contexto: O usuário fez o login como doador 
+
+- Acessar o painel de doador 
+- Clicar em acompanhar doações 
+- Selecionar doação desejada 
+- Visualizar status da doação 
+
+|
+|**Critério de Êxito** |  A tela acompanhar doação deve retornar todas as doações em que o usuário participa, assim selecionada ele deve ser capaz de visualizar detalhes do status da doação. |
 |  	|  	|
 
 | **Caso de Teste** 	| **CT11 -** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-11 - A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
-|**Critério de Êxito** |  |
+|**Objetivo do Teste** 	|  Verificar se os usuários conseguem cancelar solicitações e ofertas de doações e justifiquem o cancelamento.|
+| **Passos** 	|  Contexto 1: O usuário fez o login como doador;
+- Acessar o painel do doador 
+- Clicar em acompanhar doações 
+- Selecionar doação desejada 
+- Clicar em cancelar doação
+
+Contexto 2: O usuário fez login como ONG;
+- Acessar o painel de ONG 
+- Clicar em solicitações 
+- Selecionar solicitação 
+- Clicar em cancelar solicitação |
+|**Critério de Êxito** |  O usuário doador após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da doação. 
+
+O usuário de ONG após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da solicitação. |
 |  	|  	|
 
 | **Caso de Teste** 	| **CT12 - Enviar notificações sobre doações** 	|
