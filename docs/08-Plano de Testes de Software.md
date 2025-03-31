@@ -214,20 +214,21 @@ Passos:
 - O sistema deve impedir o cadastro de solicitações ou doações sem informações essenciais.
 - O usuário deve receber uma confirmação visual ou notificação após o cadastro bem-sucedido. 
 
-| **Caso de Teste** 	| **CT05 -** 	|
+| **Caso de Teste** 	| **CT05 - Visualizar as solicitações e ofertas de doações disponíveis** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-05 - A aplicação deve permitir a visualização das solicitações e ofertas de doações em aberto no momento. |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
-|**Critério de Êxito** |  |
+|**Objetivo do Teste**  | 1. Verificar se os usuários doadores conseguem visualizar as solicitações de doações disponíveis. <br> 2. Verificar se os usuários de ONGs conseguem visualizar as ofertas de doações disponíveis. |
+| **Passos** 	| Contexto 1: O usuário fez o login como doador <br> - Acessar o painel de doador <br> - Clicar em solitições de doações <br> - Visualizar as solicitações de doações disponíveis. <br> Contexto 2: O usuário fez login como ONG <br> - Acessar o painel de ONG <br> - Clicar em ofertas de doações <br> - Visualizar as ofertas de doações cadastradas. |
+|**Critério de Êxito** | O usuário doador deve conseguir fazer o login, acessar o painel e visualizar as solicitações de doações disponíveis. <br> O usuário de ONG deve conseguir fazer o login, acessar o painel e visualizar as ofertas de doações cadastradas. |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT06 -** 	|
+| **Caso de Teste** 	| **CT06 - Filtrar as solicitações e ofertas de doações por localização e categorias ** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-06 - A aplicação deve permitir que os usuários filtrem as solicitações e ofertas de doações exibidos de acordo com localização e categorias. |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
-|**Critério de Êxito** |  |
+|**Objetivo do Teste** 	| 1. Verificar se os usuários doadores conseguem filtrar as solicitações de doações por localização e categorias. <br> 2. Verificar se os usuários de ONGs conseguem filtrar as ofertas de doações por localização e categorias. |
+| **Passos** 	| Contexto 1: O usuário fez o login como doador <br> - Acessar o painel de doador <br> - Clicar em solicitações de doações <br> - Clicar em filtros <br> - Selecionar o que deseja filtrar (localização e outras categorias) <br> - Aplicar filtros. <br> Contexto 2: O usuário fez login como ONG <br> - Acessar o painel de ONG <br> - Clicar em ofertas de doações <br> - Clicar em filtros <br> - Selecionar o que deseja filtrar (localização e outras categorias) <br> Aplicar filtros. |
+|**Critério de Êxito** | O usuário doador deve conseguir fazer o login, acessar o painel de solicitações de doações e aplicar os filtros desejados. <br>
+O usuário de ONG deve conseguir fazer o login, acessar o painel de ofertas de doações e aplicar os filtros desejados. |
 |  	|  	|
 
 | **Caso de Teste** 	| **CT07 - Agendar a entrega da doação** 	|
