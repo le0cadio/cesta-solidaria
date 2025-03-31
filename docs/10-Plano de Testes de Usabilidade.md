@@ -38,8 +38,7 @@ O planejamento dos testes de usabilidade a serem realizados com usuários são d
 |:---:|---|
 | **Requisito Associado** | RNF - 005 - O sistema deve possuir uma interface simples e intuitiva para facilitar o uso. | 
 | **Objetivo do Teste** |  Verificar se a interface do sistema é simples, intuitiva e facilita o uso, atendendo ao requisito de usabilidade.|
-| **Passos** |  -Acessar a interface inicial do sistema.<br>-Navegar pelas principais funcionalidades sem a utilização de manual ou instruções externas.<br>
--Tentar realizar as ações mais comuns, como login, navegação entre telas, e execução de tarefas principais do sistema (ex: realizar cadastro, consulta de informações, etc).<br>-Observar se os elementos da interface (botões, menus, campos de entrada) estão organizados de maneira clara e de fácil entendimento.<br>-Verificar se as mensagens de erro ou instruções estão apresentadas de forma clara e concisa.|
+| **Passos** |  -Acessar a interface inicial do sistema.<br>-Navegar pelas principais funcionalidades sem a utilização de manual ou instruções externas.<br>-Tentar realizar as ações mais comuns, como login, navegação entre telas, e execução de tarefas principais do sistema (ex: realizar cadastro, consulta de informações, etc).<br>-Observar se os elementos da interface (botões, menus, campos de entrada) estão organizados de maneira clara e de fácil entendimento.<br>-Verificar se as mensagens de erro ou instruções estão apresentadas de forma clara e concisa.|
 | **Critério de Êxito** |  A interface é considerada simples e intuitiva se o usuário conseguir realizar as tarefas principais do sistema sem dificuldades, sem a necessidade de instruções externas, e se todos os elementos de navegação são facilmente compreendidos e acessíveis. Caso o sistema apresente dificuldades significativas de navegação ou não seja possível realizar as tarefas principais, o teste será considerado falho.|
 
 
