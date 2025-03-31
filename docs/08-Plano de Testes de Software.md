@@ -15,8 +15,83 @@ Os testes funcionais a serem realizados no aplicativo são descritos a seguir:
 | **Caso de Teste** 	| **CT01 -** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-01 - A aplicação deve permitir que os usuários façam o seu cadastro. |
-|**Objetivo do Teste** 	|  |
-| **Passos** 	|  |
+|**Objetivo do Teste** 	| verificar se a funcionalidade de cadastro de usuário está operando corretamente, garantindo que os usuários possam se registrar na aplicação com sucesso, de acordo com os requisitos especificados. |
+| **Passos** 	| Objetivo do Teste
+O objetivo deste teste é verificar se a funcionalidade de cadastro de usuário está operando corretamente, garantindo que os usuários possam se registrar na aplicação com sucesso, de acordo com os requisitos especificados.
+
+2. Casos de Teste
+
+Caso de Teste 1 - Cadastro bem-sucedido
+
+Passos:
+
+Acessar a tela de cadastro.
+
+Preencher todos os campos obrigatórios corretamente (Nome(CPF ou CNPJ), E-mail, Senha, Confirmação de Senha, etc.).
+
+Clicar no botão "Cadastrar".
+
+Verificar se o sistema exibe uma mensagem de sucesso e redireciona o usuário para a tela de login ou página inicial.
+
+Critério de Êxito: O usuário é cadastrado com sucesso e recebe uma confirmação adequada.
+
+Caso de Teste 2 - Cadastro com campos obrigatórios em branco
+
+Passos:
+
+Acessar a tela de cadastro.
+
+Deixar um ou mais campos obrigatórios em branco.
+
+Clicar no botão "Cadastrar".
+
+Verificar se o sistema exibe mensagens de erro informando os campos obrigatórios que nao foram preenchidos.
+
+Critério de Êxito: O sistema nao permite o cadastro e exibe mensagens de erro apropriadas.
+
+Caso de Teste 3 - Cadastro com e-mail já existente
+
+Passos:
+
+Acessar a tela de cadastro.
+
+Preencher os campos obrigatórios utilizando um e-mail já cadastrado.
+
+Clicar no botão "Cadastrar".
+
+Verificar se o sistema exibe uma mensagem informando que o e-mail já está sendo usado.
+
+Critério de Êxito: O sistema bloqueia o cadastro e informa que o e-mail já está registrado.
+
+Caso de Teste 4 - Cadastro com senha e confirmação de senha diferentes
+
+Passos:
+
+Acessar a tela de cadastro.
+
+Preencher os campos obrigatórios.
+
+Informar uma senha no campo "Senha" e uma outra senha diferente no campo "Confirmação de Senha".
+
+Clicar no botão "Cadastrar".
+
+Verificar se o sistema exibe uma mensagem de erro informando que as senhas não sao iguais.
+
+Critério de Êxito: O sistema impede o cadastro e exibe uma mensagem de erro adequada.
+
+Caso de Teste 5 - Cadastro com formato de e-mail inválido
+
+Passos:
+
+Acessar a tela de cadastro.
+
+Preencher os campos obrigatórios.
+
+Informar um e-mail em formato inválido
+
+Clicar no botão "Cadastrar".
+
+Verificar se o sistema exibe uma mensagem de erro informando o formato incorreto do e-mail. |
 |**Critério de Êxito** |  |
 |  	|  	|
 
