@@ -34,10 +34,10 @@ A metodologia ágil escolhida para o desenvolvimento deste projeto foi o SCRUM, 
 ### Divisão de Papéis
 A equipe utiliza o Scrum com base:
 
-- Scrum Master: 
-- Product Owner:
-- Equipe de Desenvolvimento: 
-- Equipe de Design: 
+- Scrum Master: Isabela.
+- Product Owner: Michelle.
+- Equipe de Desenvolvimento: Agamenon, Guilherme,  Harrison,  Isabela,  Marcelo e  Michelle.
+- Equipe de Design: Harrison e Guilherme.
 
 ### Processo
 Utilizando o Github Project como ferramenta de apoio, o processo é estruturado da seguinte maneira:
@@ -71,7 +71,11 @@ As ferramentas empregadas no projeto são:
 | Documentos do projeto               | GitHub                             | http://....                            |
 | Projeto de Interface                | Figma                              | https://www.figma.com/files/team/1472257228900137019/project/356507321/Cesta-Solidária?fuid=1485711008903072748                           |
 | Gerenciamento do Projeto            | GitHub Projects                    | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/projects?query=is%3Aopen     |
-| Hospedagem                          | GitHub Pages                       | http://....                            |
+| Hospedagem                          | Azure                        | http://....                            |
+| Arquitetura de solução                          | Lucid                        | https://lucid.app/lucidchart/25fce9dc-fb48-42d8-9f4e-ae2c3e715541/edit?invitationId=inv_a54c3498-1980-4343-b432-723e62eac170
+| Fluxo do Usuário                          | Miro                        | https://miro.com/app/board/uXjVIPTU9mI=/?share_link_id=351773942226
+
+                             
 
 ### Organização de código
 
