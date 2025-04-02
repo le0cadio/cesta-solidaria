@@ -9,7 +9,6 @@
 O projeto Cesta Solidária é uma plataforma web que conecta doadores de cestas básicas e alimentos não perecíveis a ONGs e instituições beneficentes, facilitando a redistribuição para famílias em situação de insegurança alimentar. A solução otimiza a logística de doação, permitindo que empresas, mercados, restaurantes e pessoas físicas cadastrem doações, enquanto instituições podem visualizar, reservar e coordenar a retirada dos alimentos. Com funcionalidades como notificações automáticas, rastreamento de doações e geração de relatórios de impacto, a plataforma busca reduzir o desperdício e combater a fome, alinhando-se aos Objetivos de Desenvolvimento Sustentável
 
 ## Integrantes
-
 * Agamenon Salustino dos Santos
 * Guilherme Moreira Leocadio
 * Harrison Costa Oliveira
