@@ -2,161 +2,20 @@
 
 Os testes funcionais a serem realizados no aplicativo são descritos a seguir:
 
-| **Caso de Teste** 	| **CT01 -** 	|
+| **Caso de Teste** 	| **CT01 -permitir que os usuários façam o seu cadastro** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-01 - A aplicação deve permitir que os usuários façam o seu cadastro. |
 |**Objetivo do Teste** 	| verificar se a funcionalidade de cadastro de usuário está operando corretamente, garantindo que os usuários possam se registrar na aplicação com sucesso, de acordo com os requisitos especificados. |
-| **Passos** 	|
+| **Passos** 	|- Acessar a tela de cadastro.<br> - Preencher todos os campos obrigatórios corretamente (Nome,CPF ou CNPJ), E-mail, Senha, Confirmação de Senha, etc.).<br>- Clicar no botão "Cadastrar".<br>- Verificar se o sistema exibe uma mensagem de sucesso e redireciona o usuário para a tela de login ou página inicial. |
+|**Critério de Êxito**|O usuário é cadastrado com sucesso e recebe uma confirmação adequada. |
 
-**Caso de Teste 1 - Cadastro bem-sucedido**
-
-Passos:
-
-- Acessar a tela de cadastro.
-
-- Preencher todos os campos obrigatórios corretamente (Nome,CPF ou CNPJ), E-mail, Senha, Confirmação de Senha, etc.).
-
-- Clicar no botão "Cadastrar".
-
-- Verificar se o sistema exibe uma mensagem de sucesso e redireciona o usuário para a tela de login ou página inicial.
-
-- Critério de Êxito: O usuário é cadastrado com sucesso e recebe uma confirmação adequada.
-
-**Caso de Teste 2 - Cadastro com campos obrigatórios em branco**
-
-Passos:
-
-- Acessar a tela de cadastro.
-
-- Deixar um ou mais campos obrigatórios em branco.
-
-- Clicar no botão "Cadastrar".
-
-- Verificar se o sistema exibe mensagens de erro informando os campos obrigatórios que nao foram preenchidos.
-
-- Critério de Êxito: O sistema nao permite o cadastro e exibe mensagens de erro apropriadas.
-
-**Caso de Teste 3 - Cadastro com e-mail já existente**
-
-Passos:
-
-- Acessar a tela de cadastro.
-
-- Preencher os campos obrigatórios utilizando um e-mail já cadastrado.
-
-- Clicar no botão "Cadastrar".
-
-- Verificar se o sistema exibe uma mensagem informando que o e-mail já está sendo usado.
-
-- Critério de Êxito: O sistema bloqueia o cadastro e informa que o e-mail já está registrado.
-
-**Caso de Teste 4 - Cadastro com senha e confirmação de senha diferentes**
-
-Passos:
-
-- Acessar a tela de cadastro.
-
-- Preencher os campos obrigatórios.
-
-- Informar uma senha no campo "Senha" e uma outra senha diferente no campo "Confirmação de Senha".
-
-- Clicar no botão "Cadastrar".
-
-- Verificar se o sistema exibe uma mensagem de erro informando que as senhas não sao iguais.
-
-- Critério de Êxito: O sistema impede o cadastro e exibe uma mensagem de erro adequada.
-
-**Caso de Teste 5 - Cadastro com formato de e-mail inválido**
-
-Passos:
-
-- Acessar a tela de cadastro.
-
-- Preencher os campos obrigatórios.
-
-- Informar um e-mail em formato inválido
-
-- Clicar no botão "Cadastrar".
-
-- Verificar se o sistema exibe uma mensagem de erro informando o formato incorreto do e-mail.
-
-| **Caso de Teste** 	| **CT02 -** 	|
+| **Caso de Teste** 	| **CT02 -permitir que os usuários cadastrados realizem o login.** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-02 - A aplicação deve permitir que os usuários cadastrados realizem o login. |
 |**Objetivo do Teste** 	| verificar se a funcionalidade de login de usuário está operando corretamente, garantindo que os usuários cadastrados possam acessar a aplicação com sucesso, de acordo com os requisitos especificados.|
-| **Passos** 	| 
+| **Passos** 	| - Acessar a tela de login.<br> <br>- Inserir um Email, CPF ou CNPJ e senha que sejam válidos.<br>- Clicar no botão "Entrar".<br>- Verificar se o sistema permite o acesso e redireciona o usuário para a página inicial.<br> |
+|**criterio de exito:**| O usuário é autenticado com sucesso e tem acesso ao sistema.|
 
-**Caso de Teste 1 - Login bem-sucedido**
-
-Passos:
-
-- Acessar a tela de login.
-
-- Inserir um Email, CPF ou CNPJ e senha que sejam válidos.
-
-- Clicar no botão "Entrar".
-
-- Verificar se o sistema permite o acesso e redireciona o usuário para a página inicial.
-
-- Critério de Êxito: O usuário é autenticado com sucesso e tem acesso ao sistema.
-
-**Caso de Teste 2 - Login com senha incorreta**
-
-Passos:
-
-- Acessar a tela de login.
-
-- Inserir um Email, CPF ou CNPJ cadastrado e uma senha incorreta.
-
-- Clicar no botão "Entrar".
-
-- Verificar se o sistema exibe uma mensagem de erro informando credenciais inválidas.
-
-- Critério de Êxito: O sistema impede o login e exibe a mensagem de erro apropriada.
-
-**Caso de Teste 3 - Login com Email não cadastrado**
-
-Passos:
-
-- Acessar a tela de login.
-
-- Inserir um Email,CPF ou CNPJ não cadastrado e uma senha válida.
-
-- Clicar no botão "Entrar".
-
-- Verificar se o sistema exibe uma mensagem informando que o Email, CPF ou CNPJ não está registrado.
-
-- Critério de Êxito: O sistema impede o login e exibe uma mensagem de erro adequada.
-
-**Caso de Teste 4 - Login com campos vazios**
-
-Passos:
-
-- Acessar a tela de login.
-
-- Deixar o campo de Email e/ou senha em branco.
-
-- Clicar no botão "Entrar".
-
-- Verificar se o sistema exibe mensagens informando que os campos são obrigatórios.
-
-- Critério de Êxito: O sistema impede o login e exibe mensagens de erro apropriadas.
-
-**Caso de Teste 5 - Login com formato de Email inválido**
-
-Passos:
-
-- Acessar a tela de login.
-
-- Inserir um email em formato inválido
-
-- Inserir uma senha válida.
-
-- Clicar no botão "Entrar".
-
-- Verificar se o sistema exibe uma mensagem informando o formato incorreto do Email.
-
-- Critério de Êxito: O sistema impede o login e exibe uma mensagem de erro adequada.
 
 | **Caso de Teste** 	| **CT03 - Exibir funcionalidades específicas de acordo com o perfil de usuário** 	|
 |---	|---	|
