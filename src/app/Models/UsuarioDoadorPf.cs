@@ -1,16 +1,20 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace app.Models
 {
     public class UsuarioDoadorPf : Usuario
     {
         [Required(ErrorMessage = "Insira o seu nome para prosseguir.")]
+        [DisplayName("Nome")]
         public string NomePf { get; set; }
 
+        [DisplayName("CPF")]
         [Required(ErrorMessage = "Insira o seu CPF para prosseguir")]
         public int Cpf { get; set; }
 
         [Required(ErrorMessage = "Insira a sua data de nascimento para prosseguir")]
+        [DisplayName("Data de nascimento")]
         public DateOnly DataNascimento { get; set; }
     }
 }

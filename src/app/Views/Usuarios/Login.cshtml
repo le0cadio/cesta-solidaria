@@ -1,0 +1,36 @@
+﻿@model app.Models.Usuario
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+
+<h1>Fazer login</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Login">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label">E-mail</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Senha" class="control-label">Senha</label>
+                <input asp-for="Senha" class="form-control" />
+                <span asp-validation-for="Senha" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Fazer login" class="btn btn-primary" disabled/>
+            </div>
+        </form>
+        <h5>@ViewBag.Message</h5>
+    </div>
+</div>
+
+<div>
+    <a asp-controller="Home" asp-action="Index" data-bs-toggle="modal" data-bs-target="#modal-cadastro">Não tem uma conta? Cadastre-se</a>
+</div>
+
