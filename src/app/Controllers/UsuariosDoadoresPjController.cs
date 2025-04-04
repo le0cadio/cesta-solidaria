@@ -51,6 +51,7 @@ namespace app.Controllers
         {
             if (ModelState.IsValid)
             {
+                usuarioDoadorPj.Perfil = (PerfilDeUsuario)1;
                 usuarioDoadorPj.Senha = BCrypt.Net.BCrypt.HashPassword(usuarioDoadorPj.Senha);
                 _context.Add(usuarioDoadorPj);
                 await _context.SaveChangesAsync();
@@ -92,6 +93,7 @@ namespace app.Controllers
                 try
                 {
                     usuarioDoadorPj.Senha = BCrypt.Net.BCrypt.HashPassword(usuarioDoadorPj.Senha);
+                    usuarioDoadorPj.Perfil = (PerfilDeUsuario)1;
                     _context.Update(usuarioDoadorPj);
                     await _context.SaveChangesAsync();
                 }

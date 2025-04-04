@@ -11,7 +11,7 @@ namespace app.Models
 
         [DisplayName("CPF")]
         [Required(ErrorMessage = "Insira o seu CPF para prosseguir")]
-        public int Cpf { get; set; }
+        public string Cpf { get; set; }
 
         [Required(ErrorMessage = "Insira a sua data de nascimento para prosseguir")]
         [DisplayName("Data de nascimento")]

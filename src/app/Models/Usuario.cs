@@ -33,5 +33,13 @@ namespace app.Models
         [Compare("Senha", ErrorMessage = "As senhas inseridas são diferentes.")]
         [NotMapped]
         public string ConfirmaSenha { get; set; }
+
+        public PerfilDeUsuario Perfil {  get; set; }
+    }
+
+    public enum PerfilDeUsuario
+    {
+        Doador = 1,
+        ONG = 2
     }
 }
