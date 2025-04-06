@@ -15,9 +15,9 @@ Definição de como o software é estruturado em termos dos componentes que faze
 
 ## Projeto da Base de Dados
 
-O projeto da base de dados corresponde à representação das entidades e relacionamentos identificadas no Modelo ER, no formato de tabelas, com colunas e chaves primárias/estrangeiras necessárias para representar corretamente as restrições de integridade.
- 
-Para mais informações, consulte o microfundamento "Modelagem de Dados".
+![Screen Shot 2025-04-06 at 20 20 17](https://github.com/user-attachments/assets/7d6e3b5b-8c7a-4219-8eab-eab1527dcd5b)
+
+
 
 ## Tecnologias Utilizadas
 
