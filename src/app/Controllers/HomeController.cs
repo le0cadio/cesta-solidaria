@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using app.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace app.Controllers
@@ -19,6 +20,12 @@ namespace app.Controllers
         }
 
         public IActionResult QuemSomos()
+        {
+            return View();
+        }
+
+        [Authorize]
+        public IActionResult PaginaInicial()
         {
             return View();
         }

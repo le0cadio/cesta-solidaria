@@ -75,7 +75,9 @@ namespace app.Migrations
 
                     b.Property<string>("NomePf")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .ValueGeneratedOnUpdateSometimes()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Nome");
 
                     b.HasDiscriminator().HasValue("UsuarioDoadorPf");
                 });
@@ -94,7 +96,7 @@ namespace app.Migrations
                         .IsRequired()
                         .ValueGeneratedOnUpdateSometimes()
                         .HasColumnType("nvarchar(max)")
-                        .HasColumnName("NomeFantasia");
+                        .HasColumnName("Nome");
 
                     b.Property<string>("RazaoSocial")
                         .IsRequired()
@@ -119,7 +121,7 @@ namespace app.Migrations
                         .IsRequired()
                         .ValueGeneratedOnUpdateSometimes()
                         .HasColumnType("nvarchar(max)")
-                        .HasColumnName("NomeFantasia");
+                        .HasColumnName("Nome");
 
                     b.Property<string>("RazaoSocial")
                         .IsRequired()

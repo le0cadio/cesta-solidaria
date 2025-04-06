@@ -6,9 +6,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using app.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace app.Controllers
 {
+    [Authorize]
     public class UsuariosDoadoresPfController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -16,6 +18,12 @@ namespace app.Controllers
         public UsuariosDoadoresPfController(ApplicationDbContext context)
         {
             _context = context;
+        }
+
+        //GET: UsuariosDoadoresPf
+        public async Task<IActionResult> Index()
+        {
+            return View(await _context.UsuarioDoadorPf.ToListAsync());
         }
 
         // GET: UsuariosDoadoresPf/Details/5
@@ -36,16 +44,17 @@ namespace app.Controllers
             return View(usuarioDoadorPf);
         }
 
+        [AllowAnonymous]
         // GET: UsuariosDoadoresPf/Create
         public IActionResult Create()
         {
             return View();
         }
 
+
         // POST: UsuariosDoadoresPf/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
+        [AllowAnonymous]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("NomePf,Cpf,DataNascimento,Id,Telefone,Endereco,Email,Senha,ConfirmaSenha")] UsuarioDoadorPf usuarioDoadorPf)
         {

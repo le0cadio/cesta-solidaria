@@ -6,9 +6,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using app.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace app.Controllers
 {
+    [Authorize]
     public class UsuariosOngController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -16,6 +18,12 @@ namespace app.Controllers
         public UsuariosOngController(ApplicationDbContext context)
         {
             _context = context;
+        }
+
+        //GET: UsuariosOng
+        public async Task<IActionResult> Index()
+        {
+            return View(await _context.UsuarioOng.ToListAsync());
         }
 
         // GET: UsuariosOng/Details/5
@@ -37,14 +45,14 @@ namespace app.Controllers
         }
 
         // GET: UsuariosOng/Create
+        [AllowAnonymous]
         public IActionResult Create()
         {
             return View();
         }
 
         // POST: UsuariosOng/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Cnpj,NomeFantasia,RazaoSocial,Id,Telefone,Endereco,Email,Senha,ConfirmaSenha")] UsuarioOng usuarioOng)
@@ -77,8 +85,6 @@ namespace app.Controllers
         }
 
         // POST: UsuariosOng/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Cnpj,NomeFantasia,RazaoSocial,Id,Telefone,Endereco,Email,Senha,ConfirmaSenha")] UsuarioOng usuarioOng)
