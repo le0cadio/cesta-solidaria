@@ -17,15 +17,16 @@ O diagrama a seguir representa o fluxo da aplicação, descrevendo as etapas pri
 
 ## Wireframes
 
-![Exemplo de Wireframe](img/wireframe-example.png)
+Os wireframes a seguir representam a estrutura inicial da plataforma, com foco na organização dos conteúdos, hierarquia visual e usabilidade.
 
-São protótipos usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante do layout de elementos fundamentais na interface.
- 
-> **Links Úteis**:
-> - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
-> - [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-> - [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
-> - [Figma](https://www.figma.com/)
-> - [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-> - [Axure](https://www.axure.com/edu) (Licença Educacional)
-> - [InvisionApp](https://www.invisionapp.com/) (Licença Educacional)
+[Acessar Wireframes interativos](https://www.figma.com/design/E9Qz4ftQClhwZc9Kk338ZE/Wireframes---Cesta-Solid%C3%A1ria?node-id=0-1&t=DLwXJq6yzqCap50l-1)
+
+[Acessar Protótipo interativo](https://www.figma.com/proto/E9Qz4ftQClhwZc9Kk338ZE/Wireframes---Cesta-Solid%C3%A1ria?node-id=1-2&p=f&t=67Y1lvHXCmAussEj-1&scaling=contain&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2)
+
+Wireframes com fluxo de usuário doador
+
+<img width="15016" alt="Wireframes Doador - Cesta Solidária" src="https://github.com/user-attachments/assets/af956532-c027-44f4-9e8b-36fe2256935f" />
+
+Wireframes com fluxo de usuário de ONG
+
+<img width="15016" alt="Wireframes ONG - Cesta Solidária" src="https://github.com/user-attachments/assets/9e949449-2f50-4caa-982f-df26a0f2e5ae" />
