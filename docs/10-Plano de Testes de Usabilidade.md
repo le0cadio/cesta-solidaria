@@ -3,7 +3,7 @@
 O planejamento dos testes de usabilidade a serem realizados com usuários são descritos na tabela a seguir:
 
 
-| **Caso de Teste** | CT01 - Compatibilidade com navegadores|  
+| **Caso de Teste** | CT15 - Compatibilidade com navegadores|  
 |:---:|---|
 | **Requisito Associado** | RNF - 001 - O sistema deve ser compatível com os principais navegadores do mercado: Google Chrome, Firefox e Microsoft Edge. | 
 | **Objetivo do Teste** | verificar se o sistema funciona corretamente nos principais navegadores do mercado (Google Chrome, Mozilla Firefox e Microsoft Edge), garantindo compatibilidade, responsividade e usabilidade adequadas para os usuários. | 
@@ -11,14 +11,14 @@ O planejamento dos testes de usabilidade a serem realizados com usuários são d
 | **Critério de Êxito** | O sistema deve carregar corretamente em todos os navegadores, sem erros de layout ou funcionalidades quebradas. |
 
 
-| **Caso de Teste** | CT02 - Implementação de banco de dados relacional. | 
+| **Caso de Teste** | CT16 - Implementação de banco de dados relacional. | 
 |:---:|---|
 | **Requisito Associado** | RNF - 002 -  O sistema deve utilizar um banco de dados relacional  |
 | **Objetivo do Teste** |Verificar se a implementação do banco de dados segue o modelo relacional, garantindo a integridade, normalização e correta estruturação das tabelas e relacionamentos. | 
 | **Passos** | 1. Acessar o banco de dados e validar a existência das tabelas conforme o modelo definido.<br>2. Verificar se as chaves primárias e estrangeiras estão corretamente implementadas.<br>3. Inserir registros de teste para verificar a consistência dos dados.<br>4. Realizar consultas SQL para validar a integridade e os relacionamentos entre as tabelas.<br>5. Testar restrições, como NOT NULL, UNIQUE e CASCADE DELETE, para garantir conformidade com os requisitos do sistema.<br>6. Avaliar a performance de consultas em relação ao volume esperado de dados. |
  **Critério de Êxito** | - Todas as tabelas e relacionamentos devem estar implementados conforme o modelo relacional.<br>- As chaves primárias e estrangeiras devem garantir integridade referencial.<br>- As consultas devem retornar dados consistentes, respeitando os relacionamentos definidos.<br>- O banco de dados deve impedir a inserção de dados inconsistentes ou duplicados indevidamente.<br>- O desempenho das operações deve estar dentro dos parâmetros aceitáveis para o sistema. | 
 
-| **Caso de Teste** | CT03 - Sistema responsivo |
+| **Caso de Teste** | CT17 - Sistema responsivo |
 |:---:|---|
 | **Requisito Associado** | RNF - 003 - O sistema deve ser responsivo, permitindo a visualização em dispositivos com diferentes tamanhos de tela de forma adequada. |
 | **Objetivo do Teste** | Verificar se o sistema se adapta corretamente a diferentes tamanhos de tela, garantindo uma boa experiência de uso em desktops, tablets e smartphones. |
@@ -26,7 +26,7 @@ O planejamento dos testes de usabilidade a serem realizados com usuários são d
 | **Critério de Êxito** | - O conteúdo e os elementos da interface devem se ajustar corretamente às diferentes resoluções.<br>- Não devem ocorrer quebras de layout ou sobreposição de elementos.<br>- O sistema deve manter sua funcionalidade e navegabilidade em todas as resoluções testadas.|
 
 
-| **Caso de Teste** | CT04 - Suporte a múltiplos acessos simultâneos | 
+| **Caso de Teste** | CT18 - Suporte a múltiplos acessos simultâneos | 
 |:---:|---|
 | **Requisito Associado** | RNF - 004 - O sistema deve permitir múltiplos acessos simultâneos.  | 
 | **Objetivo do Teste** | Verificar se o sistema permanece disponível e funcional diante do aumento do tráfego de usuários. | 
@@ -34,7 +34,7 @@ O planejamento dos testes de usabilidade a serem realizados com usuários são d
 | **Critério de Êxito** | Quando o status do teste for "Done", todos os critérios do teste devem ser atendidos e o resultado geral do teste exibido no painel deve ser "Passed".  |
 
 
-| **Caso de Teste** | CT05 - Interface simples e intuitiva| 
+| **Caso de Teste** | CT19 - Interface simples e intuitiva| 
 |:---:|---|
 | **Requisito Associado** | RNF - 005 - O sistema deve possuir uma interface simples e intuitiva para facilitar o uso. | 
 | **Objetivo do Teste** |  Verificar se a interface do sistema é simples, intuitiva e facilita o uso, atendendo ao requisito de usabilidade.|
@@ -42,7 +42,7 @@ O planejamento dos testes de usabilidade a serem realizados com usuários são d
 | **Critério de Êxito** |  A interface é considerada simples e intuitiva se o usuário conseguir realizar as tarefas principais do sistema sem dificuldades, sem a necessidade de instruções externas, e se todos os elementos de navegação são facilmente compreendidos e acessíveis. Caso o sistema apresente dificuldades significativas de navegação ou não seja possível realizar as tarefas principais, o teste será considerado falho.|
 
 
-| **Caso de Teste** | CT06 - Avaliação de estabilidade e desempenho com base em boas práticas de código | 
+| **Caso de Teste** | CT20 - Avaliação de estabilidade e desempenho com base em boas práticas de código | 
 |:---:|---|
 | **Requisito Associado** | RNF - 006 - O sistema deve ser desenvolvido com código bem estruturado, seguindo as melhores práticas. | 
 | **Objetivo do Teste** | Verificar se o sistema apresenta comportamento estável, desempenho adequado e consistência visual/interativa, como reflexo de um código bem estruturado. | 
