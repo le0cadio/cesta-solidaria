@@ -9,8 +9,11 @@ Visão geral da interação do usuário pelas telas do sistema e protótipo inte
 
 ## Diagrama de Fluxo
 
-![Diagrama de Fluxo](https://github.com/user-attachments/assets/7dfc5cd3-a72e-40fa-956d-e5e8e7544c01)
+O diagrama a seguir representa o fluxo da aplicação, descrevendo as etapas principais do processo desde o início até a finalização. Ele serve como apoio visual para o entendimento da lógica do sistema e pode ser consultado de forma interativa por meio do link abaixo.
 
+[Acessar diagrama de fluxo no Miro](https://miro.com/app/board/uXjVIPTU9mI=/?share_link_id=330653847155)
+
+![Diagrama de Fluxo](https://github.com/user-attachments/assets/7dfc5cd3-a72e-40fa-956d-e5e8e7544c01)
 
 ## Wireframes
 
