@@ -1,32 +1,31 @@
-﻿@model app.Models.UsuarioOng
+﻿@model app.Models.UsuarioDoadorPf
 
 @{
-    ViewData["Title"] = "Cadastro";
-    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+    ViewData["Title"] = "Editar dados";
 }
 
-<h1>Cadastro de ONG</h1>
+<h1>Editar dados</h1>
 
-<h4>Preencha as informações a seguir para receber doações de cestas básicas.</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Create">
+        <form asp-action="EditDoadorPf">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
             <div class="form-group">
-                <label asp-for="NomeFantasia" class="control-label">Nome Fantasia</label>
-                <input asp-for="NomeFantasia" class="form-control" />
-                <span asp-validation-for="NomeFantasia" class="text-danger"></span>
+                <label asp-for="NomePf" class="control-label">Nome</label>
+                <input asp-for="NomePf" class="form-control" />
+                <span asp-validation-for="NomePf" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="RazaoSocial" class="control-label">Razão Social</label>
-                <input asp-for="RazaoSocial" class="form-control" />
-                <span asp-validation-for="RazaoSocial" class="text-danger"></span>
+                <label asp-for="Cpf" class="control-label">CPF</label>
+                <input asp-for="Cpf" class="form-control" />
+                <span asp-validation-for="Cpf" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Cnpj" class="control-label">CNPJ</label>
-                <input asp-for="Cnpj" class="form-control" />
-                <span asp-validation-for="Cnpj" class="text-danger"></span>
+                <label asp-for="DataNascimento" class="control-label">Data de Nascimento</label>
+                <input asp-for="DataNascimento" class="form-control" />
+                <span asp-validation-for="DataNascimento" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Telefone" class="control-label">Telefone</label>
@@ -34,7 +33,7 @@
                 <span asp-validation-for="Telefone" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Endereco" class="control-label">Endereço da ONG</label>
+                <label asp-for="Endereco" class="control-label">Endereço</label>
                 <input asp-for="Endereco" class="form-control" />
                 <span asp-validation-for="Endereco" class="text-danger"></span>
             </div>
@@ -51,18 +50,19 @@
             <div class="form-group">
                 <label asp-for="ConfirmaSenha" class="control-label">Confirme sua senha</label>
                 <input asp-for="ConfirmaSenha" class="form-control" />
-                <span asp-validation-for="ConfirmaSenha" class="text-danger"></span>
+                <span asp-validation-for="Senha" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Finalizar cadastro" class="btn btn-primary" />
+                <input type="submit" value="Salvar alterações" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
 
 <div>
-    <a asp-controller="Home" asp-action="Index">Cancelar</a>
+    <a asp-action="Details">Cancelar</a>
 </div>
+
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }

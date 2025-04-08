@@ -1,4 +1,4 @@
-﻿@model app.Models.UsuarioOng
+﻿@model app.Models.UsuarioDoadorPf
 
 @{
     ViewData["Title"] = "Minha conta";
@@ -13,25 +13,25 @@
             Tipo de usuário
         </dt>
         <dd class="col-sm-10">
-            ONG
+            Doador Pessoa Física
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Cnpj)
+            @Html.DisplayNameFor(model => model.NomePf)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Cnpj)
+            @Html.DisplayFor(model => model.NomePf)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NomeFantasia)
+            @Html.DisplayNameFor(model => model.Cpf)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NomeFantasia)
+            @Html.DisplayFor(model => model.Cpf)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.RazaoSocial)
+            @Html.DisplayNameFor(model => model.DataNascimento)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.RazaoSocial)
+            @Html.DisplayFor(model => model.DataNascimento)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Telefone)
@@ -53,8 +53,15 @@
         </dd>
     </dl>
 </div>
+
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Editar dados</a> |
-    <a asp-action="Delete" asp-route-id="@Model?.Id">Excluir conta</a>
-    <a asp-action="Index">Voltar para página inicial</a>
+    <a asp-action="Edit" class="btn btn-primary">Editar dados</a>
+    <a asp-action="Delete" class="btn btn-danger">Excluir conta</a>
+    <a asp-controller="Home" asp-action="PaginaInicial">Voltar para página inicial</a>
 </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

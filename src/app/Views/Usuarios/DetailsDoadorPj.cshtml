@@ -1,32 +1,37 @@
-﻿@model app.Models.UsuarioDoadorPf
+﻿@model app.Models.UsuarioDoadorPj
 
 @{
-    ViewData["Title"] = "Excluir Conta";
+    ViewData["Title"] = "Minha conta";
 }
 
-<h1>Excluir conta</h1>
+<h1>Minha conta</h1>
 
-<h3>Tem certeza de que deseja excluir sua conta?</h3>
 <div>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NomePf)
+        <dt class="col-sm-2">
+            Tipo de usuário
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NomePf)
+        <dd class="col-sm-10">
+            Doador Pessoa Jurídica
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Cpf)
+            @Html.DisplayNameFor(model => model.Cnpj)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Cpf)
+            @Html.DisplayFor(model => model.Cnpj)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DataNascimento)
+            @Html.DisplayNameFor(model => model.NomeFantasia)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DataNascimento)
+            @Html.DisplayFor(model => model.NomeFantasia)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.RazaoSocial)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.RazaoSocial)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Telefone)
@@ -47,10 +52,9 @@
             @Html.DisplayFor(model => model.Email)
         </dd>
     </dl>
-    
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Excluir conta" class="btn btn-danger" /> |
-        <a asp-action="Index">Cancelar</a>
-    </form>
+</div>
+<div>
+    <a asp-action="Edit" class="btn btn-primary">Editar dados</a>
+    <a asp-action="Delete" class="btn btn-danger">Excluir conta</a>
+    <a asp-controller="Home" asp-action="PaginaInicial">Voltar para página inicial</a>
 </div>

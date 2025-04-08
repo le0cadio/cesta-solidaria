@@ -10,7 +10,6 @@ namespace app.Models
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Insira um número de telefone para prosseguir.")]
-        [DataType(DataType.PhoneNumber)]
         [DisplayName("Telefone")]
         public int Telefone { get; set; }
 

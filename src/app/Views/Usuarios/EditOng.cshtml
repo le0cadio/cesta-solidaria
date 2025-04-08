@@ -1,31 +1,30 @@
-﻿@model app.Models.UsuarioDoadorPf
+﻿@model app.Models.UsuarioOng
 
 @{
     ViewData["Title"] = "Editar dados";
 }
 
 <h1>Editar dados</h1>
-
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form asp-action="EditOng">
             <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <label asp-for="NomePf" class="control-label">Nome</label>
-                <input asp-for="NomePf" class="form-control" />
-                <span asp-validation-for="NomePf" class="text-danger"></span>
+                <label asp-for="Cnpj" class="control-label">CNPJ</label>
+                <input asp-for="Cnpj" class="form-control" />
+                <span asp-validation-for="Cnpj" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Cpf" class="control-label">CPF</label>
-                <input asp-for="Cpf" class="form-control" />
-                <span asp-validation-for="Cpf" class="text-danger"></span>
+                <label asp-for="NomeFantasia" class="control-label">Nome Fantasia</label>
+                <input asp-for="NomeFantasia" class="form-control" />
+                <span asp-validation-for="NomeFantasia" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="DataNascimento" class="control-label">Data de Nascimento</label>
-                <input asp-for="DataNascimento" class="form-control" />
-                <span asp-validation-for="DataNascimento" class="text-danger"></span>
+                <label asp-for="RazaoSocial" class="control-label">Razão Social</label>
+                <input asp-for="RazaoSocial" class="form-control" />
+                <span asp-validation-for="RazaoSocial" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Telefone" class="control-label">Telefone</label>
@@ -60,7 +59,7 @@
 </div>
 
 <div>
-    <a asp-action="Index">Voltar</a>
+    <a asp-action="Details">Cancelar</a>
 </div>
 
 @section Scripts {
