@@ -22,9 +22,9 @@ namespace app.Models
             modelBuilder.Entity<UsuarioDoadorPj>().Property(b => b.Cnpj).HasColumnName("Cnpj");
             modelBuilder.Entity<UsuarioOng>().Property(b => b.Cnpj).HasColumnName("Cnpj");
 
-            modelBuilder.Entity<UsuarioDoadorPj>().Property(b => b.NomeFantasia).HasColumnName("Nome");
-            modelBuilder.Entity<UsuarioOng>().Property(b => b.NomeFantasia).HasColumnName("Nome");
-            modelBuilder.Entity<UsuarioDoadorPf>().Property(b => b.NomePf).HasColumnName("Nome");
+            //modelBuilder.Entity<UsuarioDoadorPj>().Property(b => b.NomeFantasia).HasColumnName("Nome");
+            //modelBuilder.Entity<UsuarioOng>().Property(b => b.NomeFantasia).HasColumnName("Nome");
+            //modelBuilder.Entity<UsuarioDoadorPf>().Property(b => b.NomePf).HasColumnName("Nome");
 
             modelBuilder.Entity<UsuarioDoadorPj>().Property(b => b.RazaoSocial).HasColumnName("RazaoSocial");
             modelBuilder.Entity<UsuarioOng>().Property(b => b.RazaoSocial).HasColumnName("RazaoSocial");

@@ -38,6 +38,10 @@ namespace app.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Perfil")
                         .HasColumnType("int");
 
@@ -73,12 +77,6 @@ namespace app.Migrations
                     b.Property<DateOnly>("DataNascimento")
                         .HasColumnType("date");
 
-                    b.Property<string>("NomePf")
-                        .IsRequired()
-                        .ValueGeneratedOnUpdateSometimes()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("Nome");
-
                     b.HasDiscriminator().HasValue("UsuarioDoadorPf");
                 });
 
@@ -91,12 +89,6 @@ namespace app.Migrations
                         .ValueGeneratedOnUpdateSometimes()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("Cnpj");
-
-                    b.Property<string>("NomeFantasia")
-                        .IsRequired()
-                        .ValueGeneratedOnUpdateSometimes()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("Nome");
 
                     b.Property<string>("RazaoSocial")
                         .IsRequired()
@@ -116,12 +108,6 @@ namespace app.Migrations
                         .ValueGeneratedOnUpdateSometimes()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("Cnpj");
-
-                    b.Property<string>("NomeFantasia")
-                        .IsRequired()
-                        .ValueGeneratedOnUpdateSometimes()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("Nome");
 
                     b.Property<string>("RazaoSocial")
                         .IsRequired()

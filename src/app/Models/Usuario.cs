@@ -9,6 +9,9 @@ namespace app.Models
         [Key]
         public int Id { get; set; }
 
+        [Required(ErrorMessage = "Insira o nome para prosseguir.")]
+        public string Nome { get; set; }
+
         [Required(ErrorMessage = "Insira um número de telefone para prosseguir.")]
         [DisplayName("Telefone")]
         public int Telefone { get; set; }
