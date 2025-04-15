@@ -17,8 +17,22 @@ namespace app.Models
         public int Telefone { get; set; }
 
         [Required(ErrorMessage = "Insira um endereço para prosseguir.")]
-        [DisplayName("Endereço")]
-        public string Endereco { get; set; }
+        public string Rua { get; set; }
+        
+        [Required(ErrorMessage = "Insira o número do endereço para prosseguir.")]
+        [DisplayName("Número")]
+        public int Numero { get; set; }
+        
+        public string Complemento { get; set; }
+        
+        [Required(ErrorMessage = "Insira o bairro para prosseguir.")]
+        public string Bairro { get; set; }
+        
+        [Required(ErrorMessage = "Insira a cidade para prosseguir.")]
+        public string Cidade { get; set; }
+        
+        [Required(ErrorMessage = "Insira o estado para prosseguir.")]
+        public string Estado { get; set; }
 
         [Required(ErrorMessage = "Insira um e-mail para prosseguir.")]
         [EmailAddress(ErrorMessage = "E-mail em formato inválido.")]

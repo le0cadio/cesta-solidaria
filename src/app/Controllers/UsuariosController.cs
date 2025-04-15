@@ -33,7 +33,7 @@ namespace app.Controllers
         [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateDoadorPf([Bind("Nome,Cpf,DataNascimento,Id,Telefone,Endereco,Email,Senha,ConfirmaSenha")] UsuarioDoadorPf usuarioDoadorPf)
+        public async Task<IActionResult> CreateDoadorPf([Bind("Nome,Cpf,DataNascimento,Id,Telefone,Rua,Numero,Complemento,Bairro,Cidade,Estado,Email,Senha,ConfirmaSenha")] UsuarioDoadorPf usuarioDoadorPf)
         {
             if (ModelState.IsValid)
             {
@@ -57,7 +57,7 @@ namespace app.Controllers
         [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateDoadorPj([Bind("Cnpj,Nome,RazaoSocial,Id,Telefone,Endereco,Email,Senha,ConfirmaSenha")] UsuarioDoadorPj usuarioDoadorPj)
+        public async Task<IActionResult> CreateDoadorPj([Bind("Cnpj,Nome,RazaoSocial,Id,Telefone,Rua,Numero,Complemento,Bairro,Cidade,Estado,Email,Senha,ConfirmaSenha")] UsuarioDoadorPj usuarioDoadorPj)
         {
             if (ModelState.IsValid)
             {
@@ -81,7 +81,7 @@ namespace app.Controllers
         [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateOng([Bind("Cnpj,Nome,RazaoSocial,Id,Telefone,Endereco,Email,Senha,ConfirmaSenha")] UsuarioOng usuarioOng)
+        public async Task<IActionResult> CreateOng([Bind("Cnpj,Nome,RazaoSocial,Id,Telefone,Rua,Numero,Complemento,Bairro,Cidade,Estado,Email,Senha,ConfirmaSenha")] UsuarioOng usuarioOng)
         {
             if (ModelState.IsValid)
             {
@@ -221,7 +221,7 @@ namespace app.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditDoadorPf(int id, [Bind("Nome,Cpf,DataNascimento,Id,Telefone,Endereco,Email,Senha,ConfirmaSenha")] UsuarioDoadorPf usuarioDoadorPf)
+        public async Task<IActionResult> EditDoadorPf(int id, [Bind("Nome,Cpf,DataNascimento,Id,Telefone,Rua,Numero,Complemento,Bairro,Cidade,Estado,Email,Senha,ConfirmaSenha")] UsuarioDoadorPf usuarioDoadorPf)
         {
             if (id != usuarioDoadorPf.Id)
             {
@@ -255,7 +255,7 @@ namespace app.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditDoadorPj(int id, [Bind("Cnpj,Nome,RazaoSocial,Id,Telefone,Endereco,Email,Senha,ConfirmaSenha")] UsuarioDoadorPj usuarioDoadorPj)
+        public async Task<IActionResult> EditDoadorPj(int id, [Bind("Cnpj,Nome,RazaoSocial,Id,Telefone,Rua,Numero,Complemento,Bairro,Cidade,Estado,Email,Senha,ConfirmaSenha")] UsuarioDoadorPj usuarioDoadorPj)
         {
             if (id != usuarioDoadorPj.Id)
             {
@@ -289,7 +289,7 @@ namespace app.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditOng(int id, [Bind("Cnpj,Nome,RazaoSocial,Id,Telefone,Endereco,Email,Senha,ConfirmaSenha")] UsuarioOng usuarioOng)
+        public async Task<IActionResult> EditOng(int id, [Bind("Cnpj,Nome,RazaoSocial,Id,Telefone,Rua,Numero,Complemento,Bairro,Cidade,Estado,Email,Senha,ConfirmaSenha")] UsuarioOng usuarioOng)
         {
             if (id != usuarioOng.Id)
             {

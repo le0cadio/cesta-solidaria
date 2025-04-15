@@ -17,16 +17,21 @@ namespace app.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+                    Nome = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Telefone = table.Column<int>(type: "int", nullable: false),
-                    Endereco = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Rua = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Numero = table.Column<int>(type: "int", nullable: false),
+                    Complemento = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Bairro = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Cidade = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Estado = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Senha = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Perfil = table.Column<int>(type: "int", nullable: false),
                     TipoDeUsuario = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
-                    NomePf = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Cpf = table.Column<int>(type: "int", nullable: true),
+                    Cpf = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     DataNascimento = table.Column<DateOnly>(type: "date", nullable: true),
                     Cnpj = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    NomeFantasia = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     RazaoSocial = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
