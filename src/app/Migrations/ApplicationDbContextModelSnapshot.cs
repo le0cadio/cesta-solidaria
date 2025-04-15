@@ -22,6 +22,82 @@ namespace app.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("app.Models.Ofertas.DataAgendamento", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataDisponivel")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdOferta")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdOferta");
+
+                    b.ToTable("DataAgendamentoOferta");
+                });
+
+            modelBuilder.Entity("app.Models.Ofertas.ItemOferta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Alimento")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdOferta")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdOferta");
+
+                    b.ToTable("ItemOferta");
+                });
+
+            modelBuilder.Entity("app.Models.Ofertas.OfertaDoacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataAgendada")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DataCadastro")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DataConclusao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsCestaCompleta")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("QtdeCestas")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TipoTransporte")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("OfertaDoacao");
+                });
+
             modelBuilder.Entity("app.Models.Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -135,6 +211,35 @@ namespace app.Migrations
                         .HasColumnName("RazaoSocial");
 
                     b.HasDiscriminator().HasValue("UsuarioOng");
+                });
+
+            modelBuilder.Entity("app.Models.Ofertas.DataAgendamento", b =>
+                {
+                    b.HasOne("app.Models.Ofertas.OfertaDoacao", "Oferta")
+                        .WithMany("DatasAgendamento")
+                        .HasForeignKey("IdOferta")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Oferta");
+                });
+
+            modelBuilder.Entity("app.Models.Ofertas.ItemOferta", b =>
+                {
+                    b.HasOne("app.Models.Ofertas.OfertaDoacao", "Oferta")
+                        .WithMany("ItensOferta")
+                        .HasForeignKey("IdOferta")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Oferta");
+                });
+
+            modelBuilder.Entity("app.Models.Ofertas.OfertaDoacao", b =>
+                {
+                    b.Navigation("DatasAgendamento");
+
+                    b.Navigation("ItensOferta");
                 });
 #pragma warning restore 612, 618
         }
