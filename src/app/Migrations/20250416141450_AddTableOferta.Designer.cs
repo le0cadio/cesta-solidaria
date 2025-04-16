@@ -12,7 +12,7 @@ using app.Models;
 namespace app.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250415213327_AddTableOferta")]
+    [Migration("20250416141450_AddTableOferta")]
     partial class AddTableOferta
     {
         /// <inheritdoc />
@@ -43,7 +43,7 @@ namespace app.Migrations
 
                     b.HasIndex("IdOferta");
 
-                    b.ToTable("DataAgendamento");
+                    b.ToTable("DataAgendamentoOferta");
                 });
 
             modelBuilder.Entity("app.Models.Ofertas.ItemOferta", b =>
@@ -84,16 +84,29 @@ namespace app.Migrations
                     b.Property<DateTime>("DataConclusao")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("IdUsuarioDoador")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdUsuarioOng")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsCestaCompleta")
                         .HasColumnType("bit");
 
                     b.Property<int>("QtdeCestas")
                         .HasColumnType("int");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.Property<int>("TipoTransporte")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IdUsuarioDoador");
+
+                    b.HasIndex("IdUsuarioOng");
 
                     b.ToTable("OfertaDoacao");
                 });
@@ -237,9 +250,35 @@ namespace app.Migrations
 
             modelBuilder.Entity("app.Models.Ofertas.OfertaDoacao", b =>
                 {
+                    b.HasOne("app.Models.Usuario", "UsuarioDoador")
+                        .WithMany("OfertasFeitas")
+                        .HasForeignKey("IdUsuarioDoador")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("app.Models.Usuario", "UsuarioOng")
+                        .WithMany("OfertasRecebidas")
+                        .HasForeignKey("IdUsuarioOng")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("UsuarioDoador");
+
+                    b.Navigation("UsuarioOng");
+                });
+
+            modelBuilder.Entity("app.Models.Ofertas.OfertaDoacao", b =>
+                {
                     b.Navigation("DatasAgendamento");
 
                     b.Navigation("ItensOferta");
+                });
+
+            modelBuilder.Entity("app.Models.Usuario", b =>
+                {
+                    b.Navigation("OfertasFeitas");
+
+                    b.Navigation("OfertasRecebidas");
                 });
 #pragma warning restore 612, 618
         }

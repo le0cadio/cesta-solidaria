@@ -10,7 +10,6 @@ namespace app.Models.Ofertas
         public int Id { get; set; }
 
         public int IdOferta { get; set; }
-
         [ForeignKey("IdOferta")]
         public OfertaDoacao Oferta { get; set; }
 

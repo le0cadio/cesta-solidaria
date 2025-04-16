@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel;
+using app.Models.Ofertas;
 
 namespace app.Models
 {
@@ -16,9 +17,10 @@ namespace app.Models
         [DisplayName("Telefone")]
         public int Telefone { get; set; }
 
+        //Dados de endereço
         [Required(ErrorMessage = "Insira um endereço para prosseguir.")]
         public string Rua { get; set; }
-        
+
         [Required(ErrorMessage = "Insira o número do endereço para prosseguir.")]
         [DisplayName("Número")]
         public int Numero { get; set; }
@@ -51,6 +53,10 @@ namespace app.Models
         public string ConfirmaSenha { get; set; }
 
         public PerfilDeUsuario Perfil {  get; set; }
+
+        public ICollection<OfertaDoacao> OfertasFeitas { get; set; }
+
+        public ICollection<OfertaDoacao> OfertasRecebidas { get; set; }
     }
 
     public enum PerfilDeUsuario

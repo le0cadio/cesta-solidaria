@@ -10,7 +10,15 @@ namespace app.Models.Ofertas
         [Key]
         public int Id { get; set; }
 
-        public DateTime DataCadastro { get; set; }
+        [ForeignKey("UsuarioDoador")]
+        public int IdUsuarioDoador { get; set; }
+        public Usuario UsuarioDoador { get; set; }
+
+        [ForeignKey("UsuarioOng")]
+        public int IdUsuarioOng { get; set; }
+        public Usuario UsuarioOng { get; set; }
+
+        public DateTime DataCadastro { get; set; } = DateTime.Now;
 
         public Status Status { get; set; }
 

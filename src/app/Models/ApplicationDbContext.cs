@@ -37,13 +37,27 @@ namespace app.Models
                 .Property(b => b.RazaoSocial)
                 .HasColumnName("RazaoSocial");
 
+            modelBuilder.Entity<OfertaDoacao>()
+                .HasOne(rd => rd.UsuarioDoador)
+                .WithMany(r => r.OfertasFeitas)
+                .HasForeignKey(d => d.IdUsuarioDoador)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<OfertaDoacao>()
+                .HasOne(rd => rd.UsuarioOng)
+                .WithMany(r => r.OfertasRecebidas)
+                .HasForeignKey(d => d.IdUsuarioOng)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<ItemOferta>()
                 .HasOne(rd => rd.Oferta)
-                .WithMany(r => r.ItensOferta);
+                .WithMany(r => r.ItensOferta)
+                .HasForeignKey(d => d.IdOferta);
 
             modelBuilder.Entity<DataAgendamento>()
                 .HasOne(rd => rd.Oferta)
-                .WithMany(r => r.DatasAgendamento);
+                .WithMany(r => r.DatasAgendamento)
+                .HasForeignKey(d => d.IdOferta);
 
             base.OnModelCreating(modelBuilder);
         }

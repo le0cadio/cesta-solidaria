@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using app.Models.Ofertas;
 
 namespace app.Models
 {
@@ -9,11 +10,6 @@ namespace app.Models
         [DisplayName("CNPJ")]
         public string Cnpj { get; set; }
 
-        /*
-        [Required(ErrorMessage = "Insira o Nome Fantasia da empresa para prosseguir.")]
-        [DisplayName("Nome Fantasia")]
-        public string NomeFantasia { get; set; }
-        */
         [Required(ErrorMessage = "Insira a Razão Social da empresa para prosseguir.")]
         [DisplayName("Razão Social")]
         public string RazaoSocial { get; set; }
