@@ -1,0 +1,14 @@
+﻿@model app.ViewModels.ItemDoacaoViewModel
+
+<tr data-clientid="@Model.ClientId">
+    <td>@Html.DisplayFor(m => m.AlimentoNaoPerecivel)</td>
+    <td>@Html.DisplayFor(m => m.QtdeItem)</td>
+    <td>@Html.DisplayFor(m => m.MedidaItem)</td>
+    <td>
+        <button type="button" class="btn btn-danger btn-sm remover-item">Remover</button>
+        @Html.HiddenFor(m => m.AlimentoNaoPerecivel)
+        @Html.HiddenFor(m => m.QtdeItem)
+        @Html.HiddenFor(m => m.MedidaItem)
+        @Html.HiddenFor(m => m.ClientId)
+    </td>
+</tr>

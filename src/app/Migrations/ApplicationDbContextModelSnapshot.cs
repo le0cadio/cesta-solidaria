@@ -22,7 +22,7 @@ namespace app.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("app.Models.Ofertas.DataAgendamento", b =>
+            modelBuilder.Entity("app.Models.DataAgendamentoOferta", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -30,8 +30,11 @@ namespace app.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("DataDisponivel")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("Data")
+                        .HasColumnType("date");
+
+                    b.Property<TimeSpan>("Horario")
+                        .HasColumnType("time");
 
                     b.Property<int>("IdOferta")
                         .HasColumnType("int");
@@ -43,7 +46,7 @@ namespace app.Migrations
                     b.ToTable("DataAgendamentoOferta");
                 });
 
-            modelBuilder.Entity("app.Models.Ofertas.ItemOferta", b =>
+            modelBuilder.Entity("app.Models.ItemOferta", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -57,6 +60,12 @@ namespace app.Migrations
                     b.Property<int>("IdOferta")
                         .HasColumnType("int");
 
+                    b.Property<int>("MedidaItem")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QtdeItem")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IdOferta");
@@ -64,7 +73,7 @@ namespace app.Migrations
                     b.ToTable("ItemOferta");
                 });
 
-            modelBuilder.Entity("app.Models.Ofertas.OfertaDoacao", b =>
+            modelBuilder.Entity("app.Models.OfertaDoacao", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -72,19 +81,19 @@ namespace app.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("DataAgendada")
+                    b.Property<DateTime?>("DataAgendada")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("DataCadastro")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("DataConclusao")
+                    b.Property<DateTime?>("DataConclusao")
                         .HasColumnType("datetime2");
 
                     b.Property<int>("IdUsuarioDoador")
                         .HasColumnType("int");
 
-                    b.Property<int>("IdUsuarioOng")
+                    b.Property<int?>("IdUsuarioOng")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsCestaCompleta")
@@ -125,7 +134,6 @@ namespace app.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Complemento")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
@@ -223,9 +231,9 @@ namespace app.Migrations
                     b.HasDiscriminator().HasValue("UsuarioOng");
                 });
 
-            modelBuilder.Entity("app.Models.Ofertas.DataAgendamento", b =>
+            modelBuilder.Entity("app.Models.DataAgendamentoOferta", b =>
                 {
-                    b.HasOne("app.Models.Ofertas.OfertaDoacao", "Oferta")
+                    b.HasOne("app.Models.OfertaDoacao", "Oferta")
                         .WithMany("DatasAgendamento")
                         .HasForeignKey("IdOferta")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -234,9 +242,9 @@ namespace app.Migrations
                     b.Navigation("Oferta");
                 });
 
-            modelBuilder.Entity("app.Models.Ofertas.ItemOferta", b =>
+            modelBuilder.Entity("app.Models.ItemOferta", b =>
                 {
-                    b.HasOne("app.Models.Ofertas.OfertaDoacao", "Oferta")
+                    b.HasOne("app.Models.OfertaDoacao", "Oferta")
                         .WithMany("ItensOferta")
                         .HasForeignKey("IdOferta")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -245,7 +253,7 @@ namespace app.Migrations
                     b.Navigation("Oferta");
                 });
 
-            modelBuilder.Entity("app.Models.Ofertas.OfertaDoacao", b =>
+            modelBuilder.Entity("app.Models.OfertaDoacao", b =>
                 {
                     b.HasOne("app.Models.Usuario", "UsuarioDoador")
                         .WithMany("OfertasFeitas")
@@ -256,15 +264,14 @@ namespace app.Migrations
                     b.HasOne("app.Models.Usuario", "UsuarioOng")
                         .WithMany("OfertasRecebidas")
                         .HasForeignKey("IdUsuarioOng")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("UsuarioDoador");
 
                     b.Navigation("UsuarioOng");
                 });
 
-            modelBuilder.Entity("app.Models.Ofertas.OfertaDoacao", b =>
+            modelBuilder.Entity("app.Models.OfertaDoacao", b =>
                 {
                     b.Navigation("DatasAgendamento");
 

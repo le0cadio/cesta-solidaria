@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace app.Models.Ofertas
+namespace app.Models
 {
     [Table("ItemOferta")]
     public class ItemOferta
@@ -15,5 +15,19 @@ namespace app.Models.Ofertas
         public OfertaDoacao Oferta { get; set; }
 
         public AlimentoNaoPerecivel Alimento { get; set; }
+
+        public int QtdeItem { get; set; }
+
+        public MedidaItem MedidaItem { get; set; }
+    }
+
+    public enum MedidaItem
+    {
+        Unidade,
+        Quilo,
+        Litro,
+        Pacote,
+        Caixa,
+        Outro
     }
 }

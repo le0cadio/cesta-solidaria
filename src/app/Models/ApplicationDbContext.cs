@@ -1,6 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using app.Models;
-using app.Models.Ofertas;
 
 namespace app.Models
 {
@@ -13,7 +11,7 @@ namespace app.Models
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<OfertaDoacao> OfertasDoacao { get; set; }
         public DbSet<ItemOferta> ItensOferta { get; set; }
-        public DbSet<DataAgendamento> DatasAgendamento { get; set; }
+        public DbSet<DataAgendamentoOferta> DatasAgendamentoOferta { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -54,7 +52,7 @@ namespace app.Models
                 .WithMany(r => r.ItensOferta)
                 .HasForeignKey(d => d.IdOferta);
 
-            modelBuilder.Entity<DataAgendamento>()
+            modelBuilder.Entity<DataAgendamentoOferta>()
                 .HasOne(rd => rd.Oferta)
                 .WithMany(r => r.DatasAgendamento)
                 .HasForeignKey(d => d.IdOferta);

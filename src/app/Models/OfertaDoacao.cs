@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace app.Models.Ofertas
+namespace app.Models
 {
     [Table("OfertaDoacao")]
     public class OfertaDoacao
@@ -15,26 +15,23 @@ namespace app.Models.Ofertas
         public Usuario UsuarioDoador { get; set; }
 
         [ForeignKey("UsuarioOng")]
-        public int IdUsuarioOng { get; set; }
+        public int? IdUsuarioOng { get; set; }
         public Usuario UsuarioOng { get; set; }
 
         public DateTime DataCadastro { get; set; } = DateTime.Now;
 
-        public Status Status { get; set; }
+        public Status Status { get; set; } = (Status)0;
 
         public bool IsCestaCompleta { get; set; }
-
         public int QtdeCestas { get; set; }
 
         public ICollection<ItemOferta> ItensOferta { get; set; }
 
         public TipoTransporte TipoTransporte { get; set; }
 
-        public ICollection<DataAgendamento> DatasAgendamento { get; set; }
-
-        public DateTime DataAgendada { get; set; }
-
-        public DateTime DataConclusao { get; set; }
+        public ICollection<DataAgendamentoOferta> DatasAgendamento { get; set; }
+        public DateTime? DataAgendada { get; set; }
+        public DateTime? DataConclusao { get; set; }
     }
 
     public enum TipoTransporte 
