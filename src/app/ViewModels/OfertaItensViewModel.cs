@@ -9,7 +9,6 @@ namespace app.ViewModels
     {
         public AlimentoNaoPerecivel Alimento { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "Adicione pelo menos um alimento para doar")]
         public List<ItemDoacaoViewModel> ItensDoacao { get; set; } = new();
 
         [BindNever]

@@ -12,12 +12,11 @@ namespace app.ViewModels
         [DisplayName("Como deseja fazer a entrega da doação?")]
         public TipoTransporte TipoTransporte { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "Adicione pelo menos uma data para entrega da doação")]
-        public List<DataAgendamentoViewModel> DatasAgendamento { get; set; } = new();
+        public List<OpcaoAgendamentoViewModel> OpcoesAgendamento { get; set; } = new();
 
         public EnderecoViewModel EnderecoDoador { get; set; }
 
         [BindNever]
-        public DataAgendamentoViewModel NewDate { get; set; } = new();
+        public OpcaoAgendamentoViewModel NewOpcao { get; set; } = new();
     }
 }

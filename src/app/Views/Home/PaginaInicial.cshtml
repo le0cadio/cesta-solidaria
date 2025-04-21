@@ -4,9 +4,16 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Página Inicial</h1>
+@if (User.IsInRole("ONG"))
+{
+    <h1>Painel da ONG</h1>
+}
 
-<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEscolherTipo">Oferecer uma doação</button>
+@if (User.IsInRole("Doador"))
+{
+    <h1>Painel do Doador</h1>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEscolherTipo">Oferecer uma doação</button>
+}
 
 <div class="modal fade" id="modalEscolherTipo" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">

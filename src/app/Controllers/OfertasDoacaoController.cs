@@ -14,7 +14,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace app.Controllers
 {
-    [Authorize(Roles ="Doador")]
+    [Authorize(Roles = "Doador")]
     public class OfertasDoacaoController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -28,7 +28,6 @@ namespace app.Controllers
         public IActionResult CreateOfertaCestas()
         {
             var model = new OfertaCestasViewModel();
-
             return View(model);
         }
 
@@ -48,16 +47,16 @@ namespace app.Controllers
                     IsCestaCompleta = true,
                     QtdeCestas = model.QtdeCestas,
                     TipoTransporte = model.TipoTransporte,
-                    DatasAgendamento = model.DatasAgendamento?.Select(d => new DataAgendamentoOferta
+                    OpcoesAgendamento = model.OpcoesAgendamento?.Select(d => new OpcaoAgendamentoOferta
                     {
-                        Data = d.Data,
-                        Horario = d.Horario
+                        DiaDaSemana = d.DiaDaSemana,
+                        HorarioInicio = d.HorarioInicio,
+                        HorarioFinal = d.HorarioFinal
                     }).ToList()
                 };
 
                 _context.Add(ofertaDoacao);
                 await _context.SaveChangesAsync();
-
                 return RedirectToAction(nameof(CreateConfirmed));
             }
             return View(model);
@@ -93,10 +92,11 @@ namespace app.Controllers
                         QtdeItem = i.QtdeItem,
                         MedidaItem = i.MedidaItem
                     }).ToList(),
-                    DatasAgendamento = model.DatasAgendamento?.Select(d => new DataAgendamentoOferta
+                    OpcoesAgendamento = model.OpcoesAgendamento?.Select(d => new OpcaoAgendamentoOferta
                     {
-                        Data = d.Data,
-                        Horario = d.Horario
+                        DiaDaSemana = d.DiaDaSemana,
+                        HorarioInicio = d.HorarioInicio,
+                        HorarioFinal = d.HorarioFinal
                     }).ToList()
                 };
 
@@ -109,7 +109,7 @@ namespace app.Controllers
             return View(model);
         }
 
-        // AJAX action to add an item to the list
+        // AJAX para adicionar item na doação
         [HttpPost]
         public IActionResult AddItemDoacaoRow([FromBody] ItemDoacaoViewModel item)
         {
@@ -118,13 +118,13 @@ namespace app.Controllers
             return PartialView("_ItemDoacaoRow", item);
         }
 
-        // AJAX action to add a date to the list
+        // AJAX para adicionar opções de agendamento
         [HttpPost]
-        public IActionResult AddOpcaoDataRow([FromBody] DataAgendamentoViewModel data)
+        public IActionResult AddOpcaoAgendamentoRow([FromBody] OpcaoAgendamentoViewModel opcao)
         {
-            data.ClientId = Guid.NewGuid();
-            ViewData.TemplateInfo.HtmlFieldPrefix = $"DatasAgendamento[{data.ClientId}]";
-            return PartialView("_OpcaoDataRow", data);
+            opcao.ClientId = Guid.NewGuid();
+            ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
+            return PartialView("_OpcaoAgendamentoRow", opcao);
         }
 
         //GET: OfertasDoacao/CreateConfirmed
@@ -132,10 +132,10 @@ namespace app.Controllers
         {
             return View();
         }
-
     }
 }
         /*
+        Métodos padrão gerados pelo MVC
         // POST: OfertasDoacao/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]

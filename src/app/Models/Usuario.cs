@@ -52,10 +52,6 @@ namespace app.Models
         public string ConfirmaSenha { get; set; }
 
         public PerfilDeUsuario Perfil {  get; set; }
-
-        public ICollection<OfertaDoacao> OfertasFeitas { get; set; }
-
-        public ICollection<OfertaDoacao> OfertasRecebidas { get; set; }
     }
 
     public enum PerfilDeUsuario

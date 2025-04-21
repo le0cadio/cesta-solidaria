@@ -10,26 +10,29 @@ namespace app.Models
         [Key]
         public int Id { get; set; }
 
+        [Required]
         [ForeignKey("UsuarioDoador")]
         public int IdUsuarioDoador { get; set; }
         public Usuario UsuarioDoador { get; set; }
 
-        [ForeignKey("UsuarioOng")]
-        public int? IdUsuarioOng { get; set; }
-        public Usuario UsuarioOng { get; set; }
-
+        [Required]
         public DateTime DataCadastro { get; set; } = DateTime.Now;
 
+        [Required]
         public Status Status { get; set; } = (Status)0;
 
+        [Required]
         public bool IsCestaCompleta { get; set; }
+
+        [Required]
         public int QtdeCestas { get; set; }
 
         public ICollection<ItemOferta> ItensOferta { get; set; }
 
+        [Required]
         public TipoTransporte TipoTransporte { get; set; }
 
-        public ICollection<DataAgendamentoOferta> DatasAgendamento { get; set; }
+        public ICollection<OpcaoAgendamentoOferta> OpcoesAgendamento { get; set; }
         public DateTime? DataAgendada { get; set; }
         public DateTime? DataConclusao { get; set; }
     }

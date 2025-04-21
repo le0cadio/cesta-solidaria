@@ -12,8 +12,8 @@ using app.Models;
 namespace app.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250420144913_Update01DataAgendamento")]
-    partial class Update01DataAgendamento
+    [Migration("20250421164009_AddOfertaDoacao")]
+    partial class AddOfertaDoacao
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,30 +24,6 @@ namespace app.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
-
-            modelBuilder.Entity("app.Models.DataAgendamentoOferta", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateOnly>("Data")
-                        .HasColumnType("date");
-
-                    b.Property<TimeSpan>("Horario")
-                        .HasColumnType("time");
-
-                    b.Property<int>("IdOferta")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("IdOferta");
-
-                    b.ToTable("DataAgendamentoOferta");
-                });
 
             modelBuilder.Entity("app.Models.ItemOferta", b =>
                 {
@@ -118,6 +94,33 @@ namespace app.Migrations
                     b.HasIndex("IdUsuarioOng");
 
                     b.ToTable("OfertaDoacao");
+                });
+
+            modelBuilder.Entity("app.Models.OpcaoAgendamentoOferta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DiaDaSemana")
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan>("HorarioFinal")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan>("HorarioInicio")
+                        .HasColumnType("time");
+
+                    b.Property<int>("IdOferta")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdOferta");
+
+                    b.ToTable("OpcaoAgendamentoOferta");
                 });
 
             modelBuilder.Entity("app.Models.Usuario", b =>
@@ -234,17 +237,6 @@ namespace app.Migrations
                     b.HasDiscriminator().HasValue("UsuarioOng");
                 });
 
-            modelBuilder.Entity("app.Models.DataAgendamentoOferta", b =>
-                {
-                    b.HasOne("app.Models.OfertaDoacao", "Oferta")
-                        .WithMany("DatasAgendamento")
-                        .HasForeignKey("IdOferta")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Oferta");
-                });
-
             modelBuilder.Entity("app.Models.ItemOferta", b =>
                 {
                     b.HasOne("app.Models.OfertaDoacao", "Oferta")
@@ -274,11 +266,22 @@ namespace app.Migrations
                     b.Navigation("UsuarioOng");
                 });
 
+            modelBuilder.Entity("app.Models.OpcaoAgendamentoOferta", b =>
+                {
+                    b.HasOne("app.Models.OfertaDoacao", "Oferta")
+                        .WithMany("OpcoesAgendamento")
+                        .HasForeignKey("IdOferta")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Oferta");
+                });
+
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
                 {
-                    b.Navigation("DatasAgendamento");
-
                     b.Navigation("ItensOferta");
+
+                    b.Navigation("OpcoesAgendamento");
                 });
 
             modelBuilder.Entity("app.Models.Usuario", b =>

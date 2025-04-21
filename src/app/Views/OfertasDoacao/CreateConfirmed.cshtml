@@ -4,5 +4,27 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>CreateConfirmed</h1>
+<h1>Oferta de doação cadastrada com sucesso!</h1>
+
+<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEscolherTipo">Oferecer outra doação</button>
+<a asp-controller="Home" asp-action="PaginaInicial">Voltar para início</a>
+
+<div class="modal fade" id="modalEscolherTipo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <partial name="~/Views/OfertasDoacao/_TipoDeOferta.cshtml" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
 

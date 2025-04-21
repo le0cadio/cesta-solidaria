@@ -69,17 +69,25 @@
                 <span asp-validation-for="TipoTransporte" class="text-danger"></span>
             </div>
 
+            
             <h5>Adicionar opções de agendamento</h5>
             <div class="row">
                 <div class="form-group col-md-3">
-                    <label asp-for="NewDate.Data" class="control-label">Data</label>
-                    <input asp-for="NewDate.Data" type="date" class="form-control" />
-                    <span asp-validation-for="NewDate.Data" class="text-danger"></span>
+                    <label asp-for="NewOpcao.DiaDaSemana" class="control-label">Dia da semana</label>
+                    <select asp-for="NewOpcao.DiaDaSemana" asp-items="@Html.GetEnumSelectList<DiaDaSemana>()" class="form-control">
+                        <option value="">-- Selecione --</option>
+                    </select>
+                    <span asp-validation-for="NewOpcao.DiaDaSemana" class="text-danger"></span>
                 </div>
                 <div class="form-group col-md-2">
-                    <label asp-for="NewDate.Horario" class="control-label">Horário</label>
-                    <input asp-for="NewDate.Horario" type="time" class="form-control" />
-                    <span asp-validation-for="NewDate.Horario" class="text-danger"></span>
+                    <label asp-for="NewOpcao.HorarioInicio" class="control-label">Horário de início</label>
+                    <input asp-for="NewOpcao.HorarioInicio" type="time" class="form-control" />
+                    <span asp-validation-for="NewOpcao.HorarioInicio" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-2">
+                    <label asp-for="NewOpcao.HorarioFinal" class="control-label">Horário final</label>
+                    <input asp-for="NewOpcao.HorarioFinal" type="time" class="form-control" />
+                    <span asp-validation-for="NewOpcao.HorarioFinal" class="text-danger"></span>
                 </div>
                 <div class="form-group col-md-2">
                     <label class="control-label">&nbsp;</label>
@@ -91,19 +99,19 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Data</th>
+                        <th>Dia da semana</th>
                         <th>Horário</th>
                         <th></th>
                     </tr>
                 </thead>
                 <tbody id="listaOpcoesAgendamento">
-                    @foreach (var data in Model.DatasAgendamento)
+                    @foreach (var opcao in Model.OpcoesAgendamento)
                     {
-                        ViewData.TemplateInfo.HtmlFieldPrefix = $"DatasAgendamento[{data.ClientId}]";
-                        <partial name="_OpcaoDataRow" model="data" />
+                        ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
+                        <partial name="_OpcaoAgendamentoRow" model="opcao" />
                     }
                 </tbody>
-            </table>
+            </table> 
 
             <div class="form-group">
                 <input type="submit" value="Cadastrar oferta" class="btn btn-primary" />
@@ -120,11 +128,6 @@
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 
     <script>
-        function formatDateForPayload(dateStr) {
-            const parts = dateStr.split('/');
-            return `${parts[2]}-${parts[1]}-${parts[0]}`;
-        }
-
         $(function() {
 			$('#btnAddItem').click(function() {
 				var itemDoacao = {
@@ -151,17 +154,20 @@
 
             $('#btnAddAgendamento').click(function() {
                 var opcaoAgendamento = {
-                    Data: $('#NewDate_Data').val(),
-                    Horario: $('#NewDate_Horario').val()
+                    DiaDaSemana: parseInt($('#NewOpcao_DiaDaSemana').val()),
+                    HorarioInicio: $('#NewOpcao_HorarioInicio').val(),
+                    HorarioFinal: $('#NewOpcao_HorarioFinal').val()
                 };
                 $.ajax({
-                    url: '@Url.Action("AddOpcaoDataRow", "OfertasDoacao")',
+                    url: '@Url.Action("AddOpcaoAgendamentoRow", "OfertasDoacao")',
                     type: 'POST',
                     contentType: 'application/json', 
                     data: JSON.stringify(opcaoAgendamento),
                     success: function(html) {
                         $('#listaOpcoesAgendamento').append(html);
-                        setDefaultDateTime();
+                        $('#NewOpcao_DiaDaSemana').val('');
+                        $('#NewOpcao_HorarioInicio').val('');
+                        $('#NewOpcao_HorarioFinal').val('');
                     },
                     error: function(xhr) {
                         console.error("Error:", xhr.responseText);
@@ -176,18 +182,6 @@
             $('#listaOpcoesAgendamento').on('click', '.remover-data', function() {
                 $(this).closest('tr').remove();
             });
-
-            function setDefaultDateTime() {
-                const now = new Date();
-                const dateStr = now.toISOString().split('T')[0];
-                const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
-                                now.getMinutes().toString().padStart(2, '0');
-
-                $('#NewDate_Data').val(dateStr);
-                $('#NewDate_Horario').val(timeStr);
-            }
-
-            setDefaultDateTime();
 		});
     </script>
 }
