@@ -16,9 +16,10 @@ namespace app.Models
         [DisplayName("Telefone")]
         public int Telefone { get; set; }
 
+        //Dados de endereço
         [Required(ErrorMessage = "Insira um endereço para prosseguir.")]
         public string Rua { get; set; }
-        
+
         [Required(ErrorMessage = "Insira o número do endereço para prosseguir.")]
         [DisplayName("Número")]
         public int Numero { get; set; }

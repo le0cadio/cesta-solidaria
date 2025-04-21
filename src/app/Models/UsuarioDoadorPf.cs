@@ -5,11 +5,6 @@ namespace app.Models
 {
     public class UsuarioDoadorPf : Usuario
     {
-        /*
-        [Required(ErrorMessage = "Insira o seu nome para prosseguir.")]
-        [DisplayName("Nome")]
-        public string NomePf { get; set; }
-        */
         [DisplayName("CPF")]
         [Required(ErrorMessage = "Insira o seu CPF para prosseguir")]
         public string Cpf { get; set; }

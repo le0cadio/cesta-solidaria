@@ -1,0 +1,187 @@
+﻿@model app.ViewModels.OfertaItensViewModel
+
+@{
+    ViewData["Title"] = "Adicionar Oferta de Doação";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h4>Doação de alimentos não perecíveis</h4>
+
+<hr />
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="CreateOfertaItens" id="formOfertaItens">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <h5>Itens da doação</h5>
+            <div class="row">
+                <div class="form-group col-md-3">
+					<label asp-for="NewItem.AlimentoNaoPerecivel" class="control-label">Alimento</label>
+                    <select asp-for="NewItem.AlimentoNaoPerecivel" asp-items="Html.GetEnumSelectList<AlimentoNaoPerecivel>()" class="form-control">
+						<option value="">-- Selecione --</option>
+                    </select>
+					<span asp-validation-for="NewItem.AlimentoNaoPerecivel" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-2">
+					<label asp-for="NewItem.QtdeItem" class="control-label">Quantidade</label>
+                    <input asp-for="NewItem.QtdeItem" class="form-control" min="1" value="1" />
+					<span asp-validation-for="NewItem.QtdeItem" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-3">
+                    <label asp-for="NewItem.MedidaItem" class="control-label">&nbsp;</label>
+                    <select asp-for="NewItem.MedidaItem" asp-items="Html.GetEnumSelectList<MedidaItem>()" class="form-control">
+						<option value="">-- Selecione --</option>
+                    </select>
+					<span asp-validation-for="NewItem.MedidaItem" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-2">
+					<label class="control-label">&nbsp;</label>
+                    <button type="button" id="btnAddItem" class="btn btn-primary form-control">Adicionar</button>
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+					<tr>
+						<th>Alimento</th>
+						<th>Quantidade</th>
+						<th>Medida</th>
+						<th></th>
+					</tr>
+                </thead>
+                <tbody id="listaItensDoacao">
+                    @foreach (var item in Model.ItensDoacao)
+                    {
+                        ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensDoacao[{item.ClientId}]";
+                        <partial name="_ItemDoacaoRow" model="item" />
+                    }
+                </tbody>
+            </table>
+
+            <h5>Agendamento da entrega</h5>
+            <div class="form-group">
+                <label asp-for="TipoTransporte" class="control-label"></label>
+                <select asp-for="TipoTransporte" class="form-control" asp-items="Html.GetEnumSelectList<TipoTransporte>()">
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="TipoTransporte" class="text-danger"></span>
+            </div>
+
+            
+            <h5>Adicionar opções de agendamento</h5>
+            <div class="row">
+                <div class="form-group col-md-3">
+                    <label asp-for="NewOpcao.DiaDaSemana" class="control-label">Dia da semana</label>
+                    <select asp-for="NewOpcao.DiaDaSemana" asp-items="@Html.GetEnumSelectList<DiaDaSemana>()" class="form-control">
+                        <option value="">-- Selecione --</option>
+                    </select>
+                    <span asp-validation-for="NewOpcao.DiaDaSemana" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-2">
+                    <label asp-for="NewOpcao.HorarioInicio" class="control-label">Horário de início</label>
+                    <input asp-for="NewOpcao.HorarioInicio" type="time" class="form-control" />
+                    <span asp-validation-for="NewOpcao.HorarioInicio" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-2">
+                    <label asp-for="NewOpcao.HorarioFinal" class="control-label">Horário final</label>
+                    <input asp-for="NewOpcao.HorarioFinal" type="time" class="form-control" />
+                    <span asp-validation-for="NewOpcao.HorarioFinal" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-2">
+                    <label class="control-label">&nbsp;</label>
+                    <button type="button" id="btnAddAgendamento" class="btn btn-primary form-control">Adicionar</button>
+                </div>
+            </div>
+
+            <h5>Opções de agendamento</h5>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Dia da semana</th>
+                        <th>Horário</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="listaOpcoesAgendamento">
+                    @foreach (var opcao in Model.OpcoesAgendamento)
+                    {
+                        ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
+                        <partial name="_OpcaoAgendamentoRow" model="opcao" />
+                    }
+                </tbody>
+            </table> 
+
+            <div class="form-group">
+                <input type="submit" value="Cadastrar oferta" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-controller="Home" asp-action="PaginaInicial">Cancelar</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        $(function() {
+			$('#btnAddItem').click(function() {
+				var itemDoacao = {
+					AlimentoNaoPerecivel: parseInt($('#NewItem_AlimentoNaoPerecivel').val()),
+                    QtdeItem: parseInt($('#NewItem_QtdeItem').val()),
+                    MedidaItem: parseInt($('#NewItem_MedidaItem').val())
+				};
+				$.ajax({
+					url: '@Url.Action("AddItemDoacaoRow", "OfertasDoacao")',
+					type: 'POST',
+					contentType: 'application/json',
+					data: JSON.stringify(itemDoacao),
+					success: function(html) {
+						$('#listaItensDoacao').append(html);
+						$('#NewItem_AlimentoNaoPerecivel').val('');
+						$('#NewItem_QtdeItem').val(1);
+						$('#NewItem_MedidaItem').val('');
+					},
+					error: function(xhr) {
+						console.error("Error:", xhr.responseText);
+					}
+				});
+			});
+
+            $('#btnAddAgendamento').click(function() {
+                var opcaoAgendamento = {
+                    DiaDaSemana: parseInt($('#NewOpcao_DiaDaSemana').val()),
+                    HorarioInicio: $('#NewOpcao_HorarioInicio').val(),
+                    HorarioFinal: $('#NewOpcao_HorarioFinal').val()
+                };
+                $.ajax({
+                    url: '@Url.Action("AddOpcaoAgendamentoRow", "OfertasDoacao")',
+                    type: 'POST',
+                    contentType: 'application/json', 
+                    data: JSON.stringify(opcaoAgendamento),
+                    success: function(html) {
+                        $('#listaOpcoesAgendamento').append(html);
+                        $('#NewOpcao_DiaDaSemana').val('');
+                        $('#NewOpcao_HorarioInicio').val('');
+                        $('#NewOpcao_HorarioFinal').val('');
+                    },
+                    error: function(xhr) {
+                        console.error("Error:", xhr.responseText);
+                    }
+                });
+            });
+
+			$('#listaItensDoacao').on('click', '.remover-item', function() {
+				$(this).closest('tr').remove();
+			});
+
+            $('#listaOpcoesAgendamento').on('click', '.remover-data', function() {
+                $(this).closest('tr').remove();
+            });
+		});
+    </script>
+}

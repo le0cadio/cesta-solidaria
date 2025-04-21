@@ -1,0 +1,15 @@
+﻿@model app.ViewModels.ItemDoacaoViewModel
+
+<tr data-clientid="@Model.ClientId">
+    <td>@Html.DisplayFor(m => m.AlimentoNaoPerecivel)</td>
+    <td>@Html.DisplayFor(m => m.QtdeItem)</td>
+    <td>@Html.DisplayFor(m => m.MedidaItem)</td>
+    <td>
+        <button type="button" class="btn btn-danger btn-sm remover-item">Remover</button>
+        <input type="hidden" name="ItensDoacao[@Model.ClientId].AlimentoNaoPerecivel" value="@((int)Model.AlimentoNaoPerecivel)" />
+        <input type="hidden" name="ItensDoacao[@Model.ClientId].QtdeItem" value="@Model.QtdeItem" />
+        <input type="hidden" name="ItensDoacao[@Model.ClientId].MedidaItem" value="@((int)Model.MedidaItem)" />
+        <input type="hidden" name="ItensDoacao[@Model.ClientId].ClientId" value="@Model.ClientId" />
+        <input type="hidden" name="ItensDoacao.Index" value="@Model.ClientId" />
+    </td>
+</tr>
