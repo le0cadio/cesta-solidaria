@@ -1,0 +1,78 @@
+﻿@model ProjetoCestaSolidaria.Models.SolicitacaoDoacao
+@using app.Models
+@using System.ComponentModel.DataAnnotations
+
+@{
+    ViewData["Title"] = "Detalhes da Solicitação de Doação";
+}
+
+<h2>Detalhes da Solicitação de Doação</h2>
+
+<div>
+    <h4>Solicitação</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Nome da ONG</dt>
+        <dd class="col-sm-10">@Model.NomeOng</dd>
+
+        <dt class="col-sm-2">Data da Solicitação</dt>
+        <dd class="col-sm-10">@Model.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
+
+        <dt class="col-sm-2">É cesta completa?</dt>
+        <dd class="col-sm-10">@(Model.IsCestaCompleta ? "Sim" : "Não")</dd>
+
+        <dt class="col-sm-2">Quantidade de cestas</dt>
+        <dd class="col-sm-10">@Model.QtdeCestas</dd>
+
+        <dt class="col-sm-2">Itens solicitados</dt>
+        <dd class="col-sm-10">
+            @if (!Model.IsCestaCompleta && Model.ItensSolicitados?.Any() == true)
+            {
+                <ul>
+                    @foreach (var item in Model.ItensSolicitados.Distinct())
+                    {
+                        var nomeExibicao = item.GetType()
+                        .GetMember(item.ToString())
+                        .First()
+                        .GetCustomAttributes(typeof(DisplayAttribute), false)
+                        .Cast<DisplayAttribute>()
+                        .FirstOrDefault()?.Name ?? item.ToString();
+
+                        var quantidade = Model.ItensSolicitados.Count(x => x == item);
+
+                        <li>@nomeExibicao (@quantidade)</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <em>N/A</em>
+            }
+        </dd>
+
+        <dt class="col-sm-2">Tipo de transporte</dt>
+        <dd class="col-sm-10">@Model.TipoTransporte</dd>
+
+        <dt class="col-sm-2">Agendamentos</dt>
+        <dd class="col-sm-10">
+            @if (Model.DatasAgendamento?.Any() == true)
+            {
+                <ul>
+                    @foreach (var agendamento in Model.DatasAgendamento)
+                    {
+                        <li>@agendamento.DiaSemana - das @agendamento.HorarioInicio.ToString(@"hh\:mm") até @agendamento.HorarioFim.ToString(@"hh\:mm")</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <em>Não informado</em>
+            }
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Voltar à lista</a>
+</div>
