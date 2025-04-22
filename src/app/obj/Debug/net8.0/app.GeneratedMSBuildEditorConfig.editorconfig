@@ -1,0 +1,145 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = app
+build_property.RootNamespace = app
+build_property.ProjectDir = C:\Users\isabe\source\repos\pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria\src\app\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = true
+build_property.MSBuildProjectDirectory = C:\Users\isabe\source\repos\pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria\src\app
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Home/PaginaInicial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQYWdpbmFJbmljaWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Home/QuemSomos.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxRdWVtU29tb3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/OfertasDoacao/CreateConfirmed.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2ZlcnRhc0RvYWNhb1xDcmVhdGVDb25maXJtZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/OfertasDoacao/CreateOfertaCestas.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2ZlcnRhc0RvYWNhb1xDcmVhdGVPZmVydGFDZXN0YXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/OfertasDoacao/CreateOfertaItens.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2ZlcnRhc0RvYWNhb1xDcmVhdGVPZmVydGFJdGVucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/OfertasDoacao/_ItemDoacaoRow.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2ZlcnRhc0RvYWNhb1xfSXRlbURvYWNhb1Jvdy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/OfertasDoacao/_OpcaoAgendamentoRow.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2ZlcnRhc0RvYWNhb1xfT3BjYW9BZ2VuZGFtZW50b1Jvdy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/OfertasDoacao/_TipoDeOferta.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2ZlcnRhc0RvYWNhb1xfVGlwb0RlT2ZlcnRhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Shared/_EnderecoPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9FbmRlcmVjb1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/CreateConfirmed.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcQ3JlYXRlQ29uZmlybWVkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/CreateDoadorPf.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcQ3JlYXRlRG9hZG9yUGYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/CreateDoadorPj.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcQ3JlYXRlRG9hZG9yUGouY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/CreateOng.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcQ3JlYXRlT25nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/DetailsBase.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcRGV0YWlsc0Jhc2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/DetailsDoadorPf.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcRGV0YWlsc0RvYWRvclBmLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/DetailsDoadorPj.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcRGV0YWlsc0RvYWRvclBqLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/DetailsOng.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcRGV0YWlsc09uZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/EditDoadorPf.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcRWRpdERvYWRvclBmLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/EditDoadorPj.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcRWRpdERvYWRvclBqLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/EditOng.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcRWRpdE9uZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Usuarios/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-uwi58k5n9p
+
+[C:/Users/isabe/source/repos/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/src/app/Views/Shared/_LayoutHome.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRIb21lLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-92gccn7fqh
