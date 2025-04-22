@@ -9,6 +9,7 @@ using app.Models;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
+using BCrypt.Net;
 using app.ViewModels;
 
 namespace app.Controllers
