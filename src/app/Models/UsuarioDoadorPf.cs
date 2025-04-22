@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace app.Models
@@ -11,6 +12,6 @@ namespace app.Models
 
         [Required(ErrorMessage = "Insira a sua data de nascimento para prosseguir")]
         [DisplayName("Data de nascimento")]
-        public DateOnly DataNascimento { get; set; }
+        public DateTime DataNascimento { get; set; }
     }
 }

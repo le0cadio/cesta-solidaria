@@ -1,0 +1,145 @@
+﻿@using ProjetoCestaSolidaria.Models
+@using app.Models
+@using System.ComponentModel.DataAnnotations
+@model ProjetoCestaSolidaria.Models.SolicitacaoDoacao
+
+@{
+    ViewData["Title"] = "Cadastrar Solicitação de Doação";
+
+    var alimentos = Enum.GetValues(typeof(AlimentoNaoPerecivel)).Cast<AlimentoNaoPerecivel>().ToList();
+    var nomes = alimentos.ToDictionary(
+        item => item.ToString(),
+        item => item.GetType()
+                    .GetMember(item.ToString())
+                    .First()
+                    .GetCustomAttributes(false)
+                    .OfType<DisplayAttribute>()
+                    .FirstOrDefault()?.Name ?? item.ToString()
+    );
+
+    var diasSemana = new[] {
+        "Segunda-feira", "Terça-feira", "Quarta-feira",
+        "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"
+    };
+}
+
+<h2>Cadastrar Solicitação de Doação</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="IsCestaCompleta"></label>
+        <input asp-for="IsCestaCompleta" class="form-check-input" id="checkboxCesta" />
+        <span asp-validation-for="IsCestaCompleta" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="QtdeCestas"></label>
+        <input asp-for="QtdeCestas" class="form-control" type="number" min="0" />
+        <span asp-validation-for="QtdeCestas" class="text-danger"></span>
+    </div>
+
+    <div id="divItensAvulsos" class="form-group">
+        <label>Selecionar Itens não perecíveis:</label>
+        <div id="alimentosContainer">
+            @foreach (var alimento in nomes)
+            {
+                <div class="mb-2">
+                    <label>@alimento.Value</label>
+                    <div class="d-flex align-items-center">
+                        <input type="hidden" name="itens" value="@alimento.Key" />
+                        <button type="button" class="btn btn-outline-danger btn-sm me-2" onclick="alterarQuantidade('@alimento.Key', -1)">-</button>
+                        <input type="number" name="quantidades" id="input_@alimento.Key" class="form-control text-center me-2" value="0" style="width: 70px;" readonly min="0" />
+                        <button type="button" class="btn btn-outline-success btn-sm" onclick="alterarQuantidade('@alimento.Key', 1)">+</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TipoTransporte"></label>
+        <select asp-for="TipoTransporte" asp-items="Html.GetEnumSelectList<TipoTransporte>()" class="form-control"></select>
+        <span asp-validation-for="TipoTransporte" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-4">
+        <label><strong>Disponibilidade para Entrega ou Retirada</strong></label>
+
+        <div class="row">
+            <div class="col-md-4">
+                <label>Dias da semana</label>
+                <div id="checkboxDiasSemana" class="form-check">
+                    @foreach (var dia in diasSemana)
+                    {
+                        <div>
+                            <input class="form-check-input" type="checkbox" value="@dia" id="@dia.Replace(" ", "")" />
+                            <label class="form-check-label" for="@dia.Replace(" ", "")">@dia</label>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label for="horaInicio">Das</label>
+                <input type="time" id="horaInicio" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label for="horaFim">Até</label>
+                <input type="time" id="horaFim" class="form-control" />
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="button" class="btn btn-success" onclick="adicionarAgendamento()">Adicionar</button>
+            </div>
+        </div>
+
+        <div id="listaAgendamentos" class="mt-3"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Confirmar Solicitação</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function alterarQuantidade(id, delta) {
+            const input = document.getElementById("input_" + id);
+            let valor = parseInt(input.value) + delta;
+            if (valor >= 0) {
+                input.value = valor;
+            }
+        }
+
+        function adicionarAgendamento() {
+            const checkboxes = document.querySelectorAll('#checkboxDiasSemana input[type="checkbox"]:checked');
+            const inicio = document.getElementById("horaInicio").value;
+            const fim = document.getElementById("horaFim").value;
+
+            if (checkboxes.length === 0 || !inicio || !fim) {
+                alert("Preencha todos os campos para adicionar um agendamento.");
+                return;
+            }
+
+            const container = document.getElementById("listaAgendamentos");
+
+            checkboxes.forEach(checkbox => {
+                const dia = checkbox.value;
+
+                const item = document.createElement("div");
+                item.classList.add("mb-2");
+                item.innerHTML = `
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="hidden" name="DiasDaSemana" value="${dia}" />
+                        <input type="hidden" name="HorariosInicio" value="${inicio}" />
+                        <input type="hidden" name="HorariosFim" value="${fim}" />
+                        <span>${dia} - das ${inicio} às ${fim}</span>
+                        <button type="button" class="btn btn-sm btn-danger ms-2" onclick="this.parentElement.parentElement.remove()">Remover</button>
+                    </div>
+                `;
+                container.appendChild(item);
+                checkbox.checked = false;
+            });
+
+            document.getElementById("horaInicio").value = "";
+            document.getElementById("horaFim").value = "";
+        }
+    </script>
+}
