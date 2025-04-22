@@ -1,6 +1,5 @@
 ﻿@model ProjetoCestaSolidaria.Models.SolicitacaoDoacao
 @using ProjetoCestaSolidaria.Models
-@using app.Models
 @using System.ComponentModel.DataAnnotations
 
 @{
@@ -61,7 +60,7 @@
 
     <div class="form-group">
         <label asp-for="TipoTransporte"></label>
-        <select asp-for="TipoTransporte" asp-items="Html.GetEnumSelectList<TipoTransporte>()" class="form-control"></select>
+        <select asp-for="TipoTransporte" asp-items="Html.GetEnumSelectList<ProjetoCestaSolidaria.Models.TipoTransporte>()" class="form-control"></select>
         <span asp-validation-for="TipoTransporte" class="text-danger"></span>
     </div>
 
