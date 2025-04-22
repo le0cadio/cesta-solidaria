@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel;
 
-namespace app.Models
+namespace app.ViewModels
 {
     public class LoginViewModel
     {

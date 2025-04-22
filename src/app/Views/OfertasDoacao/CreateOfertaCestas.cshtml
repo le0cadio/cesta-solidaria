@@ -1,0 +1,121 @@
+﻿@model app.ViewModels.OfertaCestasViewModel
+
+@{
+    ViewData["Title"] = "Doação de Cesta Básica";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h4>Oferecer cestas básicas de alimentos completas</h4>
+
+<hr />
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="CreateOfertaCestas" id="formOfertaCestas">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <h5>Itens da doação</h5>
+            <div class="form-group">
+                <label asp-for="QtdeCestas" class="control-label"></label>
+                <input asp-for="QtdeCestas" class="form-control" />
+                <span asp-validation-for="QtdeCestas" class="text-danger"></span>
+            </div>
+
+            <h5>Agendamento da entrega</h5>
+            <div class="form-group">
+                <label asp-for="TipoTransporte" class="control-label"></label>
+                <select asp-for="TipoTransporte" class="form-control" asp-items="Html.GetEnumSelectList<TipoTransporte>()">
+                    <option value="">-- Selecione uma opção --</option>
+                </select>
+                <span asp-validation-for="TipoTransporte" class="text-danger"></span>
+            </div>
+
+            <h5>Adicionar opções de agendamento</h5>
+            <div class="row">
+                <div class="form-group col-md-3">
+                    <label asp-for="NewOpcao.DiaDaSemana" class="control-label">Dia da semana</label>
+                    <select asp-for="NewOpcao.DiaDaSemana" asp-items="@Html.GetEnumSelectList<DiaDaSemana>()" class="form-control"> 
+                        <option value="">-- Selecione --</option>
+                    </select>
+                    <span asp-validation-for="NewOpcao.DiaDaSemana" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-2">
+                    <label asp-for="NewOpcao.HorarioInicio" class="control-label">Horário de início</label>
+                    <input asp-for="NewOpcao.HorarioInicio" type="time" class="form-control" />
+                    <span asp-validation-for="NewOpcao.HorarioInicio" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-2">
+                    <label asp-for="NewOpcao.HorarioFinal" class="control-label">Horário final</label>
+                    <input asp-for="NewOpcao.HorarioFinal" type="time" class="form-control" />
+                    <span asp-validation-for="NewOpcao.HorarioFinal" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-2">
+                    <label class="control-label">&nbsp;</label>
+                    <button type="button" id="btnAddAgendamento" class="btn btn-primary form-control">Adicionar</button>
+                </div>
+            </div>
+
+            <h5>Opções de agendamento</h5>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Dia da semana</th>
+                        <th>Horário</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="listaOpcoesAgendamento">
+                    @foreach (var opcao in Model.OpcoesAgendamento)
+                    {
+                        ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
+                        <partial name="_OpcaoAgendamentoRow" model="opcao" />
+                    }
+                </tbody>
+            </table> 
+
+            <div class="form-group">
+                <input type="submit" value="Cadastrar oferta" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-controller="Home" asp-action="PaginaInicial">Cancelar</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $('#btnAddAgendamento').click(function() {
+            var opcaoAgendamento = {
+                DiaDaSemana: parseInt($('#NewOpcao_DiaDaSemana').val()),
+                HorarioInicio: $('#NewOpcao_HorarioInicio').val(),
+                HorarioFinal: $('#NewOpcao_HorarioFinal').val()
+            };
+            $.ajax({
+                url: '@Url.Action("AddOpcaoAgendamentoRow", "OfertasDoacao")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(opcaoAgendamento),
+                success: function(html) {
+                    $('#listaOpcoesAgendamento').append(html);
+                    $('#NewOpcao_DiaDaSemana').val('');
+                    $('#NewOpcao_HorarioInicio').val('');
+                    $('#NewOpcao_HorarioFinal').val('');
+                },
+                error: function(xhr) {
+                    console.error("Error:", xhr.responseText);
+                }
+            });
+        });
+
+        $('#listaOpcoesAgendamento').on('click', '.remover-opcao', function() {
+            $(this).closest('tr').remove();
+        });
+    </script>
+}

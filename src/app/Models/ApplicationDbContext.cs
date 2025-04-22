@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using app.Models;
 
 namespace app.Models
 {
@@ -10,6 +9,9 @@ namespace app.Models
         }
 
         public DbSet<Usuario> Usuarios { get; set; }
+        public DbSet<OfertaDoacao> OfertasDoacao { get; set; }
+        public DbSet<ItemOferta> ItensOferta { get; set; }
+        public DbSet<OpcaoAgendamentoOferta> OpcoesAgendamentoOferta { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -19,15 +21,29 @@ namespace app.Models
                 .HasValue<UsuarioDoadorPj>("UsuarioDoadorPj")
                 .HasValue<UsuarioOng>("UsuarioOng");
 
-            modelBuilder.Entity<UsuarioDoadorPj>().Property(b => b.Cnpj).HasColumnName("Cnpj");
-            modelBuilder.Entity<UsuarioOng>().Property(b => b.Cnpj).HasColumnName("Cnpj");
+            modelBuilder.Entity<UsuarioDoadorPj>()
+                .Property(b => b.Cnpj)
+                .HasColumnName("Cnpj");
+            modelBuilder.Entity<UsuarioOng>()
+                .Property(b => b.Cnpj)
+                .HasColumnName("Cnpj");
 
-            //modelBuilder.Entity<UsuarioDoadorPj>().Property(b => b.NomeFantasia).HasColumnName("Nome");
-            //modelBuilder.Entity<UsuarioOng>().Property(b => b.NomeFantasia).HasColumnName("Nome");
-            //modelBuilder.Entity<UsuarioDoadorPf>().Property(b => b.NomePf).HasColumnName("Nome");
+            modelBuilder.Entity<UsuarioDoadorPj>()
+                .Property(b => b.RazaoSocial)
+                .HasColumnName("RazaoSocial");
+            modelBuilder.Entity<UsuarioOng>()
+                .Property(b => b.RazaoSocial)
+                .HasColumnName("RazaoSocial");
 
-            modelBuilder.Entity<UsuarioDoadorPj>().Property(b => b.RazaoSocial).HasColumnName("RazaoSocial");
-            modelBuilder.Entity<UsuarioOng>().Property(b => b.RazaoSocial).HasColumnName("RazaoSocial");
+            modelBuilder.Entity<ItemOferta>()
+                .HasOne(rd => rd.Oferta)
+                .WithMany(r => r.ItensOferta)
+                .HasForeignKey(d => d.IdOferta);
+
+            modelBuilder.Entity<OpcaoAgendamentoOferta>()
+                .HasOne(rd => rd.Oferta)
+                .WithMany(r => r.OpcoesAgendamento)
+                .HasForeignKey(d => d.IdOferta);
 
             base.OnModelCreating(modelBuilder);
         }

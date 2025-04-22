@@ -29,6 +29,7 @@ builder.Services.Configure<CookiePolicyOptions>(options =>
     
     options.CheckConsentNeeded = context => true;
     options.MinimumSameSitePolicy = SameSiteMode.None;
+    options.Secure = CookieSecurePolicy.Always;
 });
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -38,10 +39,25 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     });
 
+//builder.Services.AddAntiforgery(options =>
+//{
+//    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+//    options.Cookie.SameSite = SameSiteMode.None;
+//    options.Cookie.HttpOnly = true;
+//});
+
 var app = builder.Build();
 
+<<<<<<< HEAD
 
 if (!app.Environment.IsDevelopment())
+=======
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
+>>>>>>> 08b250871ccceeea4226041733057221bad28a6e
 {
     app.UseExceptionHandler("/Home/Error");
     
@@ -53,6 +69,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+//app.UseCookiePolicy();
 app.UseAuthentication();
 app.UseAuthorization();
 

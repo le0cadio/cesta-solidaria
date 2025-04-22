@@ -22,6 +22,99 @@ namespace app.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("app.Models.ItemOferta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Alimento")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdOferta")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MedidaItem")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QtdeItem")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdOferta");
+
+                    b.ToTable("ItemOferta");
+                });
+
+            modelBuilder.Entity("app.Models.OfertaDoacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("DataAgendada")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DataCadastro")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataConclusao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdUsuarioDoador")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsCestaCompleta")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("QtdeCestas")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TipoTransporte")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUsuarioDoador");
+
+                    b.ToTable("OfertaDoacao");
+                });
+
+            modelBuilder.Entity("app.Models.OpcaoAgendamentoOferta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DiaDaSemana")
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan>("HorarioFinal")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan>("HorarioInicio")
+                        .HasColumnType("time");
+
+                    b.Property<int>("IdOferta")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdOferta");
+
+                    b.ToTable("OpcaoAgendamentoOferta");
+                });
+
             modelBuilder.Entity("app.Models.Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -39,7 +132,6 @@ namespace app.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Complemento")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
@@ -135,6 +227,46 @@ namespace app.Migrations
                         .HasColumnName("RazaoSocial");
 
                     b.HasDiscriminator().HasValue("UsuarioOng");
+                });
+
+            modelBuilder.Entity("app.Models.ItemOferta", b =>
+                {
+                    b.HasOne("app.Models.OfertaDoacao", "Oferta")
+                        .WithMany("ItensOferta")
+                        .HasForeignKey("IdOferta")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Oferta");
+                });
+
+            modelBuilder.Entity("app.Models.OfertaDoacao", b =>
+                {
+                    b.HasOne("app.Models.Usuario", "UsuarioDoador")
+                        .WithMany()
+                        .HasForeignKey("IdUsuarioDoador")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UsuarioDoador");
+                });
+
+            modelBuilder.Entity("app.Models.OpcaoAgendamentoOferta", b =>
+                {
+                    b.HasOne("app.Models.OfertaDoacao", "Oferta")
+                        .WithMany("OpcoesAgendamento")
+                        .HasForeignKey("IdOferta")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Oferta");
+                });
+
+            modelBuilder.Entity("app.Models.OfertaDoacao", b =>
+                {
+                    b.Navigation("ItensOferta");
+
+                    b.Navigation("OpcoesAgendamento");
                 });
 #pragma warning restore 612, 618
         }
