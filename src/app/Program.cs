@@ -48,17 +48,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 var app = builder.Build();
 
-<<<<<<< HEAD
-
 if (!app.Environment.IsDevelopment())
-=======
-if (app.Environment.IsDevelopment())
-{
-    app.UseDeveloperExceptionPage();
-}
-else
->>>>>>> 08b250871ccceeea4226041733057221bad28a6e
-{
+    {
+
     app.UseExceptionHandler("/Home/Error");
     
     app.UseHsts();
