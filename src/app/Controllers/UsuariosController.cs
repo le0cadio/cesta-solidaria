@@ -88,7 +88,7 @@ namespace app.Controllers
             if (ModelState.IsValid)
             {
                 usuarioOng.Senha = BCrypt.Net.BCrypt.HashPassword(usuarioOng.Senha);
-                usuarioOng.Perfil = (PerfilDeUsuario)1;
+                usuarioOng.Perfil = (PerfilDeUsuario)2;
                 _context.Add(usuarioOng);
                 await _context.SaveChangesAsync();
                 return RedirectToAction("CreateConfirmed");
