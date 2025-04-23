@@ -1,28 +1,27 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ProjetoCestaSolidaria.Data;
-using ProjetoCestaSolidaria.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using app.Models;
+using app.Enums;
 
-namespace ProjetoCestaSolidaria.Controllers
+namespace app.Controllers
 {
-    public class SolicitacaoDoacaoController : Controller
+    public class SolicitacoesDoacaoController : Controller
     {
-        private readonly AppDbContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public SolicitacaoDoacaoController(AppDbContext context)
+        public SolicitacoesDoacaoController(ApplicationDbContext context)
         {
             _context = context;
         }
 
         public async Task<IActionResult> Index()
         {
-            var lista = await _context.SolicitacaoDoacao
+            var lista = await _context.SolicitacoesDoacao
                 .Include(s => s.DatasAgendamento)
                 .ToListAsync();
             return View(lista);
@@ -30,7 +29,7 @@ namespace ProjetoCestaSolidaria.Controllers
 
         public async Task<IActionResult> Details(int id)
         {
-            var solicitacao = await _context.SolicitacaoDoacao
+            var solicitacao = await _context.SolicitacoesDoacao
                 .Include(s => s.DatasAgendamento)
                 .FirstOrDefaultAsync(s => s.Id == id);
 
@@ -90,10 +89,10 @@ namespace ProjetoCestaSolidaria.Controllers
                     }
                 }
 
-                solicitacao.DatasAgendamento = new List<DataAgendamento>();
+                solicitacao.DatasAgendamento = new List<OpcaoAgendamentoSolicit>();
                 for (int i = 0; i < DiasDaSemana.Count; i++)
                 {
-                    solicitacao.DatasAgendamento.Add(new DataAgendamento
+                    solicitacao.DatasAgendamento.Add(new OpcaoAgendamentoSolicit
                     {
                         DiaSemana = DiasDaSemana[i],
                         HorarioInicio = HorariosInicio[i],
@@ -113,7 +112,7 @@ namespace ProjetoCestaSolidaria.Controllers
 
         public async Task<IActionResult> Edit(int id)
         {
-            var solicitacao = await _context.SolicitacaoDoacao
+            var solicitacao = await _context.SolicitacoesDoacao
                 .Include(s => s.DatasAgendamento)
                 .FirstOrDefaultAsync(s => s.Id == id);
 
@@ -148,7 +147,7 @@ namespace ProjetoCestaSolidaria.Controllers
             {
                 try
                 {
-                    var solicitacaoOriginal = await _context.SolicitacaoDoacao
+                    var solicitacaoOriginal = await _context.SolicitacoesDoacao
                         .Include(s => s.DatasAgendamento)
                         .FirstOrDefaultAsync(s => s.Id == id);
 
@@ -177,7 +176,7 @@ namespace ProjetoCestaSolidaria.Controllers
                     solicitacaoOriginal.DatasAgendamento.Clear();
                     for (int i = 0; i < DiasDaSemana.Count; i++)
                     {
-                        solicitacaoOriginal.DatasAgendamento.Add(new DataAgendamento
+                        solicitacaoOriginal.DatasAgendamento.Add(new OpcaoAgendamentoSolicit
                         {
                             DiaSemana = DiasDaSemana[i],
                             HorarioInicio = HorariosInicio[i],
@@ -204,10 +203,10 @@ namespace ProjetoCestaSolidaria.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var solicitacao = await _context.SolicitacaoDoacao.FindAsync(id);
+            var solicitacao = await _context.SolicitacoesDoacao.FindAsync(id);
             if (solicitacao != null)
             {
-                _context.SolicitacaoDoacao.Remove(solicitacao);
+                _context.SolicitacoesDoacao.Remove(solicitacao);
                 await _context.SaveChangesAsync();
                 TempData["Sucesso"] = "Solicitação excluída com sucesso.";
             }

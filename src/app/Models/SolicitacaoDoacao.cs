@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using app.Enums;
 using app.Models;
 
 
-namespace ProjetoCestaSolidaria.Models
+namespace app.Models
 {
+    [Table("SolicitacaoDoacao")]
     public class SolicitacaoDoacao
     {
         public int Id { get; set; }
@@ -30,7 +33,7 @@ namespace ProjetoCestaSolidaria.Models
         public TipoTransporte TipoTransporte { get; set; }
 
         [Display(Name = "Datas para agendamento")]
-        public List<DataAgendamento> DatasAgendamento { get; set; } = new();
+        public List<OpcaoAgendamentoSolicit> DatasAgendamento { get; set; } = new();
 
         [Display(Name = "Data de conclusão")]
         public DateTime? DataConclusao { get; set; }

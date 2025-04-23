@@ -11,6 +11,7 @@ using app.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using Microsoft.AspNetCore.Http;
+using app.Enums;
 
 namespace app.Controllers
 {

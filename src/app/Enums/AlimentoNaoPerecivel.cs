@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace app.Models
+namespace app.Enums
 {
     public enum AlimentoNaoPerecivel
     {

@@ -4,6 +4,7 @@ using System.ComponentModel;
 
 namespace app.Models
 {
+    [Table("Usuario")]
     public abstract class Usuario
     {
         [Key]

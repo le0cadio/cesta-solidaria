@@ -12,6 +12,8 @@ namespace app.Models
         public DbSet<OfertaDoacao> OfertasDoacao { get; set; }
         public DbSet<ItemOferta> ItensOferta { get; set; }
         public DbSet<OpcaoAgendamentoOferta> OpcoesAgendamentoOferta { get; set; }
+        public DbSet<SolicitacaoDoacao> SolicitacoesDoacao { get; set; }
+        public DbSet<OpcaoAgendamentoSolicit> OpcoesAgendamentoSolicit { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

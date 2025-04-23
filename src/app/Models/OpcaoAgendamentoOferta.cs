@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
+using app.Enums;
 
 namespace app.Models
 {
@@ -22,16 +23,5 @@ namespace app.Models
 
         [Required]
         public TimeSpan HorarioFinal { get; set; }
-    }
-
-    public enum DiaDaSemana
-    {
-        Domingo = 0,
-        Segunda = 1,
-        Terca = 2,
-        Quarta = 3,
-        Quinta = 4,
-        Sexta = 5,
-        Sabado = 6
     }
 }

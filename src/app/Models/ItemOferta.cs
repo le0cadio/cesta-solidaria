@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using app.Enums;
 
 namespace app.Models
 {
@@ -23,15 +24,5 @@ namespace app.Models
 
         [Required]
         public MedidaItem MedidaItem { get; set; }
-    }
-
-    public enum MedidaItem
-    {
-        Unidade,
-        Quilo,
-        Litro,
-        Pacote,
-        Caixa,
-        Outro
     }
 }

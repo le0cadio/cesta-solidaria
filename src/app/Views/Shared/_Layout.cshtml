@@ -28,22 +28,26 @@
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Doacoes" asp-action="Index">Gerenciar doações</a>
+                                <a class="nav-link" asp-controller="" asp-action="">Gerenciar doações</a>
                             </li>
 
                             @if (User.IsInRole("Doador"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link" asp-controller="Solicitacoes" asp-action="Index">Solicitações de doações</a>
+                                    <a class="nav-link" asp-controller="" asp-action="">Solicitações de doações</a>
                                 </li>
                             }
 
                             @if (User.IsInRole("ONG"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link" asp-controller="SolicitacaoDoacao" asp-action="Create">
+                                    <a class="nav-link" asp-controller="SolicitacoesDoacao" asp-action="Create">
                                         Cadastrar Solicitação
                                     </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="" asp-action="">Ofertas de doações</a>
                                 </li>
                             }
 

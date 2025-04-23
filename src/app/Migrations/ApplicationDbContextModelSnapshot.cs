@@ -17,7 +17,7 @@ namespace app.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.3")
+                .HasAnnotation("ProductVersion", "8.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -115,6 +115,67 @@ namespace app.Migrations
                     b.ToTable("OpcaoAgendamentoOferta");
                 });
 
+            modelBuilder.Entity("app.Models.OpcaoAgendamentoSolicit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("DiaSemana")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeSpan>("HorarioFim")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan>("HorarioInicio")
+                        .HasColumnType("time");
+
+                    b.Property<int>("SolicitacaoDoacaoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SolicitacaoDoacaoId");
+
+                    b.ToTable("OpcaoAgendamentoSolicit");
+                });
+
+            modelBuilder.Entity("app.Models.SolicitacaoDoacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("DataConclusao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DataSolicitacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsCestaCompleta")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ItensSolicitados")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NomeOng")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("QtdeCestas")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TipoTransporte")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SolicitacaoDoacao");
+                });
+
             modelBuilder.Entity("app.Models.Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -170,7 +231,7 @@ namespace app.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Usuarios");
+                    b.ToTable("Usuario");
 
                     b.HasDiscriminator<string>("TipoDeUsuario").HasValue("Usuario");
 
@@ -185,8 +246,10 @@ namespace app.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateOnly>("DataNascimento")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("DataNascimento")
+                        .HasColumnType("datetime2");
+
+                    b.ToTable("Usuario");
 
                     b.HasDiscriminator().HasValue("UsuarioDoadorPf");
                 });
@@ -207,6 +270,8 @@ namespace app.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("RazaoSocial");
 
+                    b.ToTable("Usuario");
+
                     b.HasDiscriminator().HasValue("UsuarioDoadorPj");
                 });
 
@@ -225,6 +290,8 @@ namespace app.Migrations
                         .ValueGeneratedOnUpdateSometimes()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("RazaoSocial");
+
+                    b.ToTable("Usuario");
 
                     b.HasDiscriminator().HasValue("UsuarioOng");
                 });
@@ -262,11 +329,25 @@ namespace app.Migrations
                     b.Navigation("Oferta");
                 });
 
+            modelBuilder.Entity("app.Models.OpcaoAgendamentoSolicit", b =>
+                {
+                    b.HasOne("app.Models.SolicitacaoDoacao", null)
+                        .WithMany("DatasAgendamento")
+                        .HasForeignKey("SolicitacaoDoacaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
                 {
                     b.Navigation("ItensOferta");
 
                     b.Navigation("OpcoesAgendamento");
+                });
+
+            modelBuilder.Entity("app.Models.SolicitacaoDoacao", b =>
+                {
+                    b.Navigation("DatasAgendamento");
                 });
 #pragma warning restore 612, 618
         }
