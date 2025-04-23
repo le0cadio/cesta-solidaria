@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using app.Enums;
 
 namespace app.Models
 {
@@ -36,20 +37,4 @@ namespace app.Models
         public DateTime? DataAgendada { get; set; }
         public DateTime? DataConclusao { get; set; }
     }
-
-    public enum TipoTransporte 
-    {
-        Entrega,
-        Retirada
-    }
-
-    public enum Status
-    {
-        Pendente,
-        Agendada,
-        Finalizada,
-        Cancelada
-    }
-
-
 }

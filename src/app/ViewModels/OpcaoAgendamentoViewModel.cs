@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using app.Enums;
 using app.Models;
 
 namespace app.ViewModels

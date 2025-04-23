@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using app.Enums;
 using app.Models;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 

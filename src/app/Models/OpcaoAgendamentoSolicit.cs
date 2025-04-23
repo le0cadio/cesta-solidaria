@@ -1,9 +1,11 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace app.Models
 {
-    public class DataAgendamento
+    [Table("OpcaoAgendamentoSolicit")]
+    public class OpcaoAgendamentoSolicit
     {
         public int Id { get; set; }
 

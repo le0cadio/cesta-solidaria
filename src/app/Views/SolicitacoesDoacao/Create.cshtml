@@ -1,6 +1,6 @@
-﻿@using ProjetoCestaSolidaria.Models
-@using System.ComponentModel.DataAnnotations
-@model ProjetoCestaSolidaria.Models.SolicitacaoDoacao
+﻿@using System.ComponentModel.DataAnnotations
+@using app.Enums
+@model app.Models.SolicitacaoDoacao
 
 @{
 ViewData["Title"] = "Cadastrar Solicitação de Doação";
@@ -63,7 +63,7 @@ var diasSemana = new[] {
     <div class="form-group">
         <label asp-for="TipoTransporte"></label>
         <select asp-for="TipoTransporte"
-                asp-items="Html.GetEnumSelectList<ProjetoCestaSolidaria.Models.TipoTransporte>()"
+                asp-items="Html.GetEnumSelectList<TipoTransporte>()"
                 class="form-control"></select>
         <span asp-validation-for="TipoTransporte" class="text-danger"></span>
     </div>

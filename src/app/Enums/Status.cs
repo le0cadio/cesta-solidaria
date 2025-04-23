@@ -1,4 +1,4 @@
-﻿namespace ProjetoCestaSolidaria.Models
+﻿namespace app.Enums
 {
     public enum Status
     {
