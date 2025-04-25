@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/app.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check" />
 </head>
 <body>
     <header>
@@ -39,7 +40,7 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Usuarios" asp-action="Login">Fazer login</a>
                             </li>
                             <li class="nav-item">
-                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-cadastro">
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCadastro">
                                     Cadastrar-se
                                 </button>
                             </li>
@@ -52,18 +53,18 @@
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
-            <div class="modal fade" id="modal-cadastro" tabindex="-1" aria-hidden="true">
+            <div class="modal fade" id="modalCadastro" tabindex="-1" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
+                    <div class="modal-content shadow">
                         <div class="modal-header">
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <div class="modal-body text-center">
-                            <h4>Qual tipo de cadastro você gostaria de fazer?</h4>
+                        <div class="modal-body p-4 text-center d-grid gap-4">
+                            <h3>Qual tipo de cadastro você gostaria de fazer?</h3>
                             <div class="d-grid gap-3" id="escolher-tipo-cadastro">
-                                <a class="btn btn-primary" asp-area="" asp-controller="Usuarios" asp-action="CreateDoadorPf">Pessoa Física</a>
-                                <a class="btn btn-primary" asp-area="" asp-controller="Usuarios" asp-action="CreateDoadorPj">Empresa</a>
-                                <a class="btn btn-primary" asp-area="" asp-controller="Usuarios" asp-action="CreateOng">ONG</a>
+                                <a class="btn btn-primary btn-tipo-cadastro" asp-area="" asp-controller="Usuarios" asp-action="CreateDoadorPf">Pessoa Física</a>
+                                <a class="btn btn-primary btn-tipo-cadastro" asp-area="" asp-controller="Usuarios" asp-action="CreateDoadorPj">Empresa</a>
+                                <a class="btn btn-primary btn-tipo-cadastro" asp-area="" asp-controller="Usuarios" asp-action="CreateOng">ONG</a>
                             </div>
                         </div>
                     </div>
