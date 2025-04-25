@@ -120,7 +120,7 @@ namespace app.Controllers
 
             if (user == null)
             {
-                ViewBag.Message = "Usuário e/ou Senha inválidos!";
+                ViewBag.Message = "Usuário e/ou senha inválidos!";
                 return View();
             }
 
@@ -152,7 +152,7 @@ namespace app.Controllers
 
             }
 
-            ViewBag.Message = "Usuário e/ou Senha inválidos!";
+            ViewBag.Message = "Usuário e/ou senha inválidos!";
             return View();
         }
 
@@ -188,7 +188,7 @@ namespace app.Controllers
             }
             else
             {
-                return View("DetailsBase", usuarioBase);
+                return BadRequest();
             }
         }
 
@@ -217,7 +217,7 @@ namespace app.Controllers
             }
             else
             {
-                return View("EditBase", usuarioBase);
+                return BadRequest();
             }
         }
 
@@ -324,7 +324,15 @@ namespace app.Controllers
         }
 
         //GET: Usuarios/Delete
-        public async Task<IActionResult> Delete()
+        public IActionResult Delete()
+        {
+            return View();
+        }
+
+        // POST: Usuarios/Delete
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(string senha)
         {
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var usuario = await _context.Usuarios.FindAsync(userId);
@@ -334,22 +342,26 @@ namespace app.Controllers
                 return NotFound();
             }
 
-            return View(usuario);
-        }
-
-        // POST: UsuariosDoadoresPf/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var usuario = await _context.UsuarioDoadorPf.FindAsync(id);
-            if (usuario != null)
+            if (senha == null)
             {
-                _context.UsuarioDoadorPf.Remove(usuario);
+                ViewBag.Message = "Digite sua senha para excluir a conta";
+                return View("Delete", usuario);
             }
 
-            await _context.SaveChangesAsync();
-            return RedirectToAction("PaginaInicial", "Home");
+            bool isSenhaOk = BCrypt.Net.BCrypt.Verify(senha, usuario.Senha);
+
+            if (isSenhaOk)
+            {
+                _context.Usuarios.Remove(usuario);
+                await _context.SaveChangesAsync();
+                await Logout();
+                return RedirectToAction("Index", "Home");
+            }
+            else
+            {
+                ViewBag.Message = "Senha inválida";
+                return View("Delete", usuario);
+            }
         }
 
         private bool UsuarioExists(int id)
