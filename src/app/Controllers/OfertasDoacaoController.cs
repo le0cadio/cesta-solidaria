@@ -133,6 +133,46 @@ namespace app.Controllers
         {
             return View();
         }
+
+        // GET: OfertasDoacao/Gerenciar
+        public async Task<IActionResult> GerenciarOfertas()
+        {
+            var idDoador = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
+            var ofertas = await _context.OfertasDoacao
+                .Where(o => o.IdUsuarioDoador == idDoador)
+                .Include(o => o.ItensOferta) // inclui os itens se quiser
+                .Include(o => o.OpcoesAgendamento) // inclui opções de agendamento se quiser
+                .ToListAsync();
+
+            return View(ofertas);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Deletar(int id)
+        {
+            var oferta = await _context.OfertasDoacao
+                .Include(o => o.ItensOferta)
+                .Include(o => o.OpcoesAgendamento)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
+            if (oferta == null)
+            {
+                return NotFound();
+            }
+
+            if (oferta.ItensOferta != null)
+                _context.ItensOferta.RemoveRange(oferta.ItensOferta);
+
+            if (oferta.OpcoesAgendamento != null)
+                _context.OpcoesAgendamentoOferta.RemoveRange(oferta.OpcoesAgendamento);
+
+            _context.OfertasDoacao.Remove(oferta);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(GerenciarOfertas));
+        }
     }
 }
         /*
