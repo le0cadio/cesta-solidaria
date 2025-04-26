@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel;
+using app.ViewModels;
 
 namespace app.Models
 {
@@ -11,29 +12,37 @@ namespace app.Models
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Insira o nome para prosseguir.")]
+        [StringLength(100)]
         public string Nome { get; set; }
 
         [Required(ErrorMessage = "Insira um número de telefone para prosseguir.")]
+        [StringLength(11)]
+        [RegularExpression(@"^[0-9]+$", ErrorMessage = "O telefone deve conter apenas números.")]
         [DisplayName("Telefone")]
-        public int Telefone { get; set; }
+        public string Telefone { get; set; }
 
         //Dados de endereço
         [Required(ErrorMessage = "Insira um endereço para prosseguir.")]
+        [StringLength(100)]
         public string Rua { get; set; }
 
         [Required(ErrorMessage = "Insira o número do endereço para prosseguir.")]
         [DisplayName("Número")]
         public int Numero { get; set; }
-        
+
+        [StringLength(50)]
         public string Complemento { get; set; }
         
         [Required(ErrorMessage = "Insira o bairro para prosseguir.")]
+        [StringLength(50)]
         public string Bairro { get; set; }
         
         [Required(ErrorMessage = "Insira a cidade para prosseguir.")]
+        [StringLength(50)]
         public string Cidade { get; set; }
         
         [Required(ErrorMessage = "Insira o estado para prosseguir.")]
+        [StringLength(30)]
         public string Estado { get; set; }
 
         [Required(ErrorMessage = "Insira um e-mail para prosseguir.")]

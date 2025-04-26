@@ -4,97 +4,42 @@
     ViewData["Title"] = "Minha conta";
 }
 
-<h1>Minha conta</h1>
+<div class="row justify-content-center">
+    <div class="wrapper-user wrapper-details-user col-lg-8 col-xl-7">
+        <h1 class="header-user header-details-user">
+            Minha conta
+        </h1>
 
-<div>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            Tipo de usuário
-        </dt>
-        <dd class="col-sm-10">
-            Doador Pessoa Física
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nome)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nome)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Cpf)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Cpf)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DataNascimento)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DataNascimento)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Telefone)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Telefone)
-        </dd>
-        <dt class="col-sm-2">
-            Endereço
-        </dt>
-        <dd class="col-sm-10">
-            <div class="row endereco-completo">
-                <div class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.Rua)
+        <div class="container-form-user container-form-details-user align-items-center">
+            <form class="form-user form-details-user row">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <div class="form-group col-12">
+                    <label asp-for="Nome" class="control-label default-label">Nome completo</label>
+                    <input asp-for="Nome" class="form-control" disabled readonly />
                 </div>
-                <div class="col-sm-10">
-                    @Html.DisplayFor(model => model.Rua)
+                <div class="form-group col-md-4">
+                    <label asp-for="Cpf" class="control-label default-label">CPF</label>
+                    <input asp-for="Cpf" value="@string.Format("{0:000\\.000\\.000\\-00}", long.Parse(Model.Cpf))" class="form-control" disabled readonly />
                 </div>
-                <div class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.Numero)
+                <div class="form-group col-md-4">
+                    <label asp-for="DataNascimento" class="control-label default-label">Data de nascimento</label>
+                    <input type="date" asp-for="DataNascimento" class="form-control" disabled readonly />
                 </div>
-                <div class="col-sm-10">
-                    @Html.DisplayFor(model => model.Numero)
+                <div class="form-group col-md-4">
+                    <label asp-for="Telefone" class="control-label default-label">Telefone</label>
+                    <input asp-for="Telefone" class="form-control" disabled readonly />
                 </div>
-                <div class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.Complemento)
-                </div>
-                <div class="col-sm-10">
-                    @Html.DisplayFor(model => model.Complemento)
-                </div>
-                <div class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.Bairro)
-                </div>
-                <div class="col-sm-10">
-                    @Html.DisplayFor(model => model.Bairro)
-                </div>
-                <div class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.Cidade)
-                </div>
-                <div class="col-sm-10">
-                    @Html.DisplayFor(model => model.Cidade)
-                </div>
-                <div class="col-sm-2">
-                    @Html.DisplayNameFor(model => model.Estado)
-                </div>
-                <div class="col-sm-10">
-                    @Html.DisplayFor(model => model.Estado)
-                </div>
-            </div>
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-    </dl>
-</div>
 
-<div>
-    <a asp-action="Edit" class="btn btn-primary">Editar dados</a>
-    <a asp-action="Delete" class="btn btn-danger">Excluir conta</a>
-    <a asp-controller="Home" asp-action="PaginaInicial">Voltar para página inicial</a>
+                <partial name="_DetailsUsuarioPartial" model="@Model" />
+
+                <div class="form-group grupo-btn col-12">
+                    <a asp-action="Edit" class="btn btn-primary">Editar dados</a>
+                    <a asp-action="Delete" class="btn btn-danger">Excluir conta</a>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
 
 @section Scripts {

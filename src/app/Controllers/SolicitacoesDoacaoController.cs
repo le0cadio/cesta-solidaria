@@ -42,74 +42,6 @@ namespace app.Controllers
             return View(solicitacao);
         }
 
-        public IActionResult Create()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(
-            SolicitacaoDoacao solicitacao,
-            List<string> itens,
-            List<string> quantidades,
-            List<string> DiasDaSemana,
-            List<TimeSpan> HorariosInicio,
-            List<TimeSpan> HorariosFim)
-        {
-            if (!DiasDaSemana.Any() || !HorariosInicio.Any() || !HorariosFim.Any())
-            {
-                ModelState.AddModelError("", "Pelo menos um agendamento deve ser informado.");
-            }
-
-            if (ModelState.IsValid)
-            {
-                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                var ong = await _context.UsuarioOng.FirstOrDefaultAsync(u => u.Id.ToString() == userId);
-
-                if (ong != null)
-                {
-                    solicitacao.NomeOng = ong.Nome;
-                }
-
-                solicitacao.DataSolicitacao = DateTime.Now;
-
-                solicitacao.ItensSolicitados = new List<AlimentoNaoPerecivel>();
-                for (int i = 0; i < itens.Count; i++)
-                {
-                    if (int.TryParse(quantidades[i], out int quantidade) && quantidade > 0)
-                    {
-                        if (Enum.TryParse<AlimentoNaoPerecivel>(itens[i], out var itemEnum))
-                        {
-                            for (int j = 0; j < quantidade; j++)
-                            {
-                                solicitacao.ItensSolicitados.Add(itemEnum);
-                            }
-                        }
-                    }
-                }
-
-                solicitacao.DatasAgendamento = new List<OpcaoAgendamentoSolicit>();
-                for (int i = 0; i < DiasDaSemana.Count; i++)
-                {
-                    solicitacao.DatasAgendamento.Add(new OpcaoAgendamentoSolicit
-                    {
-                        DiaSemana = DiasDaSemana[i],
-                        HorarioInicio = HorariosInicio[i],
-                        HorarioFim = HorariosFim[i]
-                    });
-                }
-
-                _context.Add(solicitacao);
-                await _context.SaveChangesAsync();
-                TempData["Sucesso"] = "Solicitação criada com sucesso!";
-                return RedirectToAction(nameof(Index));
-            }
-
-            TempData["Erro"] = "Erro ao criar a solicitação. Verifique os campos.";
-            return View(solicitacao);
-        }
-
         public async Task<IActionResult> Edit(int id)
         {
             var solicitacao = await _context.SolicitacoesDoacao
@@ -138,9 +70,22 @@ namespace app.Controllers
         {
             if (id != solicitacao.Id) return NotFound();
 
-            if (!DiasDaSemana.Any() || !HorariosInicio.Any() || !HorariosFim.Any())
+            bool cestaMarcada = solicitacao.IsCestaCompleta && solicitacao.QtdeCestas > 0;
+            bool itensValidos = itens != null && quantidades != null && itens.Any() && quantidades.Any(q => int.TryParse(q, out int val) && val > 0);
+            bool agendamentoValido = DiasDaSemana.Any() && HorariosInicio.Any() && HorariosFim.Any();
+
+            if (!cestaMarcada && !itensValidos)
             {
-                ModelState.AddModelError("", "Pelo menos um agendamento deve ser informado.");
+                TempData["Erro"] = "Preencha a quantidade de cestas ou selecione ao menos um item avulso com quantidade válida.";
+                PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
+                return View(solicitacao);
+            }
+
+            if (!agendamentoValido)
+            {
+                TempData["Erro"] = "Informe ao menos um dia e horário de agendamento.";
+                PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
+                return View(solicitacao);
             }
 
             if (ModelState.IsValid)
@@ -196,7 +141,22 @@ namespace app.Controllers
                 }
             }
 
+            PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
             return View(solicitacao);
+        }
+
+        private void PreencherAgendamentos(SolicitacaoDoacao solicitacao, List<string> dias, List<TimeSpan> inicios, List<TimeSpan> fins)
+        {
+            solicitacao.DatasAgendamento = new List<OpcaoAgendamentoSolicit>();
+            for (int i = 0; i < dias.Count; i++)
+            {
+                solicitacao.DatasAgendamento.Add(new OpcaoAgendamentoSolicit
+                {
+                    DiaSemana = dias[i],
+                    HorarioInicio = inicios[i],
+                    HorarioFim = fins[i]
+                });
+            }
         }
 
         [HttpPost]
@@ -215,6 +175,90 @@ namespace app.Controllers
                 TempData["Erro"] = "Solicitação não encontrada.";
             }
 
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public IActionResult CriarPeloPainel()
+        {
+            return View(new SolicitacaoDoacao());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CriarPeloPainel(
+            SolicitacaoDoacao solicitacao,
+            List<string> itens,
+            List<string> quantidades,
+            List<string> DiasDaSemana,
+            List<TimeSpan> HorariosInicio,
+            List<TimeSpan> HorariosFim)
+        {
+            bool cestaMarcada = solicitacao.IsCestaCompleta && solicitacao.QtdeCestas > 0;
+            bool itensValidos = itens != null && quantidades != null && itens.Any() && quantidades.Any(q => int.TryParse(q, out int val) && val > 0);
+            bool agendamentoValido = DiasDaSemana.Any() && HorariosInicio.Any() && HorariosFim.Any();
+
+            if (!cestaMarcada && !itensValidos)
+            {
+                TempData["Erro"] = "Preencha a quantidade de cestas ou selecione ao menos um item avulso com quantidade válida.";
+                return View(solicitacao);
+            }
+
+            if (!agendamentoValido)
+            {
+                TempData["Erro"] = "Informe ao menos um dia e horário de agendamento.";
+                return View(solicitacao);
+            }
+
+            if (cestaMarcada && itensValidos)
+            {
+                TempData["Erro"] = "Você deve escolher apenas uma opção: cesta básica completa ou itens avulsos.";
+                return View(solicitacao);
+            }
+
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var ong = await _context.UsuarioOng.FirstOrDefaultAsync(u => u.Id.ToString() == userId);
+
+            if (ong != null)
+            {
+                solicitacao.NomeOng = ong.Nome;
+            }
+
+            solicitacao.DataSolicitacao = DateTime.Now;
+
+            solicitacao.ItensSolicitados = new List<AlimentoNaoPerecivel>();
+            if (itens != null && quantidades != null)
+            {
+                for (int i = 0; i < itens.Count; i++)
+                {
+                    if (int.TryParse(quantidades[i], out int quantidade) && quantidade > 0)
+                    {
+                        if (Enum.TryParse<AlimentoNaoPerecivel>(itens[i], out var itemEnum))
+                        {
+                            for (int j = 0; j < quantidade; j++)
+                            {
+                                solicitacao.ItensSolicitados.Add(itemEnum);
+                            }
+                        }
+                    }
+                }
+            }
+
+            solicitacao.DatasAgendamento = new List<OpcaoAgendamentoSolicit>();
+            for (int i = 0; i < DiasDaSemana.Count; i++)
+            {
+                solicitacao.DatasAgendamento.Add(new OpcaoAgendamentoSolicit
+                {
+                    DiaSemana = DiasDaSemana[i],
+                    HorarioInicio = HorariosInicio[i],
+                    HorarioFim = HorariosFim[i]
+                });
+            }
+
+            _context.Add(solicitacao);
+            await _context.SaveChangesAsync();
+
+            TempData["Sucesso"] = "Solicitação cadastrada com sucesso!";
             return RedirectToAction(nameof(Index));
         }
     }
