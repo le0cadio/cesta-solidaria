@@ -52,5 +52,6 @@ namespace app.Models
         public DbSet<app.Models.UsuarioDoadorPf> UsuarioDoadorPf { get; set; } = default!;
         public DbSet<app.Models.UsuarioDoadorPj> UsuarioDoadorPj { get; set; } = default!;
         public DbSet<app.Models.UsuarioOng> UsuarioOng { get; set; } = default!;
+        public object OfertaDoacao { get; internal set; }
     }
 }

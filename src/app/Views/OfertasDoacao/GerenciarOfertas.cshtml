@@ -1,0 +1,108 @@
+﻿@using app.Enums
+@model List<app.Models.OfertaDoacao>
+
+@{
+    ViewData["Title"] = "Gerenciar Doações";
+}
+
+<div class="mt-5">
+    <h1>Minhas Ofertas de Doação</h1>
+
+    <!-- Seção de Ofertas Pendentes -->
+    <div class="mb-4">
+        <h4>Ofertas Pendentes ( @Model.Count(o => o.Status == Status.Pendente) )</h4>
+        @if (Model != null && Model.Any(o => o.Status == Status.Pendente))
+        {
+            <div class="list-group">
+                @foreach (var oferta in Model.Where(o => o.Status == Status.Pendente))
+                {
+                    <div class="list-group-item mb-3">
+                        <h5>Oferta @oferta.Id</h5>
+                        <p>Status: @oferta.Status.ToString()</p>
+                        <p>Tipo: @(oferta.IsCestaCompleta ? "Cesta Completa" : "Itens Avulsos")</p>
+                        <p>Data: @oferta.DataCadastro.ToString("dd/MM/yyyy")</p>
+
+                        @if (oferta.ItensOferta != null && oferta.ItensOferta.Any())
+                        {
+                            <strong>Itens:</strong>
+                            <ul>
+                                @foreach (var item in oferta.ItensOferta)
+                                {
+                                    <li>@item.Alimento - @item.QtdeItem @item.MedidaItem</li>
+                                }
+                            </ul>
+                        }
+                        <form asp-action="Deletar" asp-route-id="@oferta.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir esta oferta?');">
+                                Excluir
+                            </button>
+                        </form>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>Não há ofertas pendentes.</p>
+        }
+    </div>
+
+    <!-- Seção de Ofertas Concluídas -->
+    <div class="mb-4">
+        <h4>Ofertas Concluídas ( @Model.Count(o => o.Status == Status.Concluida) )</h4>
+        @if (Model != null && Model.Any(o => o.Status == Status.Concluida))
+        {
+            <div class="list-group">
+                @foreach (var oferta in Model.Where(o => o.Status == Status.Concluida))
+                {
+                    <div class="list-group-item mb-3">
+                        <h5>Oferta @oferta.Id</h5>
+                        <p>Status: @oferta.Status.ToString()</p>
+                        <p>Tipo: @(oferta.IsCestaCompleta ? "Cesta Completa" : "Itens Avulsos")</p>
+                        <p>Data: @oferta.DataCadastro.ToString("dd/MM/yyyy")</p>
+
+                        @if (oferta.ItensOferta != null && oferta.ItensOferta.Any())
+                        {
+                            <strong>Itens:</strong>
+                            <ul>
+                                @foreach (var item in oferta.ItensOferta)
+                                {
+                                    <li>@item.Alimento - @item.QtdeItem @item.MedidaItem</li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>Não há ofertas concluídas.</p>
+        }
+    </div>
+</div>
+
+<!-- Botão para adicionar nova oferta -->
+<div class="text-center mt-4">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEscolherTipo">Oferecer uma doação</button>
+</div>
+
+<!-- Modal para escolher tipo de oferta -->
+<div class="modal fade" id="modalEscolherTipo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <partial name="~/Views/OfertasDoacao/_TipoDeOferta.cshtml" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
