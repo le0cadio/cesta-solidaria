@@ -17,150 +17,140 @@
     );
 
     var diasSemana = new[] {
-        "Segunda-feira", "Terça-feira", "Quarta-feira",
-        "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"
+        "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"
     };
 }
 
-<h2>Editar Solicitação de Doação</h2>
+<h2 class="mb-4">Editar Solicitação de Doação</h2>
 
-<form asp-action="Edit">
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erro"]</div>
+}
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+<form asp-action="Edit" method="post">
     <input type="hidden" asp-for="Id" />
 
-    <div class="form-group">
-        <label asp-for="IsCestaCompleta"></label>
-        <input asp-for="IsCestaCompleta" class="form-check-input" id="checkboxCesta" />
-        <span asp-validation-for="IsCestaCompleta" class="text-danger"></span>
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" asp-for="IsCestaCompleta" id="chkCestaCompleta" />
+        <label class="form-check-label" asp-for="IsCestaCompleta">É uma cesta básica completa?</label>
     </div>
 
-    <div id="divQuantidadeCestas" class="form-group">
-        <label asp-for="QtdeCestas"></label>
-        <input asp-for="QtdeCestas" class="form-control" type="number" min="0" />
+    <div class="mb-3" id="qtdeCestasDiv">
+        <label asp-for="QtdeCestas" class="form-label"></label>
+        <input asp-for="QtdeCestas" class="form-control" id="QtdeCestas" />
         <span asp-validation-for="QtdeCestas" class="text-danger"></span>
     </div>
 
-    <div id="divItensAvulsos" class="form-group" style="display:none">
-        <label>Selecionar Itens não perecíveis:</label>
-        <div id="alimentosContainer">
-            @foreach (var alimento in nomes)
+    <div class="mb-3" id="itensDiv">
+        <label class="form-label">Itens avulsos (não perecíveis)</label>
+        <div id="itensContainer"></div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="addItem">+ Adicionar item</button>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TipoTransporte" class="form-label"></label>
+        <select asp-for="TipoTransporte" class="form-select">
+            <option value="Entrega">Entrega</option>
+            <option value="Retirada">Retirada</option>
+            <option value="Ambos">Ambos</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Datas e horários disponíveis para agendamento</label>
+        <div id="agendamentosContainer">
+            @foreach (var ag in Model.DatasAgendamento)
             {
-                var valor = Model.ItensSolicitados.Count(a => a == alimento.Key).ToString();
-                <div class="mb-2">
-                    <label>@alimento.Value</label>
-                    <div class="d-flex align-items-center">
-                        <input type="hidden" name="itens" value="@alimento.Key" />
-                        <button type="button" class="btn btn-outline-danger btn-sm me-2" onclick="alterarQuantidade('@alimento.Key', -1)">-</button>
-                        <input type="number" name="quantidades" id="input_@alimento.Key" class="form-control text-center me-2" value="@valor" style="width: 70px" readonly min="0" />
-                        <button type="button" class="btn btn-outline-success btn-sm" onclick="alterarQuantidade('@alimento.Key', 1)">+</button>
-                    </div>
+                <div class="d-flex gap-2 mb-2 align-items-center">
+                    <select name="DiasDaSemana" class="form-select w-25">
+                        @foreach (var dia in diasSemana)
+                        {
+                            <option value="@dia" selected="@(dia == ag.DiaSemana)">@dia</option>
+                        }
+                    </select>
+                    <input name="HorariosInicio" type="time" class="form-control w-25" value="@ag.HorarioInicio.ToString("hh\\:mm")" />
+                    <input name="HorariosFim" type="time" class="form-control w-25" value="@ag.HorarioFim.ToString("hh\\:mm")" />
+                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="this.parentElement.remove()">Remover</button>
                 </div>
             }
         </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="addAgendamento">+ Adicionar agendamento</button>
     </div>
 
-    <div class="form-group">
-        <label asp-for="TipoTransporte"></label>
-        <select asp-for="TipoTransporte" asp-items="Html.GetEnumSelectList<TipoTransporte>()" class="form-control"></select>
-        <span asp-validation-for="TipoTransporte" class="text-danger"></span>
-    </div>
-
-    <div class="form-group mt-4">
-        <label><strong>Agendamentos Atuais</strong></label>
-        @for (int i = 0; i < Model.DatasAgendamento.Count; i++)
-        {
-            var ag = Model.DatasAgendamento[i];
-            <div class="d-flex align-items-center mb-2">
-                <input type="hidden" name="DiasDaSemana" value="@ag.DiaSemana" />
-                <input type="hidden" name="HorariosInicio" value="@ag.HorarioInicio.ToString("hh\\:mm")" />
-                <input type="hidden" name="HorariosFim" value="@ag.HorarioFim.ToString("hh\\:mm")" />
-                <span>@ag.DiaSemana - @ag.HorarioInicio.ToString("hh\\:mm") às @ag.HorarioFim.ToString("hh\\:mm")</span>
-                <button type="button" class="btn btn-sm btn-danger ms-2" onclick="this.parentElement.remove()">Remover</button>
-            </div>
-        }
-
-        <div class="row align-items-end mb-2 mt-3">
-            <div class="col-md-4">
-                <label for="diaSemana">Dia da semana</label>
-                <select id="diaSemana" class="form-control">
-                    <option value="">Selecione...</option>
-                    @foreach (var dia in diasSemana)
-                    {
-                        <option value="@dia">@dia</option>
-                    }
-                </select>
-            </div>
-            <div class="col-md-3">
-                <label for="horaInicio">Das</label>
-                <input type="time" id="horaInicio" class="form-control" />
-            </div>
-            <div class="col-md-3">
-                <label for="horaFim">Até</label>
-                <input type="time" id="horaFim" class="form-control" />
-            </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-success" onclick="adicionarAgendamento()">Adicionar</button>
-            </div>
-        </div>
-        <div id="listaAgendamentos"></div>
-    </div>
-
-    <button type="submit" class="btn btn-primary mt-3">Salvar alterações</button>
+    <button type="submit" class="btn btn-primary">Salvar alterações</button>
 </form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const checkbox = document.getElementById("checkboxCesta");
-            const divItens = document.getElementById("divItensAvulsos");
-            const qtdeInput = document.getElementById("QtdeCestas");
+        const itensEnum = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Enum.GetNames(typeof(app.Enums.AlimentoNaoPerecivel))));
 
-            function toggleItens() {
-                const isChecked = checkbox.checked;
-                divItens.style.display = isChecked ? "none" : "block";
-                if (!isChecked) {
-                    qtdeInput.value = 0;
-                }
-            }
+        const itensOriginais = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(
+        Model.ItensSolicitados
+            .GroupBy(i => i)
+            .ToDictionary(g => g.Key.ToString(), g => g.Count())
+    ));
 
-            checkbox.addEventListener("change", toggleItens);
-            toggleItens();
-        });
-
-        function alterarQuantidade(id, delta) {
-            const input = document.getElementById("input_" + id);
-            let valor = parseInt(input.value) + delta;
-            if (valor >= 0) {
-                input.value = valor;
-            }
-        }
-
-        function adicionarAgendamento() {
-            const dia = document.getElementById("diaSemana").value;
-            const inicio = document.getElementById("horaInicio").value;
-            const fim = document.getElementById("horaFim").value;
-
-            if (!dia || !inicio || !fim) {
-                alert("Preencha todos os campos para adicionar um agendamento.");
-                return;
-            }
-
-            const container = document.getElementById("listaAgendamentos");
-
-            const item = document.createElement("div");
-            item.classList.add("d-flex", "align-items-center", "gap-2", "mb-2");
-            item.innerHTML = `
-                <input type="hidden" name="DiasDaSemana" value="${dia}" />
-                <input type="hidden" name="HorariosInicio" value="${inicio}" />
-                <input type="hidden" name="HorariosFim" value="${fim}" />
-                <span>${dia} - ${inicio} às ${fim}</span>
-                <button type="button" class="btn btn-sm btn-danger ms-2" onclick="this.parentElement.remove()">Remover</button>
+        function addItem(nome = "", qtde = 1) {
+            const container = document.getElementById("itensContainer");
+            const div = document.createElement("div");
+            div.className = "d-flex gap-2 mb-2";
+            div.innerHTML = `
+                <select name="itens" class="form-select w-50">
+                    <option value="" disabled ${nome === "" ? "selected" : ""}>Selecionar item</option>
+                    ${itensEnum.map(item => `<option value="${item}" ${item === nome ? 'selected' : ''}>${item}</option>`).join('')}
+                </select>
+                <input name="quantidades" type="number" class="form-control w-25" min="1" value="${qtde}" />
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="this.parentElement.remove()">Remover</button>
             `;
-            container.appendChild(item);
-
-            document.getElementById("diaSemana").value = "";
-            document.getElementById("horaInicio").value = "";
-            document.getElementById("horaFim").value = "";
+            container.appendChild(div);
         }
+
+        for (const nome in itensOriginais) {
+            addItem(nome, itensOriginais[nome]);
+        }
+
+        document.getElementById("addItem").addEventListener("click", () => addItem());
+
+        function addAgendamento(dia = "", horaInicio = "", horaFim = "") {
+            const container = document.getElementById("agendamentosContainer");
+            const div = document.createElement("div");
+            div.className = "d-flex gap-2 mb-2 align-items-center";
+            div.innerHTML = `
+                <select name="DiasDaSemana" class="form-select w-25">
+                    ${["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"].map(d => `<option value="${d}" ${d === dia ? 'selected' : ''}>${d}</option>`).join('')}
+                </select>
+                <input name="HorariosInicio" type="time" class="form-control w-25" value="${horaInicio}" />
+                <input name="HorariosFim" type="time" class="form-control w-25" value="${horaFim}" />
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="this.parentElement.remove()">Remover</button>
+            `;
+            container.appendChild(div);
+        }
+
+        document.getElementById("addAgendamento").addEventListener("click", () => addAgendamento());
+
+        const chk = document.getElementById("chkCestaCompleta");
+        const qtdeDiv = document.getElementById("qtdeCestasDiv");
+        const itensDiv = document.getElementById("itensDiv");
+
+        function toggleCampos() {
+            const mostrarCesta = chk.checked;
+            qtdeDiv.style.display = mostrarCesta ? "block" : "none";
+            itensDiv.style.display = mostrarCesta ? "none" : "block";
+
+            if (!mostrarCesta) {
+                document.getElementById("QtdeCestas").value = 0;
+            }
+        }
+
+        chk.addEventListener("change", toggleCampos);
+        toggleCampos();
     </script>
 }
