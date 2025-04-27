@@ -15,11 +15,11 @@
     <div class="col-md-7">
         <form asp-action="CreateOfertaCestas" id="formOfertaCestas">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            
+
             <h5>Itens da doação</h5>
             <div class="form-group">
                 <label asp-for="QtdeCestas" class="control-label"></label>
-                <input asp-for="QtdeCestas" class="form-control" />
+                <input asp-for="QtdeCestas" class="form-control" value="1" />
                 <span asp-validation-for="QtdeCestas" class="text-danger"></span>
             </div>
 
@@ -27,7 +27,7 @@
             <div class="form-group">
                 <label asp-for="TipoTransporte" class="control-label"></label>
                 <select asp-for="TipoTransporte" class="form-control" asp-items="Html.GetEnumSelectList<TipoTransporte>()">
-                    <option value="">-- Selecione uma opção --</option>
+                    <option value="" selected>-- Selecione uma opção --</option>
                 </select>
                 <span asp-validation-for="TipoTransporte" class="text-danger"></span>
             </div>
@@ -92,31 +92,47 @@
     }
 
     <script>
-        $('#btnAddAgendamento').click(function() {
-            var opcaoAgendamento = {
-                DiaDaSemana: parseInt($('#NewOpcao_DiaDaSemana').val()),
-                HorarioInicio: $('#NewOpcao_HorarioInicio').val(),
-                HorarioFinal: $('#NewOpcao_HorarioFinal').val()
+        $(document).ready(function() {
+           function parseTimeInput(timeStr) {
+                const parts = timeStr.split(':');
+                var horas = parts[0];
+                var minutos = parts[1];
+                return `${horas}:${minutos}:00`;
             };
-            $.ajax({
-                url: '@Url.Action("AddOpcaoAgendamentoRow", "OfertasDoacao")',
-                type: 'POST',
-                contentType: 'application/json',
-                data: JSON.stringify(opcaoAgendamento),
-                success: function(html) {
-                    $('#listaOpcoesAgendamento').append(html);
-                    $('#NewOpcao_DiaDaSemana').val('');
-                    $('#NewOpcao_HorarioInicio').val('');
-                    $('#NewOpcao_HorarioFinal').val('');
-                },
-                error: function(xhr) {
-                    console.error("Error:", xhr.responseText);
-                }
-            });
-        });
 
-        $('#listaOpcoesAgendamento').on('click', '.remover-opcao', function() {
-            $(this).closest('tr').remove();
+            $('#btnAddAgendamento').click(function() {
+                var opcaoAgendamento = {
+                    DiaDaSemana: parseInt($('#NewOpcao_DiaDaSemana').val()),
+                    HorarioInicio: parseTimeInput($('#NewOpcao_HorarioInicio').val()),
+                    HorarioFinal: parseTimeInput($('#NewOpcao_HorarioFinal').val())
+                };
+
+                $.ajax({
+                    url: '@Url.Action("AddOpcaoAgendamentoRow", "OfertasDoacao")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(opcaoAgendamento),
+                    success: function(html) {
+                        $('#listaOpcoesAgendamento').append(html);
+                        initAgendamento()
+                    },
+                    error: function(xhr) {
+                        console.error("Error:", xhr.responseText);
+                    }
+                });
+            });
+
+            $('#listaOpcoesAgendamento').on('click', '.remover-opcao', function() {
+                $(this).closest('tr').remove();
+            });
+
+            function initAgendamento() {
+                $('#NewOpcao_DiaDaSemana').val(0);
+                $('#NewOpcao_HorarioInicio').val('00:00');
+                $('#NewOpcao_HorarioFinal').val('00:00');
+            };
+
+            initAgendamento();
         });
     </script>
 }

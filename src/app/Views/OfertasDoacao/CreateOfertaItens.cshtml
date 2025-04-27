@@ -20,21 +20,17 @@
             <div class="row">
                 <div class="form-group col-md-3">
 					<label asp-for="NewItem.AlimentoNaoPerecivel" class="control-label">Alimento</label>
-                    <select asp-for="NewItem.AlimentoNaoPerecivel" asp-items="Html.GetEnumSelectList<AlimentoNaoPerecivel>()" class="form-control">
-						<option value="">-- Selecione --</option>
-                    </select>
+                    <select asp-for="NewItem.AlimentoNaoPerecivel" asp-items="Html.GetEnumSelectList<AlimentoNaoPerecivel>()" class="form-control"></select>
 					<span asp-validation-for="NewItem.AlimentoNaoPerecivel" class="text-danger"></span>
                 </div>
                 <div class="form-group col-md-2">
 					<label asp-for="NewItem.QtdeItem" class="control-label">Quantidade</label>
-                    <input asp-for="NewItem.QtdeItem" class="form-control" min="1" value="1" />
+                    <input asp-for="NewItem.QtdeItem" class="form-control" value="1" />
 					<span asp-validation-for="NewItem.QtdeItem" class="text-danger"></span>
                 </div>
                 <div class="form-group col-md-3">
                     <label asp-for="NewItem.MedidaItem" class="control-label">&nbsp;</label>
-                    <select asp-for="NewItem.MedidaItem" asp-items="Html.GetEnumSelectList<MedidaItem>()" class="form-control">
-						<option value="">-- Selecione --</option>
-                    </select>
+                    <select asp-for="NewItem.MedidaItem" asp-items="Html.GetEnumSelectList<MedidaItem>()" class="form-control"></select>
 					<span asp-validation-for="NewItem.MedidaItem" class="text-danger"></span>
                 </div>
                 <div class="form-group col-md-2">
@@ -64,9 +60,7 @@
             <h5>Agendamento da entrega</h5>
             <div class="form-group">
                 <label asp-for="TipoTransporte" class="control-label"></label>
-                <select asp-for="TipoTransporte" class="form-control" asp-items="Html.GetEnumSelectList<TipoTransporte>()">
-                    <option value="">-- Selecione --</option>
-                </select>
+                <select asp-for="TipoTransporte" class="form-control" asp-items="Html.GetEnumSelectList<TipoTransporte>()"></select>
                 <span asp-validation-for="TipoTransporte" class="text-danger"></span>
             </div>
 
@@ -75,9 +69,7 @@
             <div class="row">
                 <div class="form-group col-md-3">
                     <label asp-for="NewOpcao.DiaDaSemana" class="control-label">Dia da semana</label>
-                    <select asp-for="NewOpcao.DiaDaSemana" asp-items="@Html.GetEnumSelectList<DiaDaSemana>()" class="form-control">
-                        <option value="">-- Selecione --</option>
-                    </select>
+                    <select asp-for="NewOpcao.DiaDaSemana" asp-items="@Html.GetEnumSelectList<DiaDaSemana>()" class="form-control"></select>
                     <span asp-validation-for="NewOpcao.DiaDaSemana" class="text-danger"></span>
                 </div>
                 <div class="form-group col-md-2">
@@ -129,13 +121,14 @@
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 
     <script>
-        $(function() {
+        $(document).ready(function() {
 			$('#btnAddItem').click(function() {
 				var itemDoacao = {
 					AlimentoNaoPerecivel: parseInt($('#NewItem_AlimentoNaoPerecivel').val()),
                     QtdeItem: parseInt($('#NewItem_QtdeItem').val()),
                     MedidaItem: parseInt($('#NewItem_MedidaItem').val())
 				};
+
 				$.ajax({
 					url: '@Url.Action("AddItemDoacaoRow", "OfertasDoacao")',
 					type: 'POST',
@@ -143,9 +136,7 @@
 					data: JSON.stringify(itemDoacao),
 					success: function(html) {
 						$('#listaItensDoacao').append(html);
-						$('#NewItem_AlimentoNaoPerecivel').val('');
-						$('#NewItem_QtdeItem').val(1);
-						$('#NewItem_MedidaItem').val('');
+						initItens();
 					},
 					error: function(xhr) {
 						console.error("Error:", xhr.responseText);
@@ -153,22 +144,28 @@
 				});
 			});
 
+            function parseTimeInput(timeStr) {
+                const parts = timeStr.split(':');
+                var horas = parts[0];
+                var minutos = parts[1];
+                return `${horas}:${minutos}:00`;
+            };
+
             $('#btnAddAgendamento').click(function() {
                 var opcaoAgendamento = {
                     DiaDaSemana: parseInt($('#NewOpcao_DiaDaSemana').val()),
-                    HorarioInicio: $('#NewOpcao_HorarioInicio').val(),
-                    HorarioFinal: $('#NewOpcao_HorarioFinal').val()
+                    HorarioInicio: parseTimeInput($('#NewOpcao_HorarioInicio').val()),
+                    HorarioFinal: parseTimeInput($('#NewOpcao_HorarioFinal').val())
                 };
+
                 $.ajax({
                     url: '@Url.Action("AddOpcaoAgendamentoRow", "OfertasDoacao")',
                     type: 'POST',
-                    contentType: 'application/json', 
+                    contentType: 'application/json',
                     data: JSON.stringify(opcaoAgendamento),
                     success: function(html) {
                         $('#listaOpcoesAgendamento').append(html);
-                        $('#NewOpcao_DiaDaSemana').val('');
-                        $('#NewOpcao_HorarioInicio').val('');
-                        $('#NewOpcao_HorarioFinal').val('');
+                        initAgendamento()
                     },
                     error: function(xhr) {
                         console.error("Error:", xhr.responseText);
@@ -183,6 +180,21 @@
             $('#listaOpcoesAgendamento').on('click', '.remover-data', function() {
                 $(this).closest('tr').remove();
             });
+
+            function initItens() {
+                $('#NewItem_AlimentoNaoPerecivel').val(0);
+                $('#NewItem_QtdeItem').val(1);
+                $('#NewItem_MedidaItem').val(0);
+            };
+
+            function initAgendamento() {
+                $('#NewOpcao_DiaDaSemana').val(0);
+                $('#NewOpcao_HorarioInicio').val('00:00');
+                $('#NewOpcao_HorarioFinal').val('00:00');
+            };
+
+            initItens();
+            initAgendamento();
 		});
     </script>
 }
