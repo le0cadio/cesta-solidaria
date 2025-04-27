@@ -116,6 +116,7 @@ namespace app.Controllers
         {
             if (!ModelState.IsValid)
             {
+                ViewBag.Message = "Ocorreu um erro ao cadastrar sua oferta. Tente novamente.";
                 return BadRequest(ModelState);
             }
 
@@ -130,6 +131,7 @@ namespace app.Controllers
         {
             if (!ModelState.IsValid)
             {
+                ViewBag.Message = "Ocorreu um erro ao cadastrar sua oferta. Tente novamente.";
                 return BadRequest(ModelState);
             }
 

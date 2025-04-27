@@ -2,8 +2,8 @@
 @model app.ViewModels.OpcaoAgendamentoViewModel
 
 <tr data-clientid="@Model.ClientId">
-    <td>@Html.DisplayFor(m => m.DiaDaSemana)</td>
-    <td>@Html.DisplayFor(m => m.HorarioInicio) - @Html.DisplayFor(m => m.HorarioFinal)</td>
+    <td>@Model.DiaDaSemana</td>
+    <td>@Model.HorarioInicio.ToString(@"hh\:mm") - @Model.HorarioFinal.ToString(@"hh\:mm")</td>
     <td>
         <button type="button" class="btn btn-danger btn-sm remover-opcao">Remover</button>
         <input type="hidden" name="OpcoesAgendamento[@Model.ClientId].DiaDaSemana" value="@((int)Model.DiaDaSemana)" />

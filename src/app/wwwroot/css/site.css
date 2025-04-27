@@ -34,10 +34,6 @@ a {
     border-radius: 1rem;
 }
 
-.btn {
-    border-radius: 0.5rem;
-}
-
 /* 
     Usuarios/Create 
     Usuarios/Edit
@@ -204,4 +200,99 @@ a {
     color: red;
     text-align: center;
     margin: 0.5rem;
+}
+
+/* OfertasDoacao/Create */
+.wrapper-oferta {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2rem;
+}
+
+.header-oferta {
+    text-align: center;
+}
+
+.titulo-oferta {
+
+}
+
+.descricao-oferta {
+
+}
+
+.container-form-oferta {
+    padding: 3rem;
+    border-radius: 1.2rem;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+.form-oferta {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.5rem;
+}
+
+.titulo-section-oferta {
+    text-align: center;
+}
+
+.btn-cadastrar-oferta {
+    width: 100%;
+    font-size: 1.1em;
+    margin-top: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.opcao-cancelar-oferta {
+    text-align: center;
+}
+
+#sectionItensCesta .row {
+    align-items: center;
+}
+
+.img-placeholder-cesta {
+    width: 100%;
+    border-radius: 1rem;
+}
+
+.input-qtde-cestas {
+    row-gap: 0.8rem;
+}
+
+.input-qtde-cestas label {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.input-qtde-cestas input {
+    text-align: center;
+}
+
+.input-qtde-cestas .btn {
+    width: 100%;
+}
+
+.container-tipo-entrega {
+    background-color: #EDF2F7;
+    padding: 1rem;
+    display: flex;
+    column-gap: 0.5rem;
+    border-radius: 1rem
+}
+
+.container-tipo-entrega label{
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+#sectionInfoEntrega .form-check-input {
+    margin-left: 0;
+}
+
+#sectionInfoEntrega, #sectionItensAvulsos {
+    display:flex;
+    flex-direction: column;
+    row-gap: 2rem;
 }

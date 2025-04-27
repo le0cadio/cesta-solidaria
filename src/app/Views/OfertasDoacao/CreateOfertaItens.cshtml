@@ -6,115 +6,182 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="row justify-content-center">
+    <div class="wrapper-oferta col-lg-8 col-xl-7">
+        <div class="header-oferta">
+            <h1 class="titulo-oferta">
+                Doação de itens não perecíveis
+            </h1>
+            <h5 class="descricao-oferta">
+                Selecione quais alimentos não perecíveis você gostaria de doar
+            </h5>
+        </div>
 
-<h4>Doação de alimentos não perecíveis</h4>
+        <div class="container-form-oferta align-items-center">
+            <form asp-action="CreateOfertaItens" id="formOfertaItens" class="form-oferta">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-<hr />
-<div class="row">
-    <div class="col-md-7">
-        <form asp-action="CreateOfertaItens" id="formOfertaItens">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <section id="sectionItensAvulsos">
+                    <h4 class="titulo-section-oferta col-12">
+                        Itens da doação
+                    </h4>
+                    <div class="row">
+                        <h5 class="col-12 subtitulo-section-oferta">
+                            Selecione um alimento para doar
+                        </h5>
+                        <div class="row">
+                            <div class="form-group col-sm-4 col-md-3">
+                                <label asp-for="NewItem.AlimentoNaoPerecivel" class="control-label">Alimento</label>
+                                <select asp-for="NewItem.AlimentoNaoPerecivel" asp-items="Html.GetEnumSelectList<AlimentoNaoPerecivel>()" class="form-control"></select>
+                                <span asp-validation-for="NewItem.AlimentoNaoPerecivel" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-6 col-sm-4 col-md-3">
+                                <label asp-for="NewItem.QtdeItem" class="control-label">Quantidade</label>
+                                <input asp-for="NewItem.QtdeItem" class="form-control" value="1" />
+                                <span asp-validation-for="NewItem.QtdeItem" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-6 col-sm-4 col-md-3">
+                                <label asp-for="NewItem.MedidaItem" class="control-label">Medida</label>
+                                <select asp-for="NewItem.MedidaItem" asp-items="Html.GetEnumSelectList<MedidaItem>()" class="form-control"></select>
+                                <span asp-validation-for="NewItem.MedidaItem" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label class="control-label">&nbsp;</label>
+                                <button type="button" id="btnAddItem" class="btn btn-primary form-control">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <h5 class="subtitulo-section-oferta col-12">
+                            Itens selecionados
+                        </h5>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Alimento</th>
+                                    <th>Quantidade</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaItensDoacao">
+                                @foreach (var item in Model.ItensDoacao)
+                                {
+                                    ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensDoacao[{item.ClientId}]";
+                                    <partial name="_ItemDoacaoRow" model="item" />
+                                }
+                            </tbody>
+                        </table>
+                        <div id="listaItensVazia">
+                            Você ainda não adicionou nenhum alimento para doar.
+                        </div>
+                    </div>
+                </section>
+                
+                <hr />
 
-            <h5>Itens da doação</h5>
-            <div class="row">
-                <div class="form-group col-md-3">
-					<label asp-for="NewItem.AlimentoNaoPerecivel" class="control-label">Alimento</label>
-                    <select asp-for="NewItem.AlimentoNaoPerecivel" asp-items="Html.GetEnumSelectList<AlimentoNaoPerecivel>()" class="form-control"></select>
-					<span asp-validation-for="NewItem.AlimentoNaoPerecivel" class="text-danger"></span>
+
+                <section id="sectionInfoEntrega">
+                    <h4 class="titulo-section-oferta col-12">Informações para entrega da doação</h4>
+                    <div class="row">
+                        <h5 class="col-12 subtitulo-section-oferta">
+                            Selecione a opção de entrega desejada
+                        </h5>
+                        <div class="col-md-6">
+                            <div class="form-check container-tipo-entrega">
+                                <div>
+                                    <input asp-for="TipoTransporte" type="radio" name="radioDefault" value="0" class="form-check-input">
+                                </div>
+                                <div>
+                                    <label asp-for="TipoTransporte" class="form-check-label">
+                                        Entrega
+                                    </label>
+                                    <div class="descricao-opcao">
+                                        Eu ficarei responsável por entregar a doação no endereço da ONG.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check container-tipo-entrega">
+                                <div>
+                                    <input asp-for="TipoTransporte" type="radio" name="radioDefault" value="1" class="form-check-input">
+                                </div>
+                                <div>
+                                    <label asp-for="TipoTransporte" class="form-check-label">
+                                        Retirada
+                                    </label>
+                                    <div class="descricao-opcao">
+                                        A ONG ficará responsável por retirar a doação em meu endereço.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <h5 class="subtitulo-section-oferta col-12">
+                            Adicione opções para agendamento
+                        </h5>
+                        <div class="col-12 add-opcao-agendamento">
+                            <div class="row">
+                                <div class="form-group col-sm-4 col-md-3">
+                                    <label asp-for="NewOpcao.DiaDaSemana" class="control-label">Dia da semana</label>
+                                    <select asp-for="NewOpcao.DiaDaSemana" asp-items="@Html.GetEnumSelectList<DiaDaSemana>()" class="form-control">
+                                        <option value="">-- Selecione --</option>
+                                    </select>
+                                    <span asp-validation-for="NewOpcao.DiaDaSemana" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-6 col-sm-4 col-md-3">
+                                    <label asp-for="NewOpcao.HorarioInicio" class="control-label">Horário de início</label>
+                                    <input asp-for="NewOpcao.HorarioInicio" type="time" class="form-control" />
+                                    <span asp-validation-for="NewOpcao.HorarioInicio" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-6 col-sm-4 col-md-3">
+                                    <label asp-for="NewOpcao.HorarioFinal" class="control-label">Horário final</label>
+                                    <input asp-for="NewOpcao.HorarioFinal" type="time" class="form-control" />
+                                    <span asp-validation-for="NewOpcao.HorarioFinal" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label class="control-label">&nbsp;</label>
+                                    <button type="button" id="btnAddAgendamento" class="btn btn-primary form-control">Adicionar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <h5 class="subtitulo-section-oferta col-12">
+                            Opções de agendamento
+                        </h5>
+                        <table class="table col-12">
+                            <thead>
+                                <tr>
+                                    <th>Dia da semana</th>
+                                    <th>Horário</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaOpcoesAgendamento">
+                                @foreach (var opcao in Model.OpcoesAgendamento)
+                                {
+                                    ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
+                                    <partial name="_OpcaoAgendamentoRow" model="opcao" />
+                                }
+                            </tbody>
+                        </table>
+                        <div id="listaAgendaVazia">
+                            Você ainda não adicionou nenhuma opção de agendamento.
+                        </div>
+                    </div>
+                </section>
+                <div class="form-group">
+                    <input type="submit" value="Cadastrar oferta" class="btn btn-primary btn-cadastrar-oferta" />
                 </div>
-                <div class="form-group col-md-2">
-					<label asp-for="NewItem.QtdeItem" class="control-label">Quantidade</label>
-                    <input asp-for="NewItem.QtdeItem" class="form-control" value="1" />
-					<span asp-validation-for="NewItem.QtdeItem" class="text-danger"></span>
-                </div>
-                <div class="form-group col-md-3">
-                    <label asp-for="NewItem.MedidaItem" class="control-label">&nbsp;</label>
-                    <select asp-for="NewItem.MedidaItem" asp-items="Html.GetEnumSelectList<MedidaItem>()" class="form-control"></select>
-					<span asp-validation-for="NewItem.MedidaItem" class="text-danger"></span>
-                </div>
-                <div class="form-group col-md-2">
-					<label class="control-label">&nbsp;</label>
-                    <button type="button" id="btnAddItem" class="btn btn-primary form-control">Adicionar</button>
-                </div>
+            </form>
+            <div class="opcao-cancelar-oferta">
+                <a asp-controller="Home" asp-action="PaginaInicial">Cancelar</a>
             </div>
-
-            <table class="table">
-                <thead>
-					<tr>
-						<th>Alimento</th>
-						<th>Quantidade</th>
-						<th>Medida</th>
-						<th></th>
-					</tr>
-                </thead>
-                <tbody id="listaItensDoacao">
-                    @foreach (var item in Model.ItensDoacao)
-                    {
-                        ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensDoacao[{item.ClientId}]";
-                        <partial name="_ItemDoacaoRow" model="item" />
-                    }
-                </tbody>
-            </table>
-
-            <h5>Agendamento da entrega</h5>
-            <div class="form-group">
-                <label asp-for="TipoTransporte" class="control-label"></label>
-                <select asp-for="TipoTransporte" class="form-control" asp-items="Html.GetEnumSelectList<TipoTransporte>()"></select>
-                <span asp-validation-for="TipoTransporte" class="text-danger"></span>
-            </div>
-
-            
-            <h5>Adicionar opções de agendamento</h5>
-            <div class="row">
-                <div class="form-group col-md-3">
-                    <label asp-for="NewOpcao.DiaDaSemana" class="control-label">Dia da semana</label>
-                    <select asp-for="NewOpcao.DiaDaSemana" asp-items="@Html.GetEnumSelectList<DiaDaSemana>()" class="form-control"></select>
-                    <span asp-validation-for="NewOpcao.DiaDaSemana" class="text-danger"></span>
-                </div>
-                <div class="form-group col-md-2">
-                    <label asp-for="NewOpcao.HorarioInicio" class="control-label">Horário de início</label>
-                    <input asp-for="NewOpcao.HorarioInicio" type="time" class="form-control" />
-                    <span asp-validation-for="NewOpcao.HorarioInicio" class="text-danger"></span>
-                </div>
-                <div class="form-group col-md-2">
-                    <label asp-for="NewOpcao.HorarioFinal" class="control-label">Horário final</label>
-                    <input asp-for="NewOpcao.HorarioFinal" type="time" class="form-control" />
-                    <span asp-validation-for="NewOpcao.HorarioFinal" class="text-danger"></span>
-                </div>
-                <div class="form-group col-md-2">
-                    <label class="control-label">&nbsp;</label>
-                    <button type="button" id="btnAddAgendamento" class="btn btn-primary form-control">Adicionar</button>
-                </div>
-            </div>
-
-            <h5>Opções de agendamento</h5>
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Dia da semana</th>
-                        <th>Horário</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody id="listaOpcoesAgendamento">
-                    @foreach (var opcao in Model.OpcoesAgendamento)
-                    {
-                        ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
-                        <partial name="_OpcaoAgendamentoRow" model="opcao" />
-                    }
-                </tbody>
-            </table> 
-
-            <div class="form-group">
-                <input type="submit" value="Cadastrar oferta" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
-</div>
-
-<div>
-    <a asp-controller="Home" asp-action="PaginaInicial">Cancelar</a>
 </div>
 
 @section Scripts {
@@ -136,6 +203,7 @@
 					data: JSON.stringify(itemDoacao),
 					success: function(html) {
 						$('#listaItensDoacao').append(html);
+                        $('#listaItensVazia').addClass('d-none');
 						initItens();
 					},
 					error: function(xhr) {
@@ -165,6 +233,7 @@
                     data: JSON.stringify(opcaoAgendamento),
                     success: function(html) {
                         $('#listaOpcoesAgendamento').append(html);
+                        $('#listaAgendaVazia').addClass('d-none');
                         initAgendamento()
                     },
                     error: function(xhr) {
