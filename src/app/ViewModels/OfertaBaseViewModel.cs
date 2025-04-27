@@ -10,7 +10,6 @@ namespace app.ViewModels
     {
 
         [Required(ErrorMessage = "Selecione o método de entrega desejado")]
-        [DisplayName("Como deseja fazer a entrega da doação?")]
         public TipoTransporte TipoTransporte { get; set; }
 
         public List<OpcaoAgendamentoViewModel> OpcoesAgendamento { get; set; } = new();

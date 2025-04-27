@@ -4,10 +4,18 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Oferta de doação cadastrada com sucesso!</h1>
-
-<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEscolherTipo">Oferecer outra doação</button>
-<a asp-controller="Home" asp-action="PaginaInicial">Voltar para início</a>
+<div class="wrapper-sucesso row justify-content-center">
+    <div class="container-sucesso col-10 col-sm-8 col-md-7 col-lg-6 col-xl-4">
+        <div class="material-symbols-rounded icon">
+            check
+        </div>
+        <h2>Oferta de doação cadastrada com sucesso!</h2>
+        <div class="grupo-btn">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEscolherTipo">Oferecer outra doação</button>
+            <a class="opcao-voltar" asp-controller="Home" asp-action="PaginaInicial">Voltar para página inicial</a>
+        </div>
+    </div>
+</div>
 
 <div class="modal fade" id="modalEscolherTipo" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
