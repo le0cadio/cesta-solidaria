@@ -114,6 +114,11 @@ namespace app.Controllers
         [HttpPost]
         public IActionResult AddItemDoacaoRow([FromBody] ItemDoacaoViewModel item)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             item.ClientId = Guid.NewGuid();
             ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensDoacao[{item.ClientId}]";
             return PartialView("_ItemDoacaoRow", item);
@@ -123,6 +128,11 @@ namespace app.Controllers
         [HttpPost]
         public IActionResult AddOpcaoAgendamentoRow([FromBody] OpcaoAgendamentoViewModel opcao)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             opcao.ClientId = Guid.NewGuid();
             ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
             return PartialView("_OpcaoAgendamentoRow", opcao);
