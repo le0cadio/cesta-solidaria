@@ -185,7 +185,18 @@ namespace app.Controllers
 
             return RedirectToAction(nameof(GerenciarOfertas));
         }
-    }
+    
+		public IActionResult ListarOfertasParaOngs()
+		{
+		var ofertasDisponiveis = _context.OfertasDoacao
+        	.Where(o => o.Status == Status.Pendente)
+			.Include(o => o.UsuarioDoador)
+			.Include(o => o.ItensOferta)
+			.ToList();
+			
+		return View(ofertasDisponiveis);
+        }
+	} 
 }
         /*
         Métodos padrão gerados pelo MVC

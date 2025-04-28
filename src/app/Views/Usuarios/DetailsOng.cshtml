@@ -1,7 +1,7 @@
 ﻿@model app.Models.UsuarioOng
 
 @{
-    ViewData["Title"] = "Minha conta";
+ViewData["Title"] = "Minha conta";
 }
 
 <div class="row justify-content-center">
@@ -10,32 +10,37 @@
             Minha conta
         </h1>
 
+        <p>
+            <a href="@Url.Action("ListarOfertasParaOngs", "OfertasDoacao")" class="btn btn-outline-info">Ver Ofertas de
+                Doação Disponíveis</a>
+        </p>
+
         <div class="container-form-user container-form-details-user align-items-center">
             <form class="form-user form-details-user row">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="Id"/>
                 <div class="form-group col-12">
                     <label asp-for="Nome" class="control-label default-label">Nome da ONG</label>
-                    <input asp-for="Nome" class="form-control" disabled readonly />
+                    <input asp-for="Nome" class="form-control" disabled readonly/>
                     <span asp-validation-for="Nome" class="text-danger"></span>
                 </div>
                 <div class="form-group col-12">
                     <label asp-for="RazaoSocial" class="control-label default-label">Razão Social</label>
-                    <input asp-for="RazaoSocial" class="form-control" disabled readonly />
+                    <input asp-for="RazaoSocial" class="form-control" disabled readonly/>
                     <span asp-validation-for="RazaoSocial" class="text-danger"></span>
                 </div>
                 <div class="form-group col-md-6">
                     <label asp-for="Cnpj" class="control-label default-label">CNPJ</label>
-                    <input asp-for="Cnpj" class="form-control" disabled readonly />
+                    <input asp-for="Cnpj" class="form-control" disabled readonly/>
                     <span asp-validation-for="Cnpj" class="text-danger"></span>
                 </div>
                 <div class="form-group col-md-6">
                     <label asp-for="Telefone" class="control-label default-label">Telefone comercial</label>
-                    <input asp-for="Telefone" class="form-control" disabled readonly />
+                    <input asp-for="Telefone" class="form-control" disabled readonly/>
                     <span asp-validation-for="Telefone" class="text-danger"></span>
                 </div>
 
-                <partial name="_DetailsUsuarioPartial" model="@Model" />
+                <partial name="_DetailsUsuarioPartial" model="@Model"/>
 
                 <div class="form-group grupo-btn col-12">
                     <a asp-action="Edit" class="btn btn-primary">Editar dados</a>
@@ -47,7 +52,7 @@
 </div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+@{
+await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
 }

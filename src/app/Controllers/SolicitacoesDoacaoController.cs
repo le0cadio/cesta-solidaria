@@ -21,10 +21,11 @@ namespace app.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var lista = await _context.SolicitacoesDoacao
+            var solicitacoes = await _context.SolicitacoesDoacao
+				.Include(s => s.ItensSolicitados)
                 .Include(s => s.DatasAgendamento)
                 .ToListAsync();
-            return View(lista);
+            return View(solicitacoes);
         }
 
         public async Task<IActionResult> Details(int id)

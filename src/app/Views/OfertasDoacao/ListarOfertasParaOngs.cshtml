@@ -1,0 +1,41 @@
+@model List<app.Models.OfertaDoacao>
+
+<h2>Ofertas de Doação Disponíveis</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Data de Cadastro</th>
+            <th>Status</th>
+            <th>Cesta Completa</th>
+            <th>Quantidade</th>
+            <th>Tipo de Transporte</th>
+            <th>Doador</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var oferta in Model)
+        {
+            <tr>
+                <td>@oferta.DataCadastro.ToShortDateString()</td>
+                <td>@oferta.Status</td>
+                <td>@(oferta.IsCestaCompleta ? "Sim" : "Não")</td>
+                <td>@oferta.IsCestaCompleta ? @oferta.QtdeCestas.ToString() : "Itens"</td>
+                <td>@oferta.TipoTransporte</td>
+                <td>@oferta.UsuarioDoador?.Nome</td>
+                <td>
+                    <a href="#">Ver Detalhes</a>
+                    @* Aqui você pode adicionar outros links/botões, como "Aceitar Doação" *@
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Não há ofertas de doação disponíveis no momento.</p>
+}
