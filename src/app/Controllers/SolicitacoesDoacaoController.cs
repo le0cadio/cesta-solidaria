@@ -22,7 +22,6 @@ namespace app.Controllers
         public async Task<IActionResult> Index()
         {
             var solicitacoes = await _context.SolicitacoesDoacao
-				.Include(s => s.ItensSolicitados)
                 .Include(s => s.DatasAgendamento)
                 .ToListAsync();
             return View(solicitacoes);
