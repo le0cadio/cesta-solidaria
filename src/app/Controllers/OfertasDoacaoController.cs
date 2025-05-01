@@ -146,6 +146,24 @@ namespace app.Controllers
             return View();
         }
 
+        //GET: OfertasDoacao/Details/5
+        public async Task<IActionResult> Details(int id)
+        {
+            ViewBag.NomeDoador = User.FindFirstValue(ClaimTypes.Name);
+
+            var oferta = await _context.OfertasDoacao
+                .Include(o => o.ItensOferta)
+                .Include(o => o.OpcoesAgendamento)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
+            if (oferta == null)
+            {
+                return NotFound();
+            }
+
+            return View(oferta);
+        }
+
         // GET: OfertasDoacao/Gerenciar
         public async Task<IActionResult> GerenciarOfertas()
         {
@@ -234,41 +252,6 @@ namespace app.Controllers
             ViewData["IdUsuarioDoador"] = new SelectList(_context.Usuarios, "Id", "Bairro", ofertaDoacao.IdUsuarioDoador);
             ViewData["IdUsuarioOng"] = new SelectList(_context.Usuarios, "Id", "Bairro", ofertaDoacao.IdUsuarioOng);
             return View(ofertaDoacao);
-        }
-
-        // GET: OfertasDoacao/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var ofertaDoacao = await _context.OfertasDoacao
-                .Include(o => o.UsuarioDoador)
-                .Include(o => o.UsuarioOng)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (ofertaDoacao == null)
-            {
-                return NotFound();
-            }
-
-            return View(ofertaDoacao);
-        }
-
-        // POST: OfertasDoacao/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var ofertaDoacao = await _context.OfertasDoacao.FindAsync(id);
-            if (ofertaDoacao != null)
-            {
-                _context.OfertasDoacao.Remove(ofertaDoacao);
-            }
-
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
         }
 
         private bool OfertaDoacaoExists(int id)

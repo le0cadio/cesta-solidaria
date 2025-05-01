@@ -1,17 +1,19 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace app.Enums
 {
     public enum MedidaItem
     {
-        [Display(Name = "un")]
-        Unidade,
-        [Display(Name = "kg")]
-        Quilo,
-        [Display(Name = "L")]
-        Litro,
-        [Display(Name = "outra")]
-        Outro
-
+        [Description("Unidade(s)")]
+        un,
+        [Description("Grama(s)")]
+        g,
+        [Description("Quilo(s)")]
+        kg,
+        [Description("Mililitro(s)")]
+        ml,
+        [Description("Litro(s)")]
+        L
     }
 }
