@@ -185,8 +185,9 @@ namespace app.Controllers
 
             return RedirectToAction(nameof(GerenciarOfertas));
         }
-    
-		public IActionResult ListarOfertasParaOngs()
+
+        [Authorize(Roles = "ONG")]
+        public IActionResult ListarOfertasParaOngs()
 		{
 		var ofertasDisponiveis = _context.OfertasDoacao
         	.Where(o => o.Status == Status.Pendente)

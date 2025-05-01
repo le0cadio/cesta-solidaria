@@ -163,6 +163,12 @@ namespace app.Controllers
             return RedirectToAction("Login", "Usuarios");
         }
 
+        [AllowAnonymous]
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
+
         //GET: Usuarios/Details
         public async Task<IActionResult> Details()
         {
