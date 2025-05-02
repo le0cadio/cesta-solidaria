@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using BCrypt.Net;
 using app.ViewModels;
+using app.Enums;
 
 namespace app.Controllers
 {
@@ -24,14 +25,24 @@ namespace app.Controllers
             _context = context;
         }
 
-        //GET: Usuarios/CreateDoadorPf
+        //GET: Usuarios/Create
         [AllowAnonymous]
-        public IActionResult CreateDoadorPf()
+        public IActionResult Create(TipoUsuario tipo)
         {
-            return View();
+            switch (tipo)
+            {
+                case TipoUsuario.DoadorPf:
+                    return View("DoadorPf/Create");
+                case TipoUsuario.DoadorPj:
+                    return View("DoadorPj/Create");
+                case TipoUsuario.Ong:
+                    return View("Ong/Create");
+                default:
+                    return BadRequest();
+            }
         }
 
-        //POST: Usuarios/CreateDoadorPf
+        //POST: Usuarios/DoadorPf/Create
         [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -48,14 +59,7 @@ namespace app.Controllers
             return View(usuarioDoadorPf);
         }
 
-        //GET: Usuarios/CreateDoadorPj
-        [AllowAnonymous]
-        public IActionResult CreateDoadorPj()
-        {
-            return View();
-        }
-
-        //POST: Usuarios/CreateDoadorPf
+        //POST: Usuarios/DoadorPj/Create
         [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -72,14 +76,7 @@ namespace app.Controllers
             return View(usuarioDoadorPj);
         }
 
-        //GET: Usuarios/CreateOng
-        [AllowAnonymous]
-        public IActionResult CreateOng()
-        {
-            return View();
-        }
-
-        //POST: Usuarios/CreateDoadorPf
+        //POST: Usuarios/Ong/Create
         [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -172,7 +169,7 @@ namespace app.Controllers
         //GET: Usuarios/Details
         public async Task<IActionResult> Details()
         {
-            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var userId = CurrentUserId();
             var usuarioBase = await _context.Usuarios.FindAsync(userId);
 
             if (usuarioBase == null)
@@ -182,15 +179,15 @@ namespace app.Controllers
 
             if (usuarioBase is UsuarioDoadorPf doadorPf)
             {
-                return View("DetailsDoadorPf", doadorPf);
+                return View("DoadorPf/Details", doadorPf);
             }
             else if (usuarioBase is UsuarioDoadorPj doadorPj)
             {
-                return View("DetailsDoadorPj", doadorPj);
+                return View("DoadorPj/Details", doadorPj);
             }
             else if (usuarioBase is UsuarioOng ong)
             {
-                return View("DetailsOng", ong);
+                return View("Ong/Details", ong);
             }
             else
             {
@@ -201,7 +198,7 @@ namespace app.Controllers
         //GET: Usuarios/Edit
         public async Task<IActionResult> Edit()
         {
-            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var userId = CurrentUserId();
             var usuarioBase = await _context.Usuarios.FindAsync(userId);
 
             if (usuarioBase == null)
@@ -211,15 +208,15 @@ namespace app.Controllers
 
             if (usuarioBase is UsuarioDoadorPf doadorPf)
             {
-                return View("EditDoadorPf", doadorPf);
+                return View("DoadorPf/Edit", doadorPf);
             }
             else if (usuarioBase is UsuarioDoadorPj doadorPj)
             {
-                return View("EditDoadorPj", doadorPj);
+                return View("DoadorPj/Edit", doadorPj);
             }
             else if (usuarioBase is UsuarioOng ong)
             {
-                return View("EditOng", ong);
+                return View("Ong/Edit", ong);
             }
             else
             {
@@ -258,7 +255,7 @@ namespace app.Controllers
                 }
                 return RedirectToAction("Details");
             }
-            return View("DetailsDoadorPf", usuarioDoadorPf);
+            return View("Details", usuarioDoadorPf);
         }
 
         [HttpPost]
@@ -292,7 +289,7 @@ namespace app.Controllers
                 }
                 return RedirectToAction("Details");
             }
-            return View("DetailsOng", usuarioDoadorPj);
+            return View("Details", usuarioDoadorPj);
         }
 
         [HttpPost]
@@ -326,7 +323,7 @@ namespace app.Controllers
                 }
                 return RedirectToAction("Details");
             }
-            return View("DetailsOng", usuarioOng);
+            return View("Details", usuarioOng);
         }
 
         //GET: Usuarios/Delete
@@ -340,7 +337,7 @@ namespace app.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string senha)
         {
-            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var userId = CurrentUserId();
             var usuario = await _context.Usuarios.FindAsync(userId);
 
             if (usuario == null)
@@ -368,6 +365,11 @@ namespace app.Controllers
                 ViewBag.Message = "Senha inválida";
                 return View("Delete", usuario);
             }
+        }
+
+        private int CurrentUserId()
+        {
+            return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
         }
 
         private bool UsuarioExists(int id)
