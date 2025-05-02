@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using app.Enums
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -62,9 +63,9 @@
                         <div class="modal-body p-4 text-center d-grid gap-4">
                             <h3>Qual tipo de cadastro você gostaria de fazer?</h3>
                             <div class="d-grid gap-3" id="escolher-tipo-cadastro">
-                                <a class="btn btn-primary btn-tipo-cadastro" asp-area="" asp-controller="Usuarios" asp-action="CreateDoadorPf">Pessoa Física</a>
-                                <a class="btn btn-primary btn-tipo-cadastro" asp-area="" asp-controller="Usuarios" asp-action="CreateDoadorPj">Empresa</a>
-                                <a class="btn btn-primary btn-tipo-cadastro" asp-area="" asp-controller="Usuarios" asp-action="CreateOng">ONG</a>
+                                <a class="btn btn-primary btn-tipo-cadastro" asp-controller="Usuarios" asp-action="Create" asp-route-tipo="@TipoUsuario.DoadorPf">Pessoa Física</a>
+                                <a class="btn btn-primary btn-tipo-cadastro" asp-controller="Usuarios" asp-action="Create" asp-route-tipo="@TipoUsuario.DoadorPj">Empresa</a>
+                                <a class="btn btn-primary btn-tipo-cadastro" asp-controller="Usuarios" asp-action="Create" asp-route-tipo="@TipoUsuario.Ong">ONG</a>
                             </div>
                         </div>
                     </div>
