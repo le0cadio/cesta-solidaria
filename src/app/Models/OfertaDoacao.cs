@@ -28,12 +28,12 @@ namespace app.Models
         [Required]
         public int QtdeCestas { get; set; }
 
-        public ICollection<ItemOferta> ItensOferta { get; set; }
+        public ICollection<ItemOferta> ItensOferta { get; set; } = new List<ItemOferta>();
 
         [Required]
         public TipoTransporte TipoTransporte { get; set; }
 
-        public ICollection<OpcaoAgendamentoOferta> OpcoesAgendamento { get; set; }
+        public ICollection<OpcaoAgendamentoOferta> OpcoesAgendamento { get; set; } = new List<OpcaoAgendamentoOferta>();
         public DateTime? DataAgendada { get; set; }
         public DateTime? DataConclusao { get; set; }
     }

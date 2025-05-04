@@ -23,5 +23,8 @@ namespace app.Models
 
         [Required]
         public TimeSpan HorarioFinal { get; set; }
+
+        [NotMapped]
+        public Guid ClientId { get; set; } = Guid.NewGuid();
     }
 }

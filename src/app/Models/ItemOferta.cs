@@ -24,5 +24,8 @@ namespace app.Models
 
         [Required]
         public MedidaItem MedidaItem { get; set; }
+
+        [NotMapped]
+        public Guid ClientId { get; set; } = Guid.NewGuid();
     }
 }

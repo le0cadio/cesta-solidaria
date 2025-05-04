@@ -25,94 +25,37 @@ namespace app.Controllers
             _context = context;
         }
 
-        // GET: OfertasDoacao/CreateOfertaCestas
-        public IActionResult CreateOfertaCestas()
+        public IActionResult Create(bool? isCestaCompleta)
         {
-            var model = new OfertaCestasViewModel();
-            return View(model);
+            if (isCestaCompleta == true)
+            {
+                return View("Create", new OfertaDoacao { IsCestaCompleta = true });
+            }
+            else
+            {
+                return View("Create", new OfertaDoacao { IsCestaCompleta = false });
+            }
         }
 
-        // POST: OfertasDoacao/CreateOfertaCestas
         [HttpPost]
-        public async Task<IActionResult> CreateOfertaCestas(OfertaCestasViewModel model)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(OfertaDoacao ofertaDoacao)
         {
-            var idDoador = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-
             if (ModelState.IsValid)
             {
-                var ofertaDoacao = new OfertaDoacao
-                {
-                    IdUsuarioDoador = idDoador,
-                    Status = Status.Pendente,
-                    DataCadastro = DateTime.Now,
-                    IsCestaCompleta = true,
-                    QtdeCestas = model.QtdeCestas,
-                    TipoTransporte = model.TipoTransporte,
-                    OpcoesAgendamento = model.OpcoesAgendamento?.Select(d => new OpcaoAgendamentoOferta
-                    {
-                        DiaDaSemana = d.DiaDaSemana,
-                        HorarioInicio = d.HorarioInicio,
-                        HorarioFinal = d.HorarioFinal
-                    }).ToList()
-                };
-
+                var idDoador = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+                ofertaDoacao.IdUsuarioDoador = idDoador;
+                ofertaDoacao.DataCadastro = DateTime.Now;
+                ofertaDoacao.Status = Status.Pendente;
                 _context.Add(ofertaDoacao);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(CreateConfirmed));
             }
-            return View(model);
+            return View(ofertaDoacao);
         }
 
-        //GET: OfertasDoacao/CreateOfertaItens
-        public IActionResult CreateOfertaItens()
-        {
-            var model = new OfertaItensViewModel();
-
-            return View(model);
-        }
-
-        //POST: OfertasDoacao/CreateOfertaItens
         [HttpPost]
-        public async Task<IActionResult> CreateOfertaItens(OfertaItensViewModel model)
-        {
-            var idDoador = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-
-            if (ModelState.IsValid)
-            {
-                var ofertaDoacao = new OfertaDoacao
-                {
-                    IdUsuarioDoador = idDoador,
-                    DataCadastro = DateTime.Now,
-                    Status = Status.Pendente,
-                    IsCestaCompleta = false,
-                    QtdeCestas = 0,
-                    TipoTransporte = model.TipoTransporte,
-                    ItensOferta = model.ItensDoacao?.Select(i => new ItemOferta
-                    {
-                        Alimento = i.AlimentoNaoPerecivel,
-                        QtdeItem = i.QtdeItem,
-                        MedidaItem = i.MedidaItem
-                    }).ToList(),
-                    OpcoesAgendamento = model.OpcoesAgendamento?.Select(d => new OpcaoAgendamentoOferta
-                    {
-                        DiaDaSemana = d.DiaDaSemana,
-                        HorarioInicio = d.HorarioInicio,
-                        HorarioFinal = d.HorarioFinal
-                    }).ToList()
-                };
-
-                _context.Add(ofertaDoacao);
-                await _context.SaveChangesAsync();
-
-                return RedirectToAction(nameof(CreateConfirmed));
-            }
-            model.NewItem = new ItemDoacaoViewModel();
-            return View(model);
-        }
-
-        // AJAX para adicionar item na doação
-        [HttpPost]
-        public IActionResult AddItemDoacaoRow([FromBody] ItemDoacaoViewModel item)
+        public IActionResult AddItemDoacaoRow([FromBody] ItemOferta item)
         {
             if (!ModelState.IsValid)
             {
@@ -121,13 +64,12 @@ namespace app.Controllers
             }
 
             item.ClientId = Guid.NewGuid();
-            ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensDoacao[{item.ClientId}]";
+            ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensOferta[{item.ClientId}]";
             return PartialView("_ItemDoacaoRow", item);
         }
 
-        // AJAX para adicionar opções de agendamento
         [HttpPost]
-        public IActionResult AddOpcaoAgendamentoRow([FromBody] OpcaoAgendamentoViewModel opcao)
+        public IActionResult AddOpcaoAgendamentoRow([FromBody] OpcaoAgendamentoOferta opcao)
         {
             if (!ModelState.IsValid)
             {
@@ -140,13 +82,11 @@ namespace app.Controllers
             return PartialView("_OpcaoAgendamentoRow", opcao);
         }
 
-        //GET: OfertasDoacao/CreateConfirmed
         public IActionResult CreateConfirmed()
         {
             return View();
         }
 
-        //GET: OfertasDoacao/Details/5
         public async Task<IActionResult> Details(int id)
         {
             ViewBag.NomeDoador = User.FindFirstValue(ClaimTypes.Name);
@@ -217,46 +157,3 @@ namespace app.Controllers
         }
 	} 
 }
-        /*
-        Métodos padrão gerados pelo MVC
-        // POST: OfertasDoacao/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,IdUsuarioDoador,IdUsuarioOng,DataCadastro,Status,IsCestaCompleta,QtdeCestas,TipoTransporte,DataAgendada,DataConclusao")] OfertaDoacao ofertaDoacao)
-        {
-            if (id != ofertaDoacao.Id)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(ofertaDoacao);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!OfertaDoacaoExists(ofertaDoacao.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["IdUsuarioDoador"] = new SelectList(_context.Usuarios, "Id", "Bairro", ofertaDoacao.IdUsuarioDoador);
-            ViewData["IdUsuarioOng"] = new SelectList(_context.Usuarios, "Id", "Bairro", ofertaDoacao.IdUsuarioOng);
-            return View(ofertaDoacao);
-        }
-
-        private bool OfertaDoacaoExists(int id)
-        {
-            return _context.OfertasDoacao.Any(e => e.Id == id);
-        }
-    }
-}*/
