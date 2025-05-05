@@ -6,7 +6,7 @@
     <td>@Html.DisplayFor(m => m.QtdeItem) @Html.DisplayFor(m => m.MedidaItem)</td>
     <td>
         <button type="button" class="btn btn-danger btn-sm remover-item">Remover</button>
-        <input type="hidden" name="ItensOferta[@Model.ClientId].AlimentoNaoPerecivel" value="@((int)Model.Alimento)" />
+        <input type="hidden" name="ItensOferta[@Model.ClientId].Alimento" value="@((int)Model.Alimento)" />
         <input type="hidden" name="ItensOferta[@Model.ClientId].QtdeItem" value="@Model.QtdeItem" />
         <input type="hidden" name="ItensOferta[@Model.ClientId].MedidaItem" value="@((int)Model.MedidaItem)" />
         <input type="hidden" name="ItensOferta[@Model.ClientId].ClientId" value="@Model.ClientId" />

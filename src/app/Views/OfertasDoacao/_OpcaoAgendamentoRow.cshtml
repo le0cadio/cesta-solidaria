@@ -1,8 +1,9 @@
 ﻿@using app.Enums
+@using app.Extensions
 @model app.Models.OpcaoAgendamentoOferta
 
 <tr data-clientid="@Model.ClientId">
-    <td>@Model.DiaDaSemana</td>
+    <td>@Model.DiaDaSemana.GetDisplayName()</td>
     <td>@Model.HorarioInicio.ToString(@"hh\:mm") - @Model.HorarioFinal.ToString(@"hh\:mm")</td>
     <td>
         <button type="button" class="btn btn-danger btn-sm remover-opcao">Remover</button>
