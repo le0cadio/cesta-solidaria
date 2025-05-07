@@ -30,12 +30,26 @@
 
                             @if (User.IsInRole("Doador"))
                             {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Cadastrar oferta
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="OfertasDoacao" asp-action="Create" asp-route-isCestaCompleta="true">Oferecer cestas completas</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="OfertasDoacao" asp-action="Create" asp-route-isCestaCompleta="false">Oferecer itens não perecíveis</a>
+                                        </li>
+                                    </ul>
+                                </li>
+
                                 <li class="nav-item">
                                     <a class="nav-link active" asp-controller="OfertasDoacao" asp-action="GerenciarOfertas">Gerenciar doações</a>
                                 </li>
 
                                 <li class="nav-item">
-                                    <a class="nav-link" asp-controller="" asp-action="">Solicitações de doações</a>
+                                    <a class="nav-link active" asp-controller="SolicitacoesDoacao" asp-action="ListarSolicitacoesParaDoadores">Solicitações de doações</a>
                                 </li>
                             }
 

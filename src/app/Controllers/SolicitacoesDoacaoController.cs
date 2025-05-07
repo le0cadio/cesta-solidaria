@@ -7,6 +7,7 @@ using System.Security.Claims;
 using System.Threading.Tasks;
 using app.Models;
 using app.Enums;
+using Microsoft.AspNetCore.Authorization;
 
 namespace app.Controllers
 {
@@ -260,6 +261,16 @@ namespace app.Controllers
 
             TempData["Sucesso"] = "Solicitação cadastrada com sucesso!";
             return RedirectToAction(nameof(Index));
+        }
+
+        [Authorize(Roles = "Doador")]
+        public async Task<IActionResult> ListarSolicitacoesParaDoadores()
+        {
+            var solicitacoesDisponiveis = await _context.SolicitacoesDoacao
+                .Include(s => s.DatasAgendamento)
+                .ToListAsync();
+
+            return View(solicitacoesDisponiveis);
         }
     }
 }

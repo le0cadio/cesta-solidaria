@@ -1,0 +1,62 @@
+﻿@model app.Models.SolicitacaoDoacao
+@using app.Extensions
+@using app.Enums
+
+<h2>Detalhes da Solicitação de Doação</h2>
+
+<div>
+    <h4>Solicitação de @(Model.IsCestaCompleta? "Cestas Completas" : "Itens Não Perecíveis")</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-4">Nome da ONG</dt>
+        <dd class="col-sm-8">@Model.NomeOng</dd>
+
+        <dt class="col-sm-4">Data da Solicitação</dt>
+        <dd class="col-sm-8">@Model.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
+
+        @if (Model.IsCestaCompleta)
+        {
+            <dt class="col-sm-4">Quantidade de cestas</dt>
+            <dd class="col-sm-8">@Model.QtdeCestas</dd>
+        }
+
+        @if (!Model.IsCestaCompleta)
+        {
+            <dt class="col-sm-4">Itens solicitados</dt>
+            <dd class="col-sm-8">
+                <ul>
+                    @foreach (var item in Model.ItensSolicitados.Distinct())
+                    {
+                        var quantidade = Model.ItensSolicitados.Count(x => x == item);
+                        <li>@item.GetDisplayName() - (@quantidade)</li>
+                    }
+                </ul>
+            </dd>
+        }
+
+        <dt class="col-sm-4">Tipo de transporte</dt>
+        <dd class="col-sm-8">@Model.TipoTransporte</dd>
+
+        <dt class="col-sm-4">Horários disponíveis para agendamento</dt>
+        <dd class="col-sm-8">
+            @if (Model.DatasAgendamento?.Any() == true)
+            {
+                <ul>
+                    @foreach (var agendamento in Model.DatasAgendamento)
+                    {
+                        <li>@agendamento.DiaSemana - das @agendamento.HorarioInicio.ToString(@"hh\:mm") até @agendamento.HorarioFim.ToString(@"hh\:mm")</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <em>Não informado</em>
+            }
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <button type="button" class="btn btn-primary" disabled>Aceitar essa solicitação e agendar</button>
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Ver mais solicitações disponíveis</button>
+</div>
