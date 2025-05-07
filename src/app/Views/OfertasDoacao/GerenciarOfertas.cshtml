@@ -26,7 +26,11 @@
                         <p><strong>Tipo:</strong> @(oferta.IsCestaCompleta ? "Cesta Completa" : "Itens Avulsos")</p>
                         <p><strong>Data:</strong> @oferta.DataCadastro.ToString("dd/MM/yyyy HH:mm")</p>
 
-                        @if (oferta.ItensOferta != null && oferta.ItensOferta.Any())
+                        @if (oferta.IsCestaCompleta)
+                        {
+                            <p><strong>Quantidade de Cestas:</strong> @oferta.QtdeCestas</p>
+                        }
+                        else if (oferta.ItensOferta != null && oferta.ItensOferta.Any())
                         {
                             <strong>Itens:</strong>
                             <ul>
@@ -36,6 +40,7 @@
                                 }
                             </ul>
                         }
+
                         <!-- Botões -->
                         <div class="mt-2">
                             <a class="btn btn-sm btn-info me-1" asp-action="Details" asp-route-id="@oferta.Id">Ver detalhes</a>
@@ -66,13 +71,16 @@
                         <p><strong>Tipo:</strong> @(oferta.IsCestaCompleta ? "Cesta Completa" : "Itens Avulsos")</p>
                         <p><strong>Data:</strong> @oferta.DataCadastro.ToString("dd/MM/yyyy HH:mm")</p>
 
-                        @if (oferta.ItensOferta != null && oferta.ItensOferta.Any())
+                        @if (oferta.IsCestaCompleta)
+                        {
+                            <p><strong>Quantidade de Cestas:</strong> @oferta.QtdeCestas</p>
+                        }
+                        else if (oferta.ItensOferta != null && oferta.ItensOferta.Any())
                         {
                             <strong>Itens:</strong>
                             <ul>
                                 @foreach (var item in oferta.ItensOferta)
                                 {
-                                    <!-- Usando a função GetDisplayName para obter o nome completo do alimento -->
                                     <li>@item.Alimento.GetDisplayName() - @item.QtdeItem @item.MedidaItem</li>
                                 }
                             </ul>

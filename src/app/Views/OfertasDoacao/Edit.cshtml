@@ -1,0 +1,105 @@
+﻿@using app.Enums
+@model app.Models.OfertaDoacao
+
+@{
+    ViewData["Title"] = "Editar Oferta de Doação";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="IdUsuarioDoador" />
+    <input type="hidden" asp-for="IsCestaCompleta" /> 
+    @if (Model.IsCestaCompleta)
+    {
+        <div class="form-group">
+            <label class="control-label">Quantidade de Cestas</label>
+            <input asp-for="QtdeCestas" class="form-control" />
+            <span asp-validation-for="QtdeCestas" class="text-danger"></span>
+        </div>
+    }
+    else
+    {
+        <!-- Itens de Doação -->
+        <div class="form-group">
+            <label class="control-label">Itens de Doação</label>
+
+            @for (int i = 0; i < Model.ItensOferta.Count; i++)
+            {
+                <div class="form-row mb-2">
+                    <input type="hidden" asp-for="ItensOferta[i].Id" />
+
+                    <div class="col-md-6">
+                        <label>Alimento</label>
+                        <select asp-for="ItensOferta[i].Alimento" class="form-control">
+                            @foreach (var alimento in Enum.GetValues(typeof(AlimentoNaoPerecivel)).Cast<AlimentoNaoPerecivel>())
+                            {
+                                <option value="@alimento">@alimento</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Quantidade</label>
+                        <input asp-for="ItensOferta[i].QtdeItem" class="form-control" type="number" min="1" />
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    <!-- Tipo de Transporte -->
+    <div class="form-group">
+        <label class="control-label">Tipo de Transporte</label>
+        <select asp-for="TipoTransporte" class="form-control">
+            @foreach (var item in Enum.GetValues(typeof(TipoTransporte)).Cast<TipoTransporte>())
+            {
+                <option value="@item">@item</option>
+            }
+        </select>
+        <span asp-validation-for="TipoTransporte" class="text-danger"></span>
+    </div>
+
+    @{
+        var opcoes = Model.OpcoesAgendamento.ToList();
+    }
+    <!-- Opções de Agendamento -->
+    <div class="form-group">
+        <label class="control-label">Opções de Agendamento</label>
+
+        @for (int i = 0; i < opcoes.Count; i++)
+        {
+            <div class="form-row mb-2">
+                <input type="hidden" name="OpcoesAgendamento[@i].Id" value="@opcoes[i].Id" />
+
+                <div class="col">
+                    <label>Dia da Semana</label>
+                    @Html.DropDownList(
+                             $"OpcoesAgendamento[{i}].DiaDaSemana",
+                             new SelectList(Html.GetEnumSelectList<DiaDaSemana>(), "Value", "Text", (int)opcoes[i].DiaDaSemana),
+                             "Selecione um dia",
+                             new { @class = "form-control" }
+                             )
+                </div>
+
+                <div class="col">
+                    <label>Horário Início</label>
+                    <input name="OpcoesAgendamento[@i].HorarioInicio"
+                           class="form-control"
+                           type="time"
+                           value="@opcoes[i].HorarioInicio.ToString(@"hh\:mm")" />
+                </div>
+
+                <div class="col">
+                    <label>Horário Final</label>
+                    <input name="OpcoesAgendamento[@i].HorarioFinal"
+                           class="form-control"
+                           type="time"
+                           value="@opcoes[i].HorarioFinal.ToString(@"hh\:mm")" />
+                </div>
+            </div>
+        }
+    </div>
+    <!-- Botão de Save -->
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>

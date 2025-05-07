@@ -104,6 +104,81 @@ namespace app.Controllers
             return View(oferta);
         }
 
+        // Ação para exibir o formulário de edição
+        public async Task<IActionResult> Edit(int id)
+        {
+            var oferta = await _context.OfertasDoacao
+                .Include(o => o.ItensOferta)
+                .Include(o => o.OpcoesAgendamento)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
+            if (oferta == null)
+            {
+                return NotFound();
+            }
+            return View(oferta);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, OfertaDoacao ofertaDoacao)
+        {
+            if (id != ofertaDoacao.Id)
+            {
+                return NotFound();
+            }
+
+            var usuarioOriginal = await _context.Usuarios.FindAsync(ofertaDoacao.IdUsuarioDoador);
+            if (usuarioOriginal == null)
+            {
+                return NotFound("Usuário doador não encontrado.");
+            }
+
+            ofertaDoacao.UsuarioDoador = null;
+
+            try
+            {
+                _context.Update(ofertaDoacao);
+
+                foreach (var opcao in ofertaDoacao.OpcoesAgendamento)
+                {
+                    var opcaoExistente = await _context.OpcoesAgendamentoOferta
+                        .FirstOrDefaultAsync(o => o.Id == opcao.Id);
+
+                    if (opcaoExistente != null)
+                    {
+                        opcaoExistente.DiaDaSemana = opcao.DiaDaSemana;
+                        opcaoExistente.HorarioInicio = opcao.HorarioInicio;
+                        opcaoExistente.HorarioFinal = opcao.HorarioFinal;
+                        _context.Update(opcaoExistente); 
+                    }
+                    else
+                    {
+                        _context.Add(opcao); 
+                    }
+                }
+
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!OfertaDoacaoExists(ofertaDoacao.Id))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return RedirectToAction(nameof(GerenciarOfertas));
+        }
+        private bool OfertaDoacaoExists(int id)
+        {
+            throw new NotImplementedException();
+        }
+
         // GET: OfertasDoacao/Gerenciar
         public async Task<IActionResult> GerenciarOfertas()
         {

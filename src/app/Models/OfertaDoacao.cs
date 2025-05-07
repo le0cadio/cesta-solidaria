@@ -28,7 +28,7 @@ namespace app.Models
         [Required]
         public int QtdeCestas { get; set; }
 
-        public ICollection<ItemOferta> ItensOferta { get; set; } = new List<ItemOferta>();
+        public List<ItemOferta> ItensOferta { get; set; } = new List<ItemOferta>();
 
         [Required]
         public TipoTransporte TipoTransporte { get; set; }
