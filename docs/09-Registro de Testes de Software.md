@@ -124,28 +124,35 @@ A lista de itens não perecíveis é exibida corretamente ao adicionar uma ofert
 
 <hr>
 
-| **Caso de Teste** 	| **CT13 - Cancelar ofertas e solicitações de doações** 	|
+| **Caso de Teste** 	| **CT13 - Cancelar ofertas de doações** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-11 - A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. |
 |Registro de evidência |  |
 
 <hr>
 
-| **Caso de Teste** 	| **CT14 - Enviar notificações sobre doações** 	|
+| **Caso de Teste** 	| **CT14 - Cancelar solicitações de doações** 	|
+|---	|---	|
+|	**Requisito Associado** 	| RF-11 - A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. |
+|Registro de evidência |  |
+
+<hr>
+
+| **Caso de Teste** 	| **CT15 - Enviar notificações sobre doações** 	|
 |---	|---	|
 |**Requisito Associado** | RF-012 - A aplicação deve enviar notificações a respeito de agendamentos, cancelamentos, alterações e novas solicitações ou ofertas de doações cadastrados. |
 |Registro de evidência |  |
 
 <hr>
 
-| **Caso de Teste** 	| **CT15 - Visualizar histórico de doações** 	|
+| **Caso de Teste** 	| **CT16 - Visualizar histórico de doações** 	|
 |---	|---	|
 |**Requisito Associado** | RF-013 - A aplicação deve permitir que os usuários visualizem o histórico completo de doações em que participou. |
 |Registro de evidência |  |
 
 <hr>
 
-| **Caso de Teste** 	| **CT16 - Exibir gráficos e estatísticas de contribuições** 	|
+| **Caso de Teste** 	| **CT17 - Exibir gráficos e estatísticas de contribuições** 	|
 |---	|---	|
 |**Requisito Associado** | RF-014 - A aplicação deve exibir gráficos e estatísticas sobre as contribuições realizadas. |
 |Registro de evidência |  |
