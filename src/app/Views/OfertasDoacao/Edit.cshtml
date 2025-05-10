@@ -2,7 +2,7 @@
 @model app.Models.OfertaDoacao
 
 @{
-    ViewData["Title"] = "Editar Oferta de Doação";
+    ViewData["Title"] = "Editar oferta de doação";
 }
 
 <h1>@ViewData["Title"]</h1>
@@ -10,11 +10,13 @@
 <form asp-action="Edit">
     <input type="hidden" asp-for="Id" />
     <input type="hidden" asp-for="IdUsuarioDoador" />
-    <input type="hidden" asp-for="IsCestaCompleta" /> 
+    <input type="hidden" asp-for="IsCestaCompleta" />
+
     @if (Model.IsCestaCompleta)
     {
+        <!-- Quantidade de Cestas -->
+        <h4 class="mt-4 mb-3">Quantidade de cestas</h4>
         <div class="form-group">
-            <label class="control-label">Quantidade de Cestas</label>
             <input asp-for="QtdeCestas" class="form-control" />
             <span asp-validation-for="QtdeCestas" class="text-danger"></span>
         </div>
@@ -22,15 +24,14 @@
     else
     {
         <!-- Itens de Doação -->
+        <h4 class="mt-4 mb-3">Itens de doação</h4>
         <div class="form-group">
-            <label class="control-label">Itens de Doação</label>
-
             @for (int i = 0; i < Model.ItensOferta.Count; i++)
             {
-                <div class="form-row mb-2">
+                <div class="form-group d-flex align-items-end mb-3 gap-2">
                     <input type="hidden" asp-for="ItensOferta[i].Id" />
 
-                    <div class="col-md-6">
+                    <div class="flex-grow-1">
                         <label>Alimento</label>
                         <select asp-for="ItensOferta[i].Alimento" class="form-control">
                             @foreach (var alimento in Enum.GetValues(typeof(AlimentoNaoPerecivel)).Cast<AlimentoNaoPerecivel>())
@@ -40,7 +41,7 @@
                         </select>
                     </div>
 
-                    <div class="col-md-4">
+                    <div style="width: 120px;">
                         <label>Quantidade</label>
                         <input asp-for="ItensOferta[i].QtdeItem" class="form-control" type="number" min="1" />
                     </div>
@@ -48,9 +49,10 @@
             }
         </div>
     }
+
     <!-- Tipo de Transporte -->
+    <h4 class="mt-4 mb-3">Tipo de transporte</h4>
     <div class="form-group">
-        <label class="control-label">Tipo de Transporte</label>
         <select asp-for="TipoTransporte" class="form-control">
             @foreach (var item in Enum.GetValues(typeof(TipoTransporte)).Cast<TipoTransporte>())
             {
@@ -63,17 +65,17 @@
     @{
         var opcoes = Model.OpcoesAgendamento.ToList();
     }
-    <!-- Opções de Agendamento -->
-    <div class="form-group">
-        <label class="control-label">Opções de Agendamento</label>
 
+    <!-- Opções de Agendamento -->
+    <h4 class="mt-4 mb-3">Opções de agendamento</h4>
+    <div class="form-group">
         @for (int i = 0; i < opcoes.Count; i++)
         {
             <div class="form-row mb-2">
                 <input type="hidden" name="OpcoesAgendamento[@i].Id" value="@opcoes[i].Id" />
 
                 <div class="col">
-                    <label>Dia da Semana</label>
+                    <label>Dia da semana</label>
                     @Html.DropDownList(
                              $"OpcoesAgendamento[{i}].DiaDaSemana",
                              new SelectList(Html.GetEnumSelectList<DiaDaSemana>(), "Value", "Text", (int)opcoes[i].DiaDaSemana),
@@ -83,7 +85,7 @@
                 </div>
 
                 <div class="col">
-                    <label>Horário Início</label>
+                    <label>Horário início</label>
                     <input name="OpcoesAgendamento[@i].HorarioInicio"
                            class="form-control"
                            type="time"
@@ -91,7 +93,7 @@
                 </div>
 
                 <div class="col">
-                    <label>Horário Final</label>
+                    <label>Horário final</label>
                     <input name="OpcoesAgendamento[@i].HorarioFinal"
                            class="form-control"
                            type="time"
@@ -100,6 +102,7 @@
             </div>
         }
     </div>
+
     <!-- Botão de Save -->
     <button type="submit" class="btn btn-primary">Salvar</button>
 </form>

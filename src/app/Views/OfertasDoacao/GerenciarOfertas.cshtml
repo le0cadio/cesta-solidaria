@@ -3,32 +3,32 @@
 @model List<app.Models.OfertaDoacao>
 
 @{
-    ViewData["Title"] = "Gerenciar Doações";
+    ViewData["Title"] = "Gerenciar Ofertas";
 
     var hasPendentes = Model != null && Model.Any(o => o.Status == Status.Pendente);
     var hasConcluidas = Model != null && Model.Any(o => o.Status == Status.Concluida);
 }
 
 <div class="mt-5">
-    <h1>Minhas Ofertas de Doação</h1>
+    <h1>Minhas ofertas de doações</h1>
 
     @if (hasPendentes)
     {
         <!-- Seção de Ofertas Pendentes -->
         <div class="mb-4">
-            <h4>Ofertas Pendentes (@Model.Count(o => o.Status == Status.Pendente))</h4>
+            <h4>Ofertas pendentes (@Model.Count(o => o.Status == Status.Pendente))</h4>
             <div class="list-group">
                 @foreach (var oferta in Model.Where(o => o.Status == Status.Pendente))
                 {
                     <div class="list-group-item mb-3">
                         <h5>Oferta @oferta.Id</h5>
                         <p><strong>Status:</strong> @oferta.Status.ToString()</p>
-                        <p><strong>Tipo:</strong> @(oferta.IsCestaCompleta ? "Cesta Completa" : "Itens Avulsos")</p>
+                        <p><strong>Tipo:</strong> @(oferta.IsCestaCompleta ? "Cesta completa" : "Itens avulsos")</p>
                         <p><strong>Data:</strong> @oferta.DataCadastro.ToString("dd/MM/yyyy HH:mm")</p>
 
                         @if (oferta.IsCestaCompleta)
                         {
-                            <p><strong>Quantidade de Cestas:</strong> @oferta.QtdeCestas</p>
+                            <p><strong>Quantidade de cestas:</strong> @oferta.QtdeCestas</p>
                         }
                         else if (oferta.ItensOferta != null && oferta.ItensOferta.Any())
                         {
@@ -61,19 +61,19 @@
     {
         <!-- Seção de Ofertas Concluídas -->
         <div class="mb-4">
-            <h4>Ofertas Concluídas (@Model.Count(o => o.Status == Status.Concluida))</h4>
+            <h4>Ofertas concluídas (@Model.Count(o => o.Status == Status.Concluida))</h4>
             <div class="list-group">
                 @foreach (var oferta in Model.Where(o => o.Status == Status.Concluida))
                 {
                     <div class="list-group-item mb-3">
                         <h5>Oferta @oferta.Id</h5>
                         <p><strong>Status:</strong> @oferta.Status.ToString()</p>
-                        <p><strong>Tipo:</strong> @(oferta.IsCestaCompleta ? "Cesta Completa" : "Itens Avulsos")</p>
+                        <p><strong>Tipo:</strong> @(oferta.IsCestaCompleta ? "Cesta completa" : "Itens avulsos")</p>
                         <p><strong>Data:</strong> @oferta.DataCadastro.ToString("dd/MM/yyyy HH:mm")</p>
 
                         @if (oferta.IsCestaCompleta)
                         {
-                            <p><strong>Quantidade de Cestas:</strong> @oferta.QtdeCestas</p>
+                            <p><strong>Quantidade de cestas:</strong> @oferta.QtdeCestas</p>
                         }
                         else if (oferta.ItensOferta != null && oferta.ItensOferta.Any())
                         {
