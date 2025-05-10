@@ -94,15 +94,23 @@ Os testes funcionais a serem realizados no aplicativo são descritos a seguir:
 |**Critério de Êxito** |  A tela acompanhar doação deve retornar todas as doações em que o usuário participa, assim selecionada ele deve ser capaz de visualizar detalhes do status da doação. |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT13 - Cancelar ofertas e solicitações de doações** 	|
+| **Caso de Teste** 	| **CT13 - Cancelar ofertas de doações** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-11 - A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. |
-|**Objetivo do Teste** 	|  Verificar se os usuários conseguem cancelar solicitações e ofertas de doações e justifiquem o cancelamento.|
-| **Passos** 	|  Contexto 1: O usuário fez o login como doador;<br>- Acessar o painel do doador<br>- Clicar em acompanhar doações<br>- Selecionar doação desejada<br>- Clicar em cancelar doação<br>Contexto 2: O usuário fez login como ONG;<br>- Acessar o painel de ONG<br>- Clicar em solicitações<br>- Selecionar solicitação<br>- Clicar em cancelar solicitação |
-|**Critério de Êxito** |  O usuário doador após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da doação.<br>O usuário de ONG após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da solicitação. |
+|**Objetivo do Teste** 	|  Verificar se os usuários conseguem cancelar ofertas de doações e justifiquem o cancelamento.|
+| **Passos** 	|  Contexto: O usuário fez o login como doador;<br>- Acessar o painel do doador<br>- Clicar em gerenciar ofertas<br>- Selecionar a oferta de doação desejada<br>- Clicar em cancelar doação. |
+|**Critério de Êxito** |  O usuário doador após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da doação. |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT14 - Enviar notificações sobre doações** 	|
+| **Caso de Teste** 	| **CT14 - Cancelar solicitações de doações** 	|
+|---	|---	|
+|	**Requisito Associado** 	| RF-11 - A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. |
+|**Objetivo do Teste** 	|  Verificar se os usuários conseguem cancelar solicitações de doações e justifiquem o cancelamento.|
+| **Passos** 	|  Contexto: O usuário fez login como ONG;<br>- Acessar o painel de ONG<br>- Clicar em solicitações<br>- Selecionar solicitação<br>- Clicar em cancelar solicitação |
+|**Critério de Êxito** |  O usuário de ONG após realizar o cancelamento deverá receber uma confirmação, seja via push, e-mail ou alertas internos no sistema, podendo também verificar o cancelamento no status da solicitação. |
+|  	|  	|
+
+| **Caso de Teste** 	| **CT15 - Enviar notificações sobre doações** 	|
 |---	|---	|
 |**Requisito Associado** | RF-012 - A aplicação deve enviar notificações a respeito de agendamentos, cancelamentos, alterações e novas solicitações ou ofertas de doações cadastrados. |
 |**Objetivo do Teste** | Verificar se os usuários recebem corretamente as notificações em diferentes cenários relacionados às doações. |
@@ -110,7 +118,7 @@ Os testes funcionais a serem realizados no aplicativo são descritos a seguir:
 |**Critério de Êxito** | O usuário deve receber notificações instantâneas em cada uma das ações mencionadas, seja via push, e-mail ou alertas internos no sistema. |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT15 - Visualizar histórico de doações** 	|
+| **Caso de Teste** 	| **CT16 - Visualizar histórico de doações** 	|
 |---	|---	|
 |**Requisito Associado** | RF-013 - A aplicação deve permitir que os usuários visualizem o histórico completo de doações em que participou. |
 |**Objetivo do Teste** | Verificar se os usuários conseguem acessar e visualizar corretamente o histórico completo de doações feitas ou recebidas. |
@@ -118,7 +126,7 @@ Os testes funcionais a serem realizados no aplicativo são descritos a seguir:
 |**Critério de Êxito** | A lista de doações deve exibir corretamente os registros, com data, horário, tipo (oferta ou solicitação) e status (realizada, cancelada, agendada). |
 |  	|  	|
 
-| **Caso de Teste** 	| **CT16 - Exibir gráficos e estatísticas de contribuições** 	|
+| **Caso de Teste** 	| **CT17 - Exibir gráficos e estatísticas de contribuições** 	|
 |---	|---	|
 |**Requisito Associado** | RF-014 - A aplicação deve exibir gráficos e estatísticas sobre as contribuições realizadas. |
 |**Objetivo do Teste** | Verificar se os gráficos e estatísticas são apresentados corretamente com base nos dados de doações do usuário. |
