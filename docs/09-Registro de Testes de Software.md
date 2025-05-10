@@ -57,7 +57,16 @@ Mesmo que o erro de cadastro dos itens tenha sido corrigido, é importante enfat
 | **Caso de Teste** 	| **CT05 - Cadastrar solicitações de cestas básicas e alimentos não perecíveis** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-01 - A aplicação deve permitir que os usuários façam o seu cadastro.<br>RF-02 - A aplicação deve permitir que os usuários cadastrados realizem o login.<br>RF-03 - A aplicação deve exibir funcionalidades específicas de acordo com o perfil cadastrado (doadores de alimentos e organizações que recebem doações de alimentos).<br>RF-04 - A aplicação deve permitir que sejam cadastradas solicitações e ofertas de doações de alimentos não perecíveis e cestas básicas completas, incluindo detalhes de localização e horários disponíveis para entrega ou retirada, e a categorização de acordo com tipo, quantidade, urgência e validade do alimento. |
-|Registro de evidência |  |
+
+**Registro de evidência** 
+
+Foi possível realizar o cadastro de solicitações de doações com sucesso, tanto de cestas básicas completas quanto de itens avulsos (não perecíveis), com suas respectivas quantidades.
+
+Durante o teste, a aplicação permitiu a seleção correta do tipo de transporte (entrega, retirada ou ambos), bem como a definição dos dias da semana e horários disponíveis para agendamento. Ao submeter o formulário, a solicitação foi devidamente registrada e redirecionada para a página de listagem das solicitações.
+
+Além disso, foram testadas as funcionalidades de edição e exclusão de solicitações já cadastradas. Todas as alterações feitas, como ajuste de itens, horários e tipo de transporte, foram salvas corretamente, e a exclusão removeu o registro da base conforme esperado. 
+
+https://github.com/user-attachments/assets/5c0089b0-68dc-46d0-940d-d81e6bc131b2
 
 <hr>
 
