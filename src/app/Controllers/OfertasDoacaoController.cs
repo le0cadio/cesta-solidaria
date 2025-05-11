@@ -193,27 +193,33 @@ namespace app.Controllers
             return View(ofertas);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Deletar(int id)
+        // GET: OfertasDoacao/Cancelar
+        public async Task<IActionResult> Cancelar(int id)
         {
-            var oferta = await _context.OfertasDoacao
-                .Include(o => o.ItensOferta)
-                .Include(o => o.OpcoesAgendamento)
-                .FirstOrDefaultAsync(o => o.Id == id);
-
-            if (oferta == null)
+            var oferta = await _context.OfertasDoacao.FindAsync(id);
+            if (oferta == null || oferta.Status != Status.Pendente)
             {
                 return NotFound();
             }
 
-            if (oferta.ItensOferta != null)
-                _context.ItensOferta.RemoveRange(oferta.ItensOferta);
+            return View(oferta);
+        }
 
-            if (oferta.OpcoesAgendamento != null)
-                _context.OpcoesAgendamentoOferta.RemoveRange(oferta.OpcoesAgendamento);
+        // POST: OfertasDoacao/Cancelar
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Cancelar(int id, string justificativaCancelamento)
+        {
+            var oferta = await _context.OfertasDoacao.FindAsync(id);
+            if (oferta == null || oferta.Status != Status.Pendente)
+            {
+                return NotFound();
+            }
 
-            _context.OfertasDoacao.Remove(oferta);
+            oferta.Status = Status.Cancelada;
+            oferta.JustificativaCancelamento = justificativaCancelamento;
+
+            _context.Update(oferta);
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(GerenciarOfertas));

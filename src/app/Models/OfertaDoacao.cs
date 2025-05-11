@@ -36,5 +36,6 @@ namespace app.Models
         public ICollection<OpcaoAgendamentoOferta> OpcoesAgendamento { get; set; } = new List<OpcaoAgendamentoOferta>();
         public DateTime? DataAgendada { get; set; }
         public DateTime? DataConclusao { get; set; }
+        public string JustificativaCancelamento { get; set; }
     }
 }
