@@ -127,7 +127,14 @@ A lista de itens não perecíveis é exibida corretamente ao adicionar uma ofert
 | **Caso de Teste** 	| **CT13 - Cancelar ofertas de doações** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-11 - A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. |
-|Registro de evidência |  |
+
+**Registro de evidência**
+
+O usuário criou uma nova oferta de doação e, em seguida, realizou o cancelamento com sucesso. Durante o processo, foi informada a justificativa do cancelamento, que ficou devidamente registrada e visível na listagem de ofertas canceladas.
+
+
+https://github.com/user-attachments/assets/a6504cb5-2ac1-4821-8807-b4646d1a59d0
+
 
 <hr>
 
