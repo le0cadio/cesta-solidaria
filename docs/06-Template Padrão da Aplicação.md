@@ -4,16 +4,16 @@
 
 ## Logotipo
 
-![Logotipo Cesta Solidária](img/logo-cesta-solidaria.svg)
+![Logotipo Cesta Solidária](img/logo-cesta-solidaria.png)
 
-![Ícone Cesta Solidária](img/icone-logo.svg)
-![Ícone alternativo Cesta Solidária](img/icone-logo-dark.svg)
+![Ícone Cesta Solidária](img/icone-logo.png)
+![Ícone alternativo Cesta Solidária](img/icone-logo-dark.png)
 
 <hr>
 
 ## Paleta de cores
 
-![Paleta Cesta Solidária](img/paleta-cesta-solidaria.svg)
+![Paleta Cesta Solidária](img/paleta-cesta-solidaria.png)
 
 <hr>
 
@@ -21,12 +21,12 @@
 
 ### Desktop
 
-![Layout Landing Page em Desktop](img/landing-desktop.svg)
+![Layout Landing Page em Desktop](img/landing-desktop.png)
 
 ### Mobile
 
-![Layout Landing Page em Mobile](img/landing-mobile.svg)
-![Layout Menu da Landing Page em Mobile](img/landing-mobile-nav.svg)
+![Layout Landing Page em Mobile](img/landing-mobile.png)
+![Layout Menu da Landing Page em Mobile](img/landing-mobile-nav.png)
 
 <hr>
 
@@ -34,10 +34,10 @@
 
 ### Desktop
 
-![Layout Plataforma em Desktop](img/plataforma-desktop.svg)
-![Layout Navegação da Plataforma em Desktop](img/navbar-desktop.svg)
+![Layout Plataforma em Desktop](img/plataforma-desktop.png)
+![Layout Navegação da Plataforma em Desktop](img/navbar-desktop.png)
 
 ### Mobile
 
-![Layout Plataforma em Mobile](img/plataforma-mobile.svg)
-![Layout Navegação da Plataforma em Mobile](img/navbar-mobile.svg)
+![Layout Plataforma em Mobile](img/plataforma-mobile.png)
+![Layout Navegação da Plataforma em Mobile](img/navbar-mobile.png)
