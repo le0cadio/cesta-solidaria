@@ -1,0 +1,19 @@
+﻿
+@{
+    ViewData["Title"] = "Cadastro Confirmado";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+
+<div class="wrapper-sucesso row justify-content-center">
+    <div class="container-sucesso col-8 col-md-7 col-lg-5 col-xl-4">
+        <div class="material-symbols-rounded icon">
+            check
+        </div>
+        <h2>Usuário cadastrado com sucesso!</h2>
+        <div class="grupo-btn">
+            <a class="btn btn-primary opcao-login" asp-action="Login">Fazer login</a>
+            <a class="opcao-voltar" asp-controller="Home" asp-action="Index">Voltar para página inicial</a>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,74 @@
+﻿@model app.Models.OfertaDoacao
+@using app.Enums
+@using app.Extensions
+
+@{
+    ViewData["Title"] = "Detalhes da Oferta de Doação";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Detalhes da Oferta de Doação</h1>
+
+<hr />
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Nome do doador</dt>
+        <dd class="col-sm-10">@ViewBag.NomeDoador</dd>
+
+        <dt class="col-sm-2">Data da oferta</dt>
+        <dd class="col-sm-10">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</dd>
+
+		<dt class="col-sm-2">Status</dt>
+		<dd class="col-sm-10">@Model.Status</dd>
+
+        @if (Model.IsCestaCompleta)
+        {
+            <dt class="col-sm-2">Tipo de oferta</dt>
+            <dd class="col-sm-10">Cesta completa</dd>
+
+            <dt class="col-sm-2">Quantidade de cestas</dt>
+            <dd class="col-sm-10">@Model.QtdeCestas</dd>
+        }
+        else 
+        {
+            <dt class="col-sm-2">Tipo de oferta</dt>
+            <dd class="col-sm-10">Itens não pereciveis</dd>
+
+            <dt class="col-sm-2">Itens solicitados</dt>
+            <dd class="col-sm-10">
+                <ul>
+                    @foreach (var item in Model.ItensOferta)
+                    {
+                        <li>@item.Alimento.GetDisplayName() - @item.QtdeItem @item.MedidaItem</li>
+                    }
+                </ul>
+            </dd>
+		}
+        
+        <dt class="col-sm-2">Tipo de transporte</dt>
+        <dd class="col-sm-10">@Model.TipoTransporte</dd>
+
+        <dt class="col-sm-2">Agendamentos</dt>
+        <dd class="col-sm-10">
+            @if (Model.OpcoesAgendamento?.Any() == true)
+            {
+                <ul>
+                    @foreach (var agendamento in Model.OpcoesAgendamento)
+                    {
+                        <li>@agendamento.DiaDaSemana.GetDisplayName() - das @agendamento.HorarioInicio.ToString(@"hh\:mm") até @agendamento.HorarioFinal.ToString(@"hh\:mm")</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <em>Não informado</em>
+            }
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-action="GerenciarOfertas" class="btn btn-secondary">Voltar</a>
+</div>

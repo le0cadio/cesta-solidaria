@@ -1,0 +1,307 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+main {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+}
+
+a {
+    text-decoration: none;
+}
+
+.modal-content {
+    border-radius: 1rem;
+}
+
+/* 
+    Usuarios/Create 
+    Usuarios/Edit
+    Usuarios/Details
+*/
+.btn-tipo-cadastro {
+    font-size: 1.1em;
+    padding: 0.6rem;
+}
+
+.wrapper-user {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2rem;
+}
+
+.header-user {
+    text-align: center;
+}
+
+.container-form-user {
+    padding: 3rem;
+    border-radius: 1.2rem;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+.form-user {
+    row-gap: 1.2rem;
+}
+
+.form-user input {
+    height: 3.3rem;
+    border-radius: 0.5rem;
+}
+
+.default-label {
+    padding-bottom: 0.5rem;
+    font-size: 1.1em;
+}
+
+.form-floating label {
+    color: #6c757d;
+    padding-left: 1.5rem;
+}
+
+.label-endereco {
+    font-size: 1.1em;
+}
+
+.container-endereco {
+    row-gap: 0.7rem;
+}
+
+.concluir-cadastro-user, .salvar-edit-user {
+    width: 100%;
+    font-size: 1.1em;
+    margin-top: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.opcao-fazer-login, .opcao-cancelar {
+    text-align: center;
+}
+
+.form-user .grupo-btn{
+    text-align: end;
+    margin-top: 1rem;
+}
+
+/* Usuarios/CreateConfirmed */
+.wrapper-sucesso, .wrapper-delete, .wrapper-erro {
+    height: 65vh;
+    align-items: center;
+}
+
+.container-sucesso, .container-delete, .container-erro {
+    padding: 3rem;
+    border-radius: 1.2rem;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 1.3rem;
+    text-align: center;
+}
+
+.form-delete {
+    row-gap: 1rem;
+}
+
+.container-sucesso .icon {
+    font-size: 3em;
+    font-weight: 600;
+    color: white;
+    background-color: green;
+    border-radius: 50%;
+    padding: 0.1em;
+}
+
+.container-erro .icon {
+    font-size: 3em;
+    font-weight: 600;
+    color: white;
+    background-color: red;
+    border-radius: 50%;
+    padding: 0.1em;
+}
+
+.container-sucesso .grupo-btn, .container-delete .grupo-btn {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.3rem;
+}
+
+.container-sucesso .opcao-login, .container-erro .opcao-login {
+    font-size: 1.1em;
+}
+
+.container-sucesso .opcao-voltar, .container-erro .opcao-voltar {
+    text-decoration: none;
+    color: #6c757d;
+}
+
+/* Usuarios/Login */
+
+.btn-tipo-cadastro {
+    font-size: 1.1em;
+    padding: 0.6rem;
+}
+
+.wrapper-login {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2rem;
+}
+
+.header-login {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.container-form-login {
+    padding: 3rem;
+    border-radius: 1.2rem;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+.form-login {
+    row-gap: 1.2rem;
+}
+
+.form-login input {
+    border-radius: 0.5rem;
+ }
+
+.opcao-fazer-cadastro {
+    text-align: center;
+}
+
+.esqueci-senha {
+    text-align: end;
+}
+
+#btnFazerLogin {
+    width: 100%;
+    font-size: 1.1em;
+    margin-top: 1rem;
+    padding: 0.6rem;
+}
+
+.mensagem-erro {
+    color: red;
+    text-align: center;
+    margin: 0.5rem;
+}
+
+/* OfertasDoacao/Create */
+.wrapper-oferta {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2rem;
+}
+
+.header-oferta {
+    text-align: center;
+}
+
+.titulo-oferta {
+
+}
+
+.descricao-oferta {
+
+}
+
+.container-form-oferta {
+    padding: 3rem;
+    border-radius: 1.2rem;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+.form-oferta {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.5rem;
+}
+
+.titulo-section-oferta {
+    text-align: center;
+}
+
+.btn-cadastrar-oferta {
+    width: 100%;
+    font-size: 1.1em;
+    margin-top: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.opcao-cancelar-oferta {
+    text-align: center;
+}
+
+#sectionItensCesta .row {
+    align-items: center;
+}
+
+.img-placeholder-cesta {
+    width: 100%;
+    border-radius: 1rem;
+}
+
+.input-qtde-cestas {
+    row-gap: 0.8rem;
+}
+
+.input-qtde-cestas label {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.input-qtde-cestas input {
+    text-align: center;
+}
+
+.input-qtde-cestas .btn {
+    width: 100%;
+}
+
+.container-tipo-entrega {
+    background-color: #EDF2F7;
+    padding: 1rem;
+    display: flex;
+    column-gap: 0.5rem;
+    border-radius: 1rem
+}
+
+.container-tipo-entrega label{
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+#sectionInfoEntrega .form-check-input {
+    margin-left: 0;
+}
+
+#sectionInfoEntrega, #sectionItensAvulsos {
+    display:flex;
+    flex-direction: column;
+    row-gap: 2rem;
+}

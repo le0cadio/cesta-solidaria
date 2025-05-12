@@ -1,0 +1,81 @@
+﻿@model List<app.Models.SolicitacaoDoacao>
+@using app.Enums
+@using app.Extensions
+
+<h2>Solicitações de doação disponíveis para você</h2>
+
+@if (Model != null && Model.Any())
+{
+    <div class="row">
+        @foreach (var solicitacao in Model)
+        {
+            <div class="col-sm-6 col-xl-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            @(solicitacao.IsCestaCompleta ? "Solicitação de Cestas Completas" : "Solicitação de Itens Não Perecíveis")
+                        </h5>
+                        <h6 class="card-subtitle mb-2 text-body-secondary">
+                            @solicitacao.NomeOng
+                        </h6>
+                        <ul>
+                            @if (!solicitacao.IsCestaCompleta)
+                            {
+                                <li>
+                                    @foreach (var item in solicitacao.ItensSolicitados.Distinct())
+                                    {
+                                        @item.GetDisplayName()
+                                        @if(item != solicitacao.ItensSolicitados.Last()) 
+                                        {
+                                            <text>, </text>
+                                        }
+                                    }
+                                </li>
+                            }
+
+                            @if (solicitacao.IsCestaCompleta)
+                            {
+                                <li>
+									@solicitacao.QtdeCestas
+									@if (solicitacao.QtdeCestas > 1)
+									{
+										<span>cestas</span>
+									}
+									else
+									{
+										<span>cesta</span>
+									}
+                                </li>
+                            }
+
+                            <li>
+                                @solicitacao.TipoTransporte
+                            </li>
+                            <li>Cidade, Estado</li>
+                        </ul>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#detalhes-solicitacao-@solicitacao.Id">Ver detalhes</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="detalhes-solicitacao-@solicitacao.Id" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <partial name="_DetalhesParaDoadoresPartial" model="solicitacao"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+else
+{
+    <p>Não há solicitações de doação disponíveis no momento.</p>
+}
+
