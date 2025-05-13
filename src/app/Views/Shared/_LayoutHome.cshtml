@@ -69,12 +69,48 @@
                                 <div class="modal-header">
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
-                                <div class="modal-body p-4 text-center d-grid gap-4">
-                                    <h3>Qual tipo de cadastro você gostaria de fazer?</h3>
-                                    <div class="d-grid gap-3" id="escolher-tipo-cadastro">
-                                        <a class="btn btn-primary btn-tipo-cadastro" asp-controller="Usuarios" asp-action="Create" asp-route-tipo="@TipoUsuario.DoadorPf">Pessoa Física</a>
-                                        <a class="btn btn-primary btn-tipo-cadastro" asp-controller="Usuarios" asp-action="Create" asp-route-tipo="@TipoUsuario.DoadorPj">Empresa</a>
-                                        <a class="btn btn-primary btn-tipo-cadastro" asp-controller="Usuarios" asp-action="Create" asp-route-tipo="@TipoUsuario.Ong">ONG</a>
+                                <div class="modal-body">
+                                    <h3 class="text-center mb-4">Qual tipo de cadastro você gostaria de fazer?</h3>
+                                    <div class="row opcoes-cadastro" id="escolher-tipo-cadastro">
+                                        <div class="col-12">
+                                            <a class="opcao-cadastro" asp-controller="Usuarios" asp-action="Create" asp-route-tipo="@TipoUsuario.DoadorPf">
+                                                <i class="bi bi-person-fill"></i>
+                                                <div>
+                                                    <div class="label-opcao">
+                                                        Pessoa Física
+                                                    </div>
+                                                    <div class="descricao-opcao">
+                                                        Quero doar alimentos como pessoa física
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="col-12">
+                                            <a class="opcao-cadastro" asp-controller="Usuarios" asp-action="Create" asp-route-tipo="@TipoUsuario.DoadorPj">
+                                                <i class="bi bi-building"></i>
+                                                <div>
+                                                    <div class="label-opcao">
+                                                        Empresa
+                                                    </div>
+                                                    <div class="descricao-opcao">
+                                                        Quero doar alimentos como pessoa jurídica
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="col-12">
+                                            <a class="opcao-cadastro" asp-controller="Usuarios" asp-action="Create" asp-route-tipo="@TipoUsuario.Ong">
+                                                <i class="bi bi-house-heart"></i>
+                                                <div>
+                                                    <div class="label-opcao">
+                                                        ONG
+                                                    </div>
+                                                    <div class="descricao-opcao">
+                                                        Quero receber doações como ONG
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

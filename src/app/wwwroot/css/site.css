@@ -1,5 +1,6 @@
 :root {
     --verde-app: #424D1D;
+    --verde-app-lighter: rgba(66, 77, 29, 0.75);
     --verde-app-focus: rgba(66, 77, 29, 0.5);
     --verde-app-hover: #384118;
     --laranja-app: #F23005;
@@ -36,6 +37,13 @@ a {
     border-radius: 1rem;
 }
 
+/* Estilo Título da Página */
+.page-title {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* Estilo dos botões */
 .btn {
     border-radius: 0.5rem;
 }
@@ -46,12 +54,23 @@ a {
     border-color: var(--verde-app);
 }
 
-    .btn-primary-app:hover {
-        background-color: var(--verde-app-hover);
-    }
+.btn-primary-app:hover {
+    background-color: var(--verde-app-hover);
+}
 
 .btn.btn-primary-app:focus, .btn.btn-primary-app:active:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--verde-app);
+}
+
+.btn-primary-outline-app {
+    background-color: transparent;
+    color: var(--verde-app) !important;
+    border-color: var(--verde-app);
+}
+
+.btn-primary-outline-app:hover {
+    background-color: var(--verde-app);
+    color: white !important;
 }
 
 .btn-secondary-app {
@@ -59,9 +78,9 @@ a {
     border-color: var(--laranja-app);
 }
 
-    .btn-secondary-app:hover {
-        color: var(--marrom-app) !important;
-    }
+.btn-secondary-app:hover {
+    color: var(--marrom-app) !important;
+}
 
 .btn.btn-secondary-app:focus, .btn.btn-secondary-app:active:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--laranja-app);
@@ -71,6 +90,8 @@ a {
     padding-left: 1rem;
     padding-right: 1rem;
 }
+
+/* Estilo da barra de navegação */
 
 .navbar .container-fluid {
     row-gap: 1.2rem;
@@ -129,9 +150,7 @@ a {
     color: var(--verde-app-focus) !important;
 }
 
-.modal-content {
-    border-radius: 1rem;
-}
+/* Estilo da barra offcanvas */
 
 .offcanvas-title {
     color: var(--verde-app);
@@ -170,6 +189,8 @@ a {
     color: var(--laranja-app);
 }
 
+/* Estilo de links */
+
 .link-app {
     color: var(--laranja-app);
     text-decoration: underline;
@@ -178,6 +199,13 @@ a {
 .link-app:hover {
     color: var(--marrom-app);
 }
+
+/* Estilo do rodapé 
+   Variações: 
+        .footer-small - rodapé mais estreito
+        .footer-dark - rodapé em tom escuro
+
+*/
 
 footer {
     width: 100%;
@@ -285,6 +313,42 @@ footer.footer-dark .footer-logo-dark {
 }
 
 /* Estilos Usuarios */
+#modalCadastro .modal-body {
+    padding: 1rem 2rem 3rem;
+}
+
+.opcoes-cadastro {
+    row-gap: 1rem;
+    flex-direction: column;
+}
+
+.opcao-cadastro {
+    display: flex;
+    border: 1px solid var(--verde-app);
+    border-radius: 10px;
+    padding: 0.5rem 0.7rem;
+    column-gap: 0.8rem;
+    color: black;
+}
+
+.opcao-cadastro .label-opcao {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.opcao-cadastro i {
+    font-size: 1.5em;
+    color: var(--laranja-app);
+}
+
+.opcao-cadastro:hover {
+    background-color: var(--verde-app);
+    color: white;
+}
+
+.opcao-cadastro:hover i {
+    color: var(--off-white-app);
+}
 
 .btn-tipo-cadastro {
     font-size: 1.1em;
@@ -375,22 +439,14 @@ footer.footer-dark .footer-logo-dark {
     row-gap: 1rem;
 }
 
-.container-sucesso .icon {
+.container-sucesso i {
     font-size: 3em;
-    font-weight: 600;
-    color: white;
-    background-color: green;
-    border-radius: 50%;
-    padding: 0.1em;
+    color: green;
 }
 
-.container-erro .icon {
+.container-erro i {
     font-size: 3em;
-    font-weight: 600;
-    color: white;
-    background-color: red;
-    border-radius: 50%;
-    padding: 0.1em;
+    color: red;
 }
 
 .container-sucesso .grupo-btn, .container-delete .grupo-btn {
@@ -460,6 +516,58 @@ footer.footer-dark .footer-logo-dark {
 }
 
 /* Estilos OfertasDoacao */
+.wrapper-tipo-oferta {
+    padding-bottom: 2rem;
+}
+
+.wrapper-tipo-oferta .header {
+    text-align: center;
+    margin-bottom: 2rem
+}
+
+.opcoes-oferta {
+    row-gap: 1rem;
+}
+
+.opcao-oferta {
+    font-size: 1.2em;
+    display: flex;
+    column-gap: 0.8rem;
+    height: 100%;
+    align-items: center;
+}
+
+.opcao-oferta {
+    border: 1px solid;
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+}
+
+.opcao-oferta i {
+    font-size: 1.7em;
+}
+
+.opcao-cesta {
+    border-color: var(--laranja-app);
+    color: var(--laranja-app);
+}
+
+.opcao-itens {
+    border-color: var(--verde-app);
+    color: var(--verde-app);
+}
+
+.opcao-cesta:hover {
+    background-color: var(--laranja-app);
+    color: white;
+}
+
+.opcao-itens:hover {
+    background-color: var(--verde-app);
+    color: white;
+}
+
+
 .wrapper-oferta {
     display: flex;
     flex-direction: column;
@@ -524,7 +632,8 @@ footer.footer-dark .footer-logo-dark {
 }
 
 .container-tipo-entrega {
-    background-color: #EDF2F7;
+    background-color: transparent;
+    border: 1px solid var(--laranja-app);
     padding: 1rem;
     display: flex;
     column-gap: 0.5rem;
@@ -534,6 +643,12 @@ footer.footer-dark .footer-logo-dark {
 .container-tipo-entrega label{
     font-size: 1.1em;
     font-weight: 600;
+    color: var(--laranja-app);
+}
+
+.form-check-input:checked {
+    background-color: var(--verde-app);
+    border-color: var(--verde-app);
 }
 
 #sectionInfoEntrega .form-check-input {
@@ -544,4 +659,62 @@ footer.footer-dark .footer-logo-dark {
     display:flex;
     flex-direction: column;
     row-gap: 2rem;
+}
+
+/* Estilo Solicitações Disponíveis */
+.cards-solicitacoes {
+    row-gap: 1.5rem;
+}
+
+.card-solicitacao {
+    border-radius: 10px;
+    padding: 0.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.card-solicitacao .card-title {
+    color: var(--marrom-app);
+}
+
+.card-solicitacao .card-subtitle {
+    color: var(--verde-app-lighter);
+}
+
+.card-solicitacao ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.card-solicitacao i {
+    color: var(--laranja-app);
+    margin-right: 0.5rem;
+}
+
+.card-solicitacao .btn {
+    width: 100%;
+}
+
+#wrapperSolicitacaoDisponivel {
+    padding: 1rem 2rem 3rem 2rem;
+}
+
+#wrapperSolicitacaoDisponivel .header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+}
+
+#wrapperSolicitacaoDisponivel .btn {
+    width: 100%;
+}
+
+#wrapperSolicitacaoDisponivel .grupo-btn {
+    row-gap: 1rem;
+}
+
+#wrapperSolicitacaoDisponivel .title {
+    color: var(--laranja-app);
+}
+
+#wrapperSolicitacaoDisponivel .subtitle {
+    color: var(--verde-app-lighter);
 }
