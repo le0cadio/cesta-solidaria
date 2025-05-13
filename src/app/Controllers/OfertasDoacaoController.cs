@@ -15,7 +15,6 @@ using app.Enums;
 
 namespace app.Controllers
 {
-    [Authorize(Roles = "Doador")]
     public class OfertasDoacaoController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -25,6 +24,7 @@ namespace app.Controllers
             _context = context;
         }
 
+        [Authorize(Roles = "Doador")]
         public IActionResult Create(bool? isCestaCompleta)
         {
             if (isCestaCompleta == true)
@@ -37,6 +37,7 @@ namespace app.Controllers
             }
         }
 
+        [Authorize(Roles = "Doador")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(OfertaDoacao ofertaDoacao)
@@ -54,6 +55,7 @@ namespace app.Controllers
             return View(ofertaDoacao);
         }
 
+        [Authorize(Roles = "Doador")]
         [HttpPost]
         public IActionResult AddItemDoacaoRow([FromBody] ItemOferta item)
         {
@@ -68,6 +70,7 @@ namespace app.Controllers
             return PartialView("_ItemDoacaoRow", item);
         }
 
+        [Authorize(Roles = "Doador")]
         [HttpPost]
         public IActionResult AddOpcaoAgendamentoRow([FromBody] OpcaoAgendamentoOferta opcao)
         {
@@ -82,11 +85,13 @@ namespace app.Controllers
             return PartialView("_OpcaoAgendamentoRow", opcao);
         }
 
+        [Authorize(Roles = "Doador")]
         public IActionResult CreateConfirmed()
         {
             return View();
         }
 
+        [Authorize(Roles = "Doador")]
         public async Task<IActionResult> Details(int id)
         {
             ViewBag.NomeDoador = User.FindFirstValue(ClaimTypes.Name);
@@ -104,6 +109,7 @@ namespace app.Controllers
             return View(oferta);
         }
 
+        [Authorize(Roles = "Doador")]
         // Ação para exibir o formulário de edição
         public async Task<IActionResult> Edit(int id)
         {
@@ -119,6 +125,7 @@ namespace app.Controllers
             return View(oferta);
         }
 
+        [Authorize(Roles = "Doador")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, OfertaDoacao ofertaDoacao)
@@ -179,6 +186,7 @@ namespace app.Controllers
             throw new NotImplementedException();
         }
 
+        [Authorize(Roles = "Doador")]
         // GET: OfertasDoacao/Gerenciar
         public async Task<IActionResult> GerenciarOfertas()
         {
@@ -193,6 +201,7 @@ namespace app.Controllers
             return View(ofertas);
         }
 
+        [Authorize(Roles = "Doador")]
         // GET: OfertasDoacao/Cancelar
         public async Task<IActionResult> Cancelar(int id)
         {
@@ -205,6 +214,7 @@ namespace app.Controllers
             return View(oferta);
         }
 
+        [Authorize(Roles = "Doador")]
         // POST: OfertasDoacao/Cancelar
         [HttpPost]
         [ValidateAntiForgeryToken]
