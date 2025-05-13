@@ -1,15 +1,14 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+:root {
+    --verde-app: #424D1D;
+    --verde-app-focus: rgba(66, 77, 29, 0.5);
+    --verde-app-hover: #384118;
+    --laranja-app: #F23005;
+    --marrom-app: #730202;
+    --off-white-app: #F2E0D0;
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--verde-app-focus);
 }
 
 html {
@@ -17,8 +16,11 @@ html {
   min-height: 100%;
 }
 
-body {
-  margin-bottom: 60px;
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: space-between;
 }
 
 main {
@@ -34,11 +36,256 @@ a {
     border-radius: 1rem;
 }
 
-/* 
-    Usuarios/Create 
-    Usuarios/Edit
-    Usuarios/Details
-*/
+.btn {
+    border-radius: 0.5rem;
+}
+
+.btn-primary-app {
+    color: white !important;
+    background-color: var(--verde-app);
+    border-color: var(--verde-app);
+}
+
+    .btn-primary-app:hover {
+        background-color: var(--verde-app-hover);
+    }
+
+.btn.btn-primary-app:focus, .btn.btn-primary-app:active:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--verde-app);
+}
+
+.btn-secondary-app {
+    color: var(--laranja-app) !important;
+    border-color: var(--laranja-app);
+}
+
+    .btn-secondary-app:hover {
+        color: var(--marrom-app) !important;
+    }
+
+.btn.btn-secondary-app:focus, .btn.btn-secondary-app:active:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--laranja-app);
+}
+
+#navLanding .btn {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.navbar .container-fluid {
+    row-gap: 1.2rem;
+}
+
+.navbar {
+    padding: 1rem;
+}
+
+@media screen and (min-width: 576px) {
+    .navbar {
+        padding: 1rem 2rem;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .navbar {
+        padding: 1rem 3rem;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    #navLanding .navbar-nav {
+        align-items: center;
+    }
+}
+
+.navbar-logo {
+    height: 25px;
+}
+
+.nav-link.btn {
+    margin: 0.3rem 0;
+    width: max-content;
+}
+
+@media screen and (min-width: 768px) {
+    .nav-link.btn {
+        margin: 0 0.3rem;
+    }
+}
+
+.nav-item-group {
+    display: flex;
+    align-items: center;
+    column-gap: 0.5rem;
+}
+
+.nav-item .btn-logout i {
+    color: var(--laranja-app);
+    font-size: 1.4em;
+    display: block;
+}
+
+.navbar-toggler {
+    color: var(--verde-app-focus) !important;
+}
+
+.modal-content {
+    border-radius: 1rem;
+}
+
+.offcanvas-title {
+    color: var(--verde-app);
+}
+
+.offcanvas-header {
+    padding: 2rem 2rem;
+}
+
+.offcanvas-body {
+    padding: 1rem 2rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.offcanvas-footer {
+    padding-top:1rem;
+}
+
+.nav-item i {
+    color: var(--laranja-app);
+    margin-right: 0.5rem;
+}
+
+.navbar-logout {
+    color: var(--verde-app);
+    font-weight: 600;
+}
+
+.navbar-logout i {
+    color: var(--verde-app);
+    margin-right: 0.5rem;
+}
+
+.navbar-logout:hover {
+    color: var(--laranja-app);
+}
+
+.link-app {
+    color: var(--laranja-app);
+    text-decoration: underline;
+}
+
+.link-app:hover {
+    color: var(--marrom-app);
+}
+
+footer {
+    width: 100%;
+    padding: 1.2rem 3rem;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 1.5rem;
+}
+
+@media screen and (min-width: 500px) {
+    .footer-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.copyright {
+    color: var(--verde-app);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    row-gap: 0.5rem;
+}
+
+@media screen and (min-width: 500px) {
+    .copyright {
+        flex-direction: row;
+    }
+}
+
+.footer-logo, .footer-logo-dark {
+    height: 32px;
+    margin-right: 0.5rem;
+}
+
+.footer-logo-dark {
+    display: none;
+}
+
+.footer-small {
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+.footer-small .footer-container, .footer-small .copyright {
+    flex-direction: row;
+}
+
+.footer-small .footer-logo, .footer-small .footer-logo-dark {
+    height: 25px;
+    margin-right: 0.5rem;
+}
+
+.redes-sociais {
+    display: flex;
+    column-gap: 0.5rem;
+}
+
+.redes-sociais .btn-icon {
+    border: 1px solid var(--verde-app);
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--verde-app);
+    background-color: transparent;
+}
+
+.redes-sociais .btn-icon:hover {
+    color: var(--off-white-app);
+    background-color: var(--verde-app);
+}
+
+footer.footer-dark {
+    background-color: var(--verde-app);
+}
+
+footer.footer-dark .copyright {
+    color: white;
+}
+
+footer.footer-dark .footer-logo {
+    display: none;
+}
+
+footer.footer-dark .footer-logo-dark {
+    display: inline-flex;
+}
+
+.footer-dark .redes-sociais .btn-icon {
+    border: 1px solid white;
+    color: var(--off-white-app);
+    background-color: transparent;
+}
+
+.footer-dark .redes-sociais .btn-icon:hover {
+    color: var(--verde-app);
+    background-color: var(--off-white-app);
+}
+
+/* Estilos Usuarios */
+
 .btn-tipo-cadastro {
     font-size: 1.1em;
     padding: 0.6rem;
@@ -52,6 +299,10 @@ a {
 
 .header-user {
     text-align: center;
+}
+
+.descricao-cadastro-user {
+    color: black;
 }
 
 .container-form-user {
@@ -103,7 +354,6 @@ a {
     margin-top: 1rem;
 }
 
-/* Usuarios/CreateConfirmed */
 .wrapper-sucesso, .wrapper-delete, .wrapper-erro {
     height: 65vh;
     align-items: center;
@@ -158,8 +408,6 @@ a {
     color: #6c757d;
 }
 
-/* Usuarios/Login */
-
 .btn-tipo-cadastro {
     font-size: 1.1em;
     padding: 0.6rem;
@@ -211,7 +459,7 @@ a {
     margin: 0.5rem;
 }
 
-/* OfertasDoacao/Create */
+/* Estilos OfertasDoacao */
 .wrapper-oferta {
     display: flex;
     flex-direction: column;
@@ -220,14 +468,6 @@ a {
 
 .header-oferta {
     text-align: center;
-}
-
-.titulo-oferta {
-
-}
-
-.descricao-oferta {
-
 }
 
 .container-form-oferta {
