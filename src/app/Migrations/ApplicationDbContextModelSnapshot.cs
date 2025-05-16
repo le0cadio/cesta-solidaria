@@ -72,6 +72,9 @@ namespace app.Migrations
                     b.Property<bool>("IsCestaCompleta")
                         .HasColumnType("bit");
 
+                    b.Property<string>("JustificativaCancelamento")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("QtdeCestas")
                         .HasColumnType("int");
 
@@ -213,7 +216,6 @@ namespace app.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("Numero")
-                        .HasMaxLength(10)
                         .HasColumnType("int");
 
                     b.Property<int>("Perfil")
