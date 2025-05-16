@@ -2,26 +2,29 @@
 @using app.Enums
 @using app.Extensions
 
-<h2>Solicitações de doação disponíveis para você</h2>
+<h1 class="page-title">
+    Solicitações de doação disponíveis para você
+</h1>
 
 @if (Model != null && Model.Any())
 {
-    <div class="row">
+    <div class="row cards-solicitacoes">
         @foreach (var solicitacao in Model)
         {
-            <div class="col-sm-6 col-xl-4">
-                <div class="card">
+            <div class="col-md-6 col-xl-4">
+                <div class="card card-solicitacao shadow-sm">
                     <div class="card-body">
-                        <h5 class="card-title">
+                        <h5 class="card-title mb-2">
                             @(solicitacao.IsCestaCompleta ? "Solicitação de Cestas Completas" : "Solicitação de Itens Não Perecíveis")
                         </h5>
-                        <h6 class="card-subtitle mb-2 text-body-secondary">
+                        <h6 class="card-subtitle pb-3 mb-3 border-bottom">
                             @solicitacao.NomeOng
                         </h6>
                         <ul>
                             @if (!solicitacao.IsCestaCompleta)
                             {
                                 <li>
+                                    <i class="bi bi-list-task"></i>
                                     @foreach (var item in solicitacao.ItensSolicitados.Distinct())
                                     {
                                         @item.GetDisplayName()
@@ -36,6 +39,7 @@
                             @if (solicitacao.IsCestaCompleta)
                             {
                                 <li>
+                                    <i class="bi bi-box2-heart"></i>
 									@solicitacao.QtdeCestas
 									@if (solicitacao.QtdeCestas > 1)
 									{
@@ -49,11 +53,15 @@
                             }
 
                             <li>
+                                <i class="bi bi-truck"></i>
                                 @solicitacao.TipoTransporte
                             </li>
-                            <li>Cidade, Estado</li>
+                            <li>
+                                <i class="bi bi-geo-alt"></i>
+                                Cidade, Estado
+                            </li>
                         </ul>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#detalhes-solicitacao-@solicitacao.Id">Ver detalhes</button>
+                        <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#detalhes-solicitacao-@solicitacao.Id">Ver detalhes</button>
                     </div>
                 </div>
             </div>

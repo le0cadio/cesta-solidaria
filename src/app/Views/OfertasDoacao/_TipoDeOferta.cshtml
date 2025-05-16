@@ -1,9 +1,20 @@
-﻿<div class="text-center">
-    <h3>Ofereça uma doação</h3>
-
-    <h5>Qual tipo de doação você gostaria de oferecer?</h5>
-    <div class="d-grid gap-3">
-        <a class="btn btn-primary" asp-area="" asp-controller="OfertasDoacao" asp-action="Create" asp-route-isCestaCompleta="true">Doação de cesta básica de alimentos</a>
-        <a class="btn btn-primary" asp-area="" asp-controller="OfertasDoacao" asp-action="Create" asp-route-isCestaCompleta="false">Doação de alimentos não perecíveis</a>
+﻿<div class="wrapper-tipo-oferta">
+    <div class="header">
+        <h2 class="title">Ofereça uma doação</h2>
+        <h5 class="subtitle">Qual tipo de doação você gostaria de oferecer?</h5>
+    </div>
+    <div class="row opcoes-oferta">
+        <div class="col-sm-6">
+            <a class="opcao-oferta opcao-cesta" asp-controller="OfertasDoacao" asp-action="Create" asp-route-isCestaCompleta="true">
+                <i class="bi bi-box2-heart-fill"></i>
+                Cestas básicas completas
+            </a>
+        </div>
+        <div class="col-sm-6">
+            <a class="opcao-oferta opcao-itens" asp-controller="OfertasDoacao" asp-action="Create" asp-route-isCestaCompleta="false">
+                <i class="bi bi-heart-fill"></i>
+                Itens não perecíveis
+            </a>
+        </div>
     </div>
 </div>
