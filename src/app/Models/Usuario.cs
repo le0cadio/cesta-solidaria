@@ -16,7 +16,7 @@ namespace app.Models
         public string Nome { get; set; }
 
         [Required(ErrorMessage = "Insira um número de telefone para prosseguir.")]
-        [StringLength(11)]
+        [StringLength(11, MinimumLength = 11, ErrorMessage ="O telefone deve conter 11 dígitos")]
         [RegularExpression(@"^[0-9]+$", ErrorMessage = "O telefone deve conter apenas números.")]
         [DisplayName("Telefone")]
         public string Telefone { get; set; }

@@ -2,7 +2,7 @@
 @using app.Extensions
 @model app.Models.OpcaoAgendamentoOferta
 
-<tr data-clientid="@Model.ClientId">
+<tr class="agendamento-row" data-clientid="@Model.ClientId">
     <td>@Model.DiaDaSemana.GetDisplayName()</td>
     <td>@Model.HorarioInicio.ToString(@"hh\:mm") - @Model.HorarioFinal.ToString(@"hh\:mm")</td>
     <td>

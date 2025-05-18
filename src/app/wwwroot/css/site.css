@@ -631,16 +631,21 @@ footer.footer-dark .footer-logo-dark {
     width: 100%;
 }
 
+.form-check {
+    padding-left: 0;
+}
+
 .container-tipo-entrega {
     background-color: transparent;
     border: 1px solid var(--laranja-app);
     padding: 1rem;
     display: flex;
     column-gap: 0.5rem;
-    border-radius: 1rem
+    border-radius: 1rem;
+    cursor: pointer;
 }
 
-.container-tipo-entrega label{
+.container-tipo-entrega .label-transporte {
     font-size: 1.1em;
     font-weight: 600;
     color: var(--laranja-app);

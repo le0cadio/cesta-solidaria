@@ -1,7 +1,7 @@
 ﻿@using app.Enums
 @model app.Models.ItemOferta
 
-<tr data-clientid="@Model.ClientId">
+<tr class="item-row" data-clientid="@Model.ClientId">
     <td>@Html.DisplayFor(m => m.Alimento)</td>
     <td>@Html.DisplayFor(m => m.QtdeItem) @Html.DisplayFor(m => m.MedidaItem)</td>
     <td>

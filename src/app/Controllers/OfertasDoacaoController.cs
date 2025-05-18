@@ -61,8 +61,8 @@ namespace app.Controllers
         {
             if (!ModelState.IsValid)
             {
-                ViewBag.Message = "Ocorreu um erro ao cadastrar sua oferta. Tente novamente.";
-                return BadRequest(ModelState);
+                ViewBag.Message = "Selecione pelo menos um alimento válido e sua medida.";
+                return BadRequest();
             }
 
             item.ClientId = Guid.NewGuid();
