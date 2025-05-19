@@ -210,6 +210,7 @@ a {
 footer {
     width: 100%;
     padding: 1.2rem 3rem;
+    background-color: var(--verde-app);
 }
 
 .footer-container {
@@ -227,7 +228,7 @@ footer {
 }
 
 .copyright {
-    color: var(--verde-app);
+    color: white;
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -240,13 +241,9 @@ footer {
     }
 }
 
-.footer-logo, .footer-logo-dark {
+.footer-logo {
     height: 32px;
     margin-right: 0.5rem;
-}
-
-.footer-logo-dark {
-    display: none;
 }
 
 .footer-small {
@@ -258,7 +255,7 @@ footer {
     flex-direction: row;
 }
 
-.footer-small .footer-logo, .footer-small .footer-logo-dark {
+.footer-small .footer-logo {
     height: 25px;
     margin-right: 0.5rem;
 }
@@ -269,7 +266,6 @@ footer {
 }
 
 .redes-sociais .btn-icon {
-    border: 1px solid var(--verde-app);
     height: 32px;
     width: 32px;
     border-radius: 50%;
@@ -277,37 +273,12 @@ footer {
     justify-content: center;
     align-items: center;
     color: var(--verde-app);
-    background-color: transparent;
-}
-
-.redes-sociais .btn-icon:hover {
-    color: var(--off-white-app);
-    background-color: var(--verde-app);
-}
-
-footer.footer-dark {
-    background-color: var(--verde-app);
-}
-
-footer.footer-dark .copyright {
-    color: white;
-}
-
-footer.footer-dark .footer-logo {
-    display: none;
-}
-
-footer.footer-dark .footer-logo-dark {
-    display: inline-flex;
-}
-
-.footer-dark .redes-sociais .btn-icon {
     border: 1px solid white;
     color: var(--off-white-app);
     background-color: transparent;
 }
 
-.footer-dark .redes-sociais .btn-icon:hover {
+.redes-sociais .btn-icon:hover {
     color: var(--verde-app);
     background-color: var(--off-white-app);
 }
@@ -643,6 +614,12 @@ footer.footer-dark .footer-logo-dark {
     column-gap: 0.5rem;
     border-radius: 1rem;
     cursor: pointer;
+}
+
+.container-tipo-entrega label {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--laranja-app);
 }
 
 .container-tipo-entrega .label-transporte {
