@@ -749,3 +749,9 @@ footer {
     background-color: var(--verde-app);
     color: white;
 }
+
+.text-verde-app {
+    color: var(--verde-app) !important;
+}
+
+
