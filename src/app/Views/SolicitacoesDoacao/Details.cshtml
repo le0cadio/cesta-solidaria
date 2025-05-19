@@ -27,10 +27,10 @@
 
         <dt class="col-sm-2">Itens solicitados</dt>
         <dd class="col-sm-10">
-            @if (!Model.IsCestaCompleta && Model.ItensSolicitados?.Any() == true)
+            @if (!Model.IsCestaCompleta && Model.ItensSolicitacao?.Any() == true)
             {
                 <ul>
-                    @foreach (var item in Model.ItensSolicitados.Distinct())
+                    @foreach (var item in Model.ItensSolicitacao.Distinct())
                     {
                         var nomeExibicao = item.GetType()
                         .GetMember(item.ToString())
@@ -39,7 +39,7 @@
                         .Cast<DisplayAttribute>()
                         .FirstOrDefault()?.Name ?? item.ToString();
 
-                        var quantidade = Model.ItensSolicitados.Count(x => x == item);
+                        var quantidade = Model.ItensSolicitacao.Count(x => x == item);
 
                         <li>@nomeExibicao (@quantidade)</li>
                     }
@@ -56,10 +56,10 @@
 
         <dt class="col-sm-2">Agendamentos</dt>
         <dd class="col-sm-10">
-            @if (Model.DatasAgendamento?.Any() == true)
+            @if (Model.AgendamentosSolicitacao?.Any() == true)
             {
                 <ul>
-                    @foreach (var agendamento in Model.DatasAgendamento)
+                    @foreach (var agendamento in Model.AgendamentosSolicitacao)
                     {
                         <li>@agendamento.DiaSemana - das @agendamento.HorarioInicio.ToString(@"hh\:mm") até @agendamento.HorarioFim.ToString(@"hh\:mm")</li>
                     }

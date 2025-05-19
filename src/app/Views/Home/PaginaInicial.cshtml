@@ -7,7 +7,24 @@
 @if (User.IsInRole("ONG"))
 {
     <h1>Painel da ONG</h1>
+    <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#modalTipoSolicitacao">
+        Solicitar uma doação
+    </button>
 }
+
+<div class="modal fade" id="modalTipoSolicitacao" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+                <partial name="~/Views/SolicitacoesDoacao/_TipoDeSolicitacao.cshtml" />
+            </div>
+        </div>
+    </div>
+</div>
+
 
 @if (User.IsInRole("Doador"))
 {

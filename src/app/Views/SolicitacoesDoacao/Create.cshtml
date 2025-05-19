@@ -121,13 +121,8 @@
             const mostrarCesta = chk.checked;
             qtdeDiv.style.display = mostrarCesta ? "block" : "none";
             itensDiv.style.display = mostrarCesta ? "none" : "block";
-
-            if (!mostrarCesta && qtdeInput) {
+            if (!mostrarCesta) {
                 qtdeInput.value = 0;
-            }
-
-            if (mostrarCesta) {
-                document.querySelectorAll("#itensContainer input[type=number]").forEach(input => input.value = 0);
             }
         }
 

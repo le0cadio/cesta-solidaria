@@ -56,6 +56,7 @@
     <div class="mb-3">
         <label asp-for="TipoTransporte" class="form-label"></label>
         <select asp-for="TipoTransporte" class="form-select">
+            <option value="">Selecione</option>
             <option value="Entrega">Entrega</option>
             <option value="Retirada">Retirada</option>
             <option value="Ambos">Ambos</option>
@@ -65,7 +66,7 @@
     <div class="mb-3">
         <label class="form-label">Datas e horários disponíveis para agendamento</label>
         <div id="agendamentosContainer">
-            @foreach (var ag in Model.DatasAgendamento)
+            @foreach (var ag in Model.AgendamentosSolicitacao)
             {
                 <div class="d-flex gap-2 mb-2 align-items-center">
                     <select name="DiasDaSemana" class="form-select w-25">
@@ -91,9 +92,8 @@
 
     <script>
         const itensEnum = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Enum.GetNames(typeof(app.Enums.AlimentoNaoPerecivel))));
-
         const itensOriginais = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(
-        Model.ItensSolicitados
+        Model.ItensSolicitacao
             .GroupBy(i => i)
             .ToDictionary(g => g.Key.ToString(), g => g.Count())
     ));
@@ -139,14 +139,14 @@
         const chk = document.getElementById("chkCestaCompleta");
         const qtdeDiv = document.getElementById("qtdeCestasDiv");
         const itensDiv = document.getElementById("itensDiv");
+        const qtdeInput = document.getElementById("QtdeCestas");
 
         function toggleCampos() {
             const mostrarCesta = chk.checked;
             qtdeDiv.style.display = mostrarCesta ? "block" : "none";
             itensDiv.style.display = mostrarCesta ? "none" : "block";
-
             if (!mostrarCesta) {
-                document.getElementById("QtdeCestas").value = 0;
+                qtdeInput.value = 0;
             }
         }
 

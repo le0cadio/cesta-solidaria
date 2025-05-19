@@ -23,7 +23,7 @@ namespace app.Controllers
         public async Task<IActionResult> Index()
         {
             var solicitacoes = await _context.SolicitacoesDoacao
-                .Include(s => s.DatasAgendamento)
+                .Include(s => s.AgendamentosSolicitacao)
                 .ToListAsync();
             return View(solicitacoes);
         }
@@ -31,7 +31,7 @@ namespace app.Controllers
         public async Task<IActionResult> Details(int id)
         {
             var solicitacao = await _context.SolicitacoesDoacao
-                .Include(s => s.DatasAgendamento)
+                .Include(s => s.AgendamentosSolicitacao)
                 .FirstOrDefaultAsync(s => s.Id == id);
 
             if (solicitacao == null)
@@ -46,7 +46,7 @@ namespace app.Controllers
         public async Task<IActionResult> Edit(int id)
         {
             var solicitacao = await _context.SolicitacoesDoacao
-                .Include(s => s.DatasAgendamento)
+                .Include(s => s.AgendamentosSolicitacao)
                 .FirstOrDefaultAsync(s => s.Id == id);
 
             if (solicitacao == null)
@@ -94,7 +94,7 @@ namespace app.Controllers
                 try
                 {
                     var solicitacaoOriginal = await _context.SolicitacoesDoacao
-                        .Include(s => s.DatasAgendamento)
+                        .Include(s => s.AgendamentosSolicitacao)
                         .FirstOrDefaultAsync(s => s.Id == id);
 
                     if (solicitacaoOriginal == null)
@@ -104,25 +104,27 @@ namespace app.Controllers
                     solicitacaoOriginal.QtdeCestas = solicitacao.QtdeCestas;
                     solicitacaoOriginal.TipoTransporte = solicitacao.TipoTransporte;
 
-                    solicitacaoOriginal.ItensSolicitados = new List<AlimentoNaoPerecivel>();
+                    solicitacaoOriginal.ItensSolicitacao = new List<ItemSolicitacao>();
                     for (int i = 0; i < itens.Count; i++)
                     {
                         if (int.TryParse(quantidades[i], out int quantidade) && quantidade > 0)
                         {
                             if (Enum.TryParse<AlimentoNaoPerecivel>(itens[i], out var itemEnum))
                             {
-                                for (int j = 0; j < quantidade; j++)
+                                solicitacaoOriginal.ItensSolicitacao.Add(new ItemSolicitacao
                                 {
-                                    solicitacaoOriginal.ItensSolicitados.Add(itemEnum);
-                                }
+                                    Alimento = itemEnum,
+                                    QtdeItem = quantidade,
+                                    MedidaItem = MedidaItem.un
+                                });
                             }
                         }
                     }
 
-                    solicitacaoOriginal.DatasAgendamento.Clear();
+                    solicitacaoOriginal.AgendamentosSolicitacao.Clear();
                     for (int i = 0; i < DiasDaSemana.Count; i++)
                     {
-                        solicitacaoOriginal.DatasAgendamento.Add(new OpcaoAgendamentoSolicit
+                        solicitacaoOriginal.AgendamentosSolicitacao.Add(new OpcaoAgendamentoSolicit
                         {
                             DiaSemana = DiasDaSemana[i],
                             HorarioInicio = HorariosInicio[i],
@@ -146,12 +148,52 @@ namespace app.Controllers
             return View(solicitacao);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CriarPeloPainel(SolicitacaoDoacao solicitacao, List<string> DiasDaSemana, List<TimeSpan> HorariosInicio, List<TimeSpan> HorariosFim)
+        {
+            bool cestaValida = solicitacao.IsCestaCompleta && solicitacao.QtdeCestas > 0;
+            bool agendamentoValido = DiasDaSemana.Any() && HorariosInicio.Any() && HorariosFim.Any();
+
+            if (!cestaValida)
+            {
+                TempData["Erro"] = "Informe a quantidade de cestas.";
+                PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
+                return View("CriarSolicitacaoCesta", solicitacao);
+            }
+
+            if (!agendamentoValido)
+            {
+                TempData["Erro"] = "Informe ao menos um horário de agendamento.";
+                PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
+                return View("CriarSolicitacaoCesta", solicitacao);
+            }
+
+            solicitacao.DataSolicitacao = DateTime.Now;
+
+            solicitacao.AgendamentosSolicitacao = new List<OpcaoAgendamentoSolicit>();
+            for (int i = 0; i < DiasDaSemana.Count; i++)
+            {
+                solicitacao.AgendamentosSolicitacao.Add(new OpcaoAgendamentoSolicit
+                {
+                    DiaSemana = DiasDaSemana[i],
+                    HorarioInicio = HorariosInicio[i],
+                    HorarioFim = HorariosFim[i]
+                });
+            }
+
+            _context.SolicitacoesDoacao.Add(solicitacao);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("CreateConfirmed");
+        }
+
         private void PreencherAgendamentos(SolicitacaoDoacao solicitacao, List<string> dias, List<TimeSpan> inicios, List<TimeSpan> fins)
         {
-            solicitacao.DatasAgendamento = new List<OpcaoAgendamentoSolicit>();
+            solicitacao.AgendamentosSolicitacao = new List<OpcaoAgendamentoSolicit>();
             for (int i = 0; i < dias.Count; i++)
             {
-                solicitacao.DatasAgendamento.Add(new OpcaoAgendamentoSolicit
+                solicitacao.AgendamentosSolicitacao.Add(new OpcaoAgendamentoSolicit
                 {
                     DiaSemana = dias[i],
                     HorarioInicio = inicios[i],
@@ -180,75 +222,66 @@ namespace app.Controllers
         }
 
         [HttpGet]
-        public IActionResult CriarPeloPainel()
+        public IActionResult TipoDeSolicitacao()
         {
-            return View(new SolicitacaoDoacao());
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult CriarPeloPainel(bool isCestaCompleta)
+        {
+            var solicitacao = new SolicitacaoDoacao
+            {
+                IsCestaCompleta = isCestaCompleta,
+                ItensSolicitacao = new List<ItemSolicitacao>(),
+                AgendamentosSolicitacao = new List<OpcaoAgendamentoSolicit>()
+            };
+
+            if (isCestaCompleta)
+            {
+                return View("CriarSolicitacaoCesta", solicitacao);
+            }
+            else
+            {
+                return View("CriarSolicitacaoItens", solicitacao);
+            }
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CriarPeloPainel(
-            SolicitacaoDoacao solicitacao,
-            List<string> itens,
-            List<string> quantidades,
-            List<string> DiasDaSemana,
-            List<TimeSpan> HorariosInicio,
-            List<TimeSpan> HorariosFim)
+        public async Task<IActionResult> CriarSolicitacaoItens(
+    SolicitacaoDoacao solicitacao,
+    List<string> DiasDaSemana,
+    List<TimeSpan> HorariosInicio,
+    List<TimeSpan> HorariosFim)
         {
-            bool cestaMarcada = solicitacao.IsCestaCompleta && solicitacao.QtdeCestas > 0;
-            bool itensValidos = itens != null && quantidades != null && itens.Any() && quantidades.Any(q => int.TryParse(q, out int val) && val > 0);
-            bool agendamentoValido = DiasDaSemana.Any() && HorariosInicio.Any() && HorariosFim.Any();
+            bool itensValidos = solicitacao.ItensSolicitacao != null &&
+                                solicitacao.ItensSolicitacao.Any(i => i.QtdeItem > 0);
 
-            if (!cestaMarcada && !itensValidos)
+            bool agendamentoValido = DiasDaSemana.Any() &&
+                                      HorariosInicio.Any() &&
+                                      HorariosFim.Any();
+
+            if (!itensValidos)
             {
-                TempData["Erro"] = "Preencha a quantidade de cestas ou selecione ao menos um item avulso com quantidade válida.";
-                return View(solicitacao);
+                TempData["Erro"] = "Selecione ao menos um item com quantidade válida.";
+                PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
+                return View("CriarSolicitacaoItens", solicitacao);
             }
 
             if (!agendamentoValido)
             {
-                TempData["Erro"] = "Informe ao menos um dia e horário de agendamento.";
-                return View(solicitacao);
-            }
-
-            if (cestaMarcada && itensValidos)
-            {
-                TempData["Erro"] = "Você deve escolher apenas uma opção: cesta básica completa ou itens avulsos.";
-                return View(solicitacao);
-            }
-
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var ong = await _context.UsuarioOng.FirstOrDefaultAsync(u => u.Id.ToString() == userId);
-
-            if (ong != null)
-            {
-                solicitacao.NomeOng = ong.Nome;
+                TempData["Erro"] = "Informe ao menos um horário de agendamento.";
+                PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
+                return View("CriarSolicitacaoItens", solicitacao);
             }
 
             solicitacao.DataSolicitacao = DateTime.Now;
 
-            solicitacao.ItensSolicitados = new List<AlimentoNaoPerecivel>();
-            if (itens != null && quantidades != null)
-            {
-                for (int i = 0; i < itens.Count; i++)
-                {
-                    if (int.TryParse(quantidades[i], out int quantidade) && quantidade > 0)
-                    {
-                        if (Enum.TryParse<AlimentoNaoPerecivel>(itens[i], out var itemEnum))
-                        {
-                            for (int j = 0; j < quantidade; j++)
-                            {
-                                solicitacao.ItensSolicitados.Add(itemEnum);
-                            }
-                        }
-                    }
-                }
-            }
-
-            solicitacao.DatasAgendamento = new List<OpcaoAgendamentoSolicit>();
+            solicitacao.AgendamentosSolicitacao = new List<OpcaoAgendamentoSolicit>();
             for (int i = 0; i < DiasDaSemana.Count; i++)
             {
-                solicitacao.DatasAgendamento.Add(new OpcaoAgendamentoSolicit
+                solicitacao.AgendamentosSolicitacao.Add(new OpcaoAgendamentoSolicit
                 {
                     DiaSemana = DiasDaSemana[i],
                     HorarioInicio = HorariosInicio[i],
@@ -256,21 +289,38 @@ namespace app.Controllers
                 });
             }
 
-            _context.Add(solicitacao);
+            _context.SolicitacoesDoacao.Add(solicitacao);
             await _context.SaveChangesAsync();
 
-            TempData["Sucesso"] = "Solicitação cadastrada com sucesso!";
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("CreateConfirmed");
         }
 
         [Authorize(Roles = "Doador")]
         public async Task<IActionResult> ListarSolicitacoesParaDoadores()
         {
             var solicitacoesDisponiveis = await _context.SolicitacoesDoacao
-                .Include(s => s.DatasAgendamento)
+                .Include(s => s.AgendamentosSolicitacao)
                 .ToListAsync();
 
             return View(solicitacoesDisponiveis);
+        }
+
+        [HttpPost]
+        public IActionResult AddOpcaoAgendamentoRow([FromBody] OpcaoAgendamentoSolicit agendamento)
+        {
+            return PartialView("_OpcaoAgendamentoRow", agendamento);
+        }
+
+        [HttpPost]
+        public IActionResult AddItemSolicitacaoRow([FromBody] ItemSolicitacao item)
+        {
+            return PartialView("_ItemSolicitacaoRow", item);
+        }
+
+        [HttpGet]
+        public IActionResult CreateConfirmed()
+        {
+            return View();
         }
     }
 }

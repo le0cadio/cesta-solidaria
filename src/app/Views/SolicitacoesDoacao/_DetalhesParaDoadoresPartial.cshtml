@@ -28,10 +28,10 @@
             <dt class="col-lg-4">Itens solicitados</dt>
             <dd class="col-lg-8">
                 <ul>
-                    @foreach (var item in Model.ItensSolicitados.Distinct())
+                    @foreach (var item in Model.ItensSolicitacao.Distinct())
                     {
-                        var quantidade = Model.ItensSolicitados.Count(x => x == item);
-                        <li>@item.GetDisplayName() - (@quantidade)</li>
+                        var quantidade = Model.ItensSolicitacao.Count(x => x == item);
+                        <li>@item.Alimento.GetDisplayName() - (@quantidade)</li>
                     }
                 </ul>
             </dd>
@@ -42,10 +42,10 @@
 
         <dt class="col-lg-4">Horários para agendamento</dt>
         <dd class="col-lg-8">
-            @if (Model.DatasAgendamento?.Any() == true)
+            @if (Model.AgendamentosSolicitacao?.Any() == true)
             {
                 <ul>
-                    @foreach (var agendamento in Model.DatasAgendamento)
+                    @foreach (var agendamento in Model.AgendamentosSolicitacao)
                     {
                         <li>@agendamento.DiaSemana - das @agendamento.HorarioInicio.ToString(@"hh\:mm") até @agendamento.HorarioFim.ToString(@"hh\:mm")</li>
                     }
