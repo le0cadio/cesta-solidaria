@@ -47,10 +47,10 @@
                 <td>@(item.IsCestaCompleta ? "Sim" : "Não")</td>
                 <td>@item.QtdeCestas</td>
                 <td>
-                    @if (!item.IsCestaCompleta && item.ItensSolicitados?.Any() == true)
+                    @if (!item.IsCestaCompleta && item.ItensSolicitacao?.Any() == true)
                     {
                         <ul>
-                            @foreach (var grupo in item.ItensSolicitados.GroupBy(a => a))
+                            @foreach (var grupo in item.ItensSolicitacao.GroupBy(a => a))
                             {
                                 var nomeExibicao = grupo.Key.GetType()
                                 .GetMember(grupo.Key.ToString())
@@ -69,10 +69,10 @@
                     }
                 </td>
                 <td>
-                    @if (item.DatasAgendamento?.Any() == true)
+                    @if (item.AgendamentosSolicitacao?.Any() == true)
                     {
                         <ul>
-                            @foreach (var agendamento in item.DatasAgendamento)
+                            @foreach (var agendamento in item.AgendamentosSolicitacao)
                             {
                                 <li>@agendamento.DiaSemana - @agendamento.HorarioInicio.ToString(@"hh\:mm") às @agendamento.HorarioFim.ToString(@"hh\:mm")</li>
                             }

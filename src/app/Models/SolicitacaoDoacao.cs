@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using app.Enums;
-using app.Models;
-
 
 namespace app.Models
 {
@@ -26,14 +24,15 @@ namespace app.Models
         [Display(Name = "Quantidade de cestas")]
         public int QtdeCestas { get; set; }
 
+        [NotMapped]
         [Display(Name = "Itens solicitados")]
-        public List<AlimentoNaoPerecivel> ItensSolicitados { get; set; } = new();
+        public List<ItemSolicitacao> ItensSolicitacao { get; set; } = new();
 
         [Display(Name = "Tipo de transporte")]
         public TipoTransporte TipoTransporte { get; set; }
 
         [Display(Name = "Datas para agendamento")]
-        public List<OpcaoAgendamentoSolicit> DatasAgendamento { get; set; } = new();
+        public List<OpcaoAgendamentoSolicit> AgendamentosSolicitacao { get; set; } = new();
 
         [Display(Name = "Data de conclusão")]
         public DateTime? DataConclusao { get; set; }

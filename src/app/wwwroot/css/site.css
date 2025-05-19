@@ -723,3 +723,52 @@ footer.footer-dark .footer-logo-dark {
 #wrapperSolicitacaoDisponivel .subtitle {
     color: var(--verde-app-lighter);
 }
+
+/* Estilo Tipo de Solicitação */
+.wrapper-tipo-solicitacao {
+    padding-bottom: 2rem;
+}
+
+    .wrapper-tipo-solicitacao .header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+.opcoes-solicitacao {
+    row-gap: 1rem;
+}
+
+.opcao-solicitacao {
+    font-size: 1.2em;
+    display: flex;
+    column-gap: 0.8rem;
+    height: 100%;
+    align-items: center;
+    border: 1px solid;
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+}
+
+    .opcao-solicitacao i {
+        font-size: 1.7em;
+    }
+
+.opcao-cesta {
+    border-color: var(--laranja-app);
+    color: var(--laranja-app);
+}
+
+.opcao-itens {
+    border-color: var(--verde-app);
+    color: var(--verde-app);
+}
+
+.opcao-cesta:hover {
+    background-color: var(--laranja-app);
+    color: white;
+}
+
+.opcao-itens:hover {
+    background-color: var(--verde-app);
+    color: white;
+}

@@ -10,7 +10,7 @@ namespace app.Models
         public int Id { get; set; }
 
         [Display(Name = "Dia da semana")]
-        public string DiaSemana { get; set; } 
+        public string DiaSemana { get; set; }
 
         [Display(Name = "Horário inicial")]
         public TimeSpan HorarioInicio { get; set; }
@@ -19,5 +19,8 @@ namespace app.Models
         public TimeSpan HorarioFim { get; set; }
 
         public int SolicitacaoDoacaoId { get; set; }
+
+        [NotMapped]
+        public string ClientId { get; set; } = Guid.NewGuid().ToString();
     }
 }

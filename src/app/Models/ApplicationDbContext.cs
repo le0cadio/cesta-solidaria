@@ -47,6 +47,8 @@ namespace app.Models
                 .WithMany(r => r.OpcoesAgendamento)
                 .HasForeignKey(d => d.IdOferta);
 
+            modelBuilder.Entity<ItemSolicitacao>().HasNoKey();
+
             base.OnModelCreating(modelBuilder);
         }
         public DbSet<app.Models.UsuarioDoadorPf> UsuarioDoadorPf { get; set; } = default!;

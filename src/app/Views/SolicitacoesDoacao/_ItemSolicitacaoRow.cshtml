@@ -1,0 +1,15 @@
+﻿@using app.Enums
+@using app.Extensions
+@model app.Models.ItemSolicitacao
+
+<tr data-clientid="@Model.ClientId">
+    <td>@Model.Alimento.GetDisplayName()</td>
+    <td>@Model.QtdeItem</td>
+    <td>
+        <button type="button" class="btn btn-danger btn-sm remover-item">Remover</button>
+        <input type="hidden" name="ItensSolicitacao[@Model.ClientId].Alimento" value="@((int)Model.Alimento)" />
+        <input type="hidden" name="ItensSolicitacao[@Model.ClientId].QtdeItem" value="@Model.QtdeItem" />
+        <input type="hidden" name="ItensSolicitacao[@Model.ClientId].ClientId" value="@Model.ClientId" />
+        <input type="hidden" name="ItensSolicitacao.Index" value="@Model.ClientId" />
+    </td>
+</tr>
