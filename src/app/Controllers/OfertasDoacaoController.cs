@@ -242,7 +242,8 @@ namespace app.Controllers
         	.Where(o => o.Status == Status.Pendente)
 			.Include(o => o.UsuarioDoador)
 			.Include(o => o.ItensOferta)
-			.ToList();
+            .Include(o => o.OpcoesAgendamento)
+            .ToList();
 			
 		return View(ofertasDisponiveis);
         }
