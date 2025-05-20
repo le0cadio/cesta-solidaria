@@ -49,6 +49,23 @@ namespace app.Migrations
                     b.ToTable("ItemOferta");
                 });
 
+            modelBuilder.Entity("app.Models.ItemSolicitacao", b =>
+                {
+                    b.Property<int>("Alimento")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ClientId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("MedidaItem")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QtdeItem")
+                        .HasColumnType("int");
+
+                    b.ToTable("ItemSolicitacao");
+                });
+
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
                 {
                     b.Property<int>("Id")
@@ -162,9 +179,6 @@ namespace app.Migrations
                     b.Property<bool>("IsCestaCompleta")
                         .HasColumnType("bit");
 
-                    b.Property<string>("ItensSolicitados")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("NomeOng")
                         .HasColumnType("nvarchar(max)");
 
@@ -177,6 +191,51 @@ namespace app.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("SolicitacaoDoacao");
+                });
+
+            modelBuilder.Entity("app.Models.Transacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataAgendada")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DataConclusao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdDoador")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdOferta")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdOng")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdSolicitacao")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TipoDoacao")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TipoTransporte")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdDoador");
+
+                    b.HasIndex("IdOferta");
+
+                    b.HasIndex("IdOng");
+
+                    b.HasIndex("IdSolicitacao");
+
+                    b.ToTable("Transacao");
                 });
 
             modelBuilder.Entity("app.Models.Usuario", b =>
@@ -348,10 +407,45 @@ namespace app.Migrations
             modelBuilder.Entity("app.Models.OpcaoAgendamentoSolicit", b =>
                 {
                     b.HasOne("app.Models.SolicitacaoDoacao", null)
-                        .WithMany("DatasAgendamento")
+                        .WithMany("AgendamentosSolicitacao")
                         .HasForeignKey("SolicitacaoDoacaoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("app.Models.Transacao", b =>
+                {
+                    b.HasOne("app.Models.Usuario", "Doador")
+                        .WithMany()
+                        .HasForeignKey("IdDoador")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("app.Models.OfertaDoacao", "Oferta")
+                        .WithMany()
+                        .HasForeignKey("IdOferta")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("app.Models.Usuario", "Ong")
+                        .WithMany()
+                        .HasForeignKey("IdOng")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("app.Models.SolicitacaoDoacao", "Solicitacao")
+                        .WithMany()
+                        .HasForeignKey("IdSolicitacao")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Doador");
+
+                    b.Navigation("Oferta");
+
+                    b.Navigation("Ong");
+
+                    b.Navigation("Solicitacao");
                 });
 
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
@@ -363,7 +457,7 @@ namespace app.Migrations
 
             modelBuilder.Entity("app.Models.SolicitacaoDoacao", b =>
                 {
-                    b.Navigation("DatasAgendamento");
+                    b.Navigation("AgendamentosSolicitacao");
                 });
 #pragma warning restore 612, 618
         }
