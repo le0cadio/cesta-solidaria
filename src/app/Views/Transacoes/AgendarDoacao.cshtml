@@ -1,0 +1,244 @@
+﻿@model app.ViewModels.AgendamentoViewModel
+@using app.Extensions
+@using app.Enums
+
+@{
+    ViewData["Title"] = "Agendar Doação";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="wrapper-agendamento col-lg-8 col-xl-7">
+        <h1 class="title text-center">
+                @(Model.TipoDoacao == TipoDoacao.Oferta ? 
+                            "Aceitar Oferta de Doação" : 
+                            "Aceitar Solicitação de Doação")
+        </h1>
+
+        <div class="container-agendamento">
+            @* Resumo da doação *@
+            <div class="d-flex justify-content-between" id="tituloResumo">
+                <h3>Resumo da doação</h3>
+                <button class="btn-expandir collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseResumo" aria-expanded="false">
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            </div>
+            <div class="collapse" id="collapseResumo">
+                <h5>
+                    @(Model.TipoDoacao == TipoDoacao.Oferta ?
+                            "Informações do doador" :
+                            "Informações da ONG")
+                </h5>
+                <dl class="row">
+                    <dt class="col-lg-4">Nome</dt>
+                    <dd class="col-lg-8">@Model.NomeUsuario</dd>
+
+                    <dt class="col-lg-4">Informações de contato</dt>
+                    <dd class="col-lg-8">
+                        <div>
+                            @string.Format("{0:(00\\) 00000\\-0000}", long.Parse(Model.TelefoneUsuario))
+                        </div>
+                        <div>
+                            @Model.EmailUsuario
+                        </div>
+                    </dd>
+                </dl>
+
+                <h5>Informações da doação</h5>
+                <dl class="row">
+                    <dt class="col-lg-4">Data do cadastro</dt>
+                    <dd class="col-lg-8">@Model.DataCadastro.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-lg-4">Tipo de doação</dt>
+                    <dd class="col-lg-8">
+                        @(Model.IsCestaCompleta ? 
+                        "Cesta básica completa" : 
+                        "Itens não perecíveis avulsos")
+                    </dd>
+
+                    @if (Model.IsCestaCompleta)
+                    {
+                        <dt class="col-lg-4">Quantidade de cestas</dt>
+                        <dd class="col-lg-8">@Model.QtdeCestas</dd>
+                    }
+
+                    @if (!Model.IsCestaCompleta && Model.ItensOferta?.Any() == true)
+                    {
+                        <dt class="col-lg-4">Itens oferecidos</dt>
+                        <dd class="col-lg-8">
+                            <ul>
+                                @foreach (var item in Model.ItensOferta)
+                                {
+                                    <li>@item.Alimento.GetDisplayName() - @item.QtdeItem @item.MedidaItem</li>
+                                }
+                            </ul>
+                        </dd>
+                    }
+
+                    @if (!Model.IsCestaCompleta && Model.ItensSolicitacao?.Any() == true)
+                    {
+                        <dt class="col-lg-4">Itens solicitados</dt>
+                        <dd class="col-lg-8">
+                            <ul>
+                                @foreach (var item in Model.ItensSolicitacao)
+                                {
+                                    <li>@item.Alimento.GetDisplayName() - @item.QtdeItem @item.MedidaItem</li>
+                                }
+                            </ul>
+                        </dd>
+                    }
+                </dl>
+
+                <h5>Informações da entrega</h5>
+                <dl class="row">
+                    <dt class="col-lg-4">Tipo de transporte</dt>
+                    <dd class="col-lg-8">
+                        @(Model.TipoTransporte == TipoTransporte.Entrega ?
+                            "Entrega - O doador irá entregar a doação no endereço informado por você " :
+                            "Retirada - Você irá buscar a doação no endereço informado por ele ")
+                    </dd>
+
+                    <dt class="col-lg-4">Endereço de entrega</dt>
+                    <dd class="col-lg-8">
+                        <div>
+			            @(Model.TipoTransporte == TipoTransporte.Entrega ?
+						            "Seu endereço: " :
+						            "Endereço do doador: ")
+                        </div>
+                        <ul>
+                            <li>Rua: @Model.EnderecoEntrega.Rua</li>
+                            <li>Numero: @Model.EnderecoEntrega.Numero</li>
+					            @if (Model.EnderecoEntrega.Complemento != null)
+					            {
+						            <li>Complemento: @Model.EnderecoEntrega.Complemento</li>
+					            }
+				            <li>Bairro: @Model.EnderecoEntrega.Bairro</li>
+				            <li>Cidade: @Model.EnderecoEntrega.Cidade</li>
+				            <li>Estado: @Model.EnderecoEntrega.Estado</li>
+                        </ul>
+                    </dd>
+
+                    <dt class="col-lg-4">Horários disponíveis</dt>
+                    <dd class="col-lg-8">
+                        @if (Model.AgendamentosOferta?.Any() == true)
+                        {
+                            <ul>
+                                @foreach (var horario in Model.AgendamentosOferta)
+                                {
+                                    <li>@horario.DiaDaSemana - das @horario.HorarioInicio.ToString(@"hh\:mm") até @horario.HorarioFinal.ToString(@"hh\:mm")</li>
+                                }
+                            </ul>
+                        }
+
+                        @if (Model.AgendamentosSolicitacao?.Any() == true)
+                        {
+                            <ul>
+                                @foreach (var horario in Model.AgendamentosSolicitacao)
+                                {
+                                    <li>@horario.DiaSemana - das @horario.HorarioInicio.ToString(@"hh\:mm") até @horario.HorarioFim.ToString(@"hh\:mm")</li>
+                                }
+                            </ul>
+                        }
+                    </dd>
+                </dl>
+            </div>
+
+            <hr />
+
+            @* Agendamento da doação *@
+		    <h3>Agendar doação</h3>
+            <h5>Escolha um dos horários disponíveis</h5>
+            <form asp-action="AgendarDoacao" id="formAgendamento">
+                <input type="hidden" asp-for="IdDoacao" value="@Model.IdDoacao" />
+                <input type="hidden" asp-for="DataAgendada" id="dataAgendada" />
+                <input type="hidden" asp-for="InicioHorarioAgendado" id="horarioInicio" />
+                <input type="hidden" asp-for="FimHorarioAgendado" id="horarioFim" />
+
+                @* Escolher uma opção para agendamento *@
+                @if (Model.TipoDoacao == TipoDoacao.Oferta)
+                {
+                    var opcoes = (List<OpcaoAgendamentoOferta>)Model.AgendamentosOferta;
+                    var dataAtual = DateTime.Now;
+
+                    @* Lista opções de agendamento da oferta *@
+                    @foreach (var opcao in opcoes)
+                    {
+                        var idOpcao = $"opcao{opcao.Id}";
+                        var idSegundaOpcao = $"segundaOpcao{opcao.Id}";
+
+                        @* Duas próximas datas no dia da semana especificado *@
+                        var proximaData = opcao.DiaDaSemana.GetProximaData();
+                        var segundaData = proximaData.AddDays(7);
+
+                        <div class="form-check">
+                            <label class="form-check-label" for="@idOpcao">
+                                <input type="radio"
+                                        name="opcaoAgendamento"
+                                        class="form-check-input"
+                                        id="@idOpcao"
+                                        value="@idOpcao"
+                                        data-dataAgendada="@proximaData"
+                                        data-horarioInicio="@opcao.HorarioInicio"
+                                        data-horarioFinal="@opcao.HorarioFinal" />
+                                <span>
+                                @proximaData.ToString("dd/MM/yyyy") (@opcao.DiaDaSemana.GetDisplayName()) - @opcao.HorarioInicio.ToString(@"hh\:mm") - @opcao.HorarioFinal.ToString(@"hh\:mm")
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <label class="form-check-label" for="@idSegundaOpcao">
+                                <input type="radio"
+                                        name="opcaoAgendamento"
+                                        class="form-check-input"
+                                        id="@idSegundaOpcao"
+                                        value="@idSegundaOpcao"
+                                        data-dataAgendada="@segundaData"
+                                        data-horarioInicio="@opcao.HorarioInicio"
+                                        data-horarioFinal="@opcao.HorarioFinal" />
+                                <span>
+                                    @segundaData.ToString("dd/MM/yyyy") (@opcao.DiaDaSemana.GetDisplayName()) - @opcao.HorarioInicio.ToString(@"hh\:mm") - @opcao.HorarioFinal.ToString(@"hh\:mm")
+                                </span>
+                            </label>
+                        </div>
+                    }
+                }
+
+                @* Finalização do agendamento *@
+                <div class="row grupo-btn">
+                    <div class="col-lg-6">
+                        <input type="submit" value="Concluir agendamento" class="btn btn-primary-app" />
+                    </div>
+                    <div class="col-lg-6">
+                        <a class="btn btn-secondary-app" asp-controller="OfertasDoacao" asp-action="ListarOfertasParaOngs">Cancelar</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function () {
+			// Preencher os campos de data e horários com os valores do radio button selecionado
+            $('input[name="opcaoAgendamento"]').change(function () {
+                var selectedInput = $(this)[0];
+                console.log(selectedInput);
+                var valDataAgendada = selectedInput.dataset.dataagendada;
+                var valHorarioInicio = selectedInput.dataset.horarioinicio;
+                var valHorarioFinal = selectedInput.dataset.horariofinal;
+
+                console.log(valDataAgendada, valHorarioInicio, valHorarioFinal);
+
+                $('#dataAgendada').val(valDataAgendada);
+                $('#horarioInicio').val(valHorarioInicio);
+                $('#horarioFim').val(valHorarioFinal);
+            });
+        });
+    </script>
+}

@@ -200,12 +200,7 @@ a {
     color: var(--marrom-app);
 }
 
-/* Estilo do rodapé 
-   Variações: 
-        .footer-small - rodapé mais estreito
-        .footer-dark - rodapé em tom escuro
-
-*/
+/* Estilo do rodapé */
 
 footer {
     width: 100%;
@@ -754,4 +749,47 @@ footer {
     color: var(--verde-app) !important;
 }
 
+/* Estilo Agendamento da Doação */
+.wrapper-agendamento {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2rem;
+}
 
+.container-agendamento {
+    padding: 3rem;
+    border-radius: 1.2rem;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+.wrapper-agendamento ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.btn-expandir {
+    background: transparent;
+    border: solid 1px var(--laranja-app);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: var(--laranja-app);
+    transition: ease-in-out 0.5s;
+}
+
+.btn-expandir:not(.collapsed) {
+    transform: rotate(180deg);
+    transition: ease-in-out 0.5s;
+}
+
+#formAgendamento input {
+    margin-left: 0;
+    margin-right: 0.5rem;
+}
+#formAgendamento .grupo-btn {
+    margin-top: 1.5rem;
+}
+
+#formAgendamento .btn {
+    width: 100%;
+}

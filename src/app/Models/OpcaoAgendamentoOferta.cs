@@ -26,5 +26,5 @@ namespace app.Models
 
         [NotMapped]
         public Guid ClientId { get; set; } = Guid.NewGuid();
-    }
+    };
 }

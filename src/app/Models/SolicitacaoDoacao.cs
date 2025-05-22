@@ -11,6 +11,10 @@ namespace app.Models
     {
         public int Id { get; set; }
 
+        public int? IdUsuarioOng { get; set; }
+        [ForeignKey("IdUsuarioOng")]
+        public Usuario UsuarioOng { get; set; }
+
         [Display(Name = "Nome da ONG")]
         public string NomeOng { get; set; }
 
