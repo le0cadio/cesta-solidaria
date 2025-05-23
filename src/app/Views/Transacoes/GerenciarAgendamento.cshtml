@@ -1,0 +1,103 @@
+﻿@model app.Models.Transacao
+@using app.Enums
+@using app.Extensions
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="wrapper-agendamento wrapper-resumo col-lg-8 col-xl-7">
+        <h1 class="page-title text-center">
+            Gerenciar agendamento de doação
+        </h1>
+        @if (TempData["Sucesso"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Sucesso"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <div class="container-agendamento row">
+            @* Resumo da doação *@
+            @if (Model.TipoDoacao == TipoDoacao.Oferta)
+            {
+                <div class="resumo col-12">
+                    <partial name="_ResumoOfertaPartial" model="Model.Oferta" />
+                </div>
+            }
+
+            <hr />
+
+            @* Horário Agendado*@
+            <div class="agendamento col-12">
+                <h3 class="subtitulo-agendamento">Horário agendado</h3>
+                <h5>@Model.DataAgendada.ToString("dd/MM/yyyy") - Entre @Model.InicioHorarioAgendado.ToString(@"hh\:mm") e @Model.FimHorarioAgendado.ToString(@"hh\:mm")</h5>
+            </div>
+        
+            @* Ações *@
+            <div class="grupo-btn col-12">
+                <hr />
+                @* <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary-app">Editar</a> *@
+                <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#modalReagendar">Reagendar</button>
+                <a asp-action="ListarAgendamentos" class="btn btn-secondary-app">Voltar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalReagendar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h3>Regendar doação</h3>
+                <h5>Escolha um dos horários disponíveis</h5>
+                <form asp-action="Reagendar" id="formAgendamento">
+                    <input type="hidden" asp-for="Id" />
+                    <partial name="_AgendamentoDoacaoPartial" model="Model" />
+
+                    @* Finalização do reagendamento *@
+                    <div class="row grupo-btn">
+                        <div class="col-lg-6">
+                            <input type="submit" value="Reagendar" class="btn btn-primary-app" />
+                        </div>
+                        <div class="col-lg-6">
+                            <a class="btn btn-secondary-app" asp-action="">Cancelar agendamento</a>
+                        </div>
+                    </div>
+                
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function () {
+            // Preencher os campos de data e horários com os valores do radio button selecionado
+            $('input[name="opcaoAgendamento"]').change(function () {
+                var selectedInput = $(this)[0];
+                console.log(selectedInput);
+                var valDataAgendada = selectedInput.dataset.dataagendada;
+                var valHorarioInicio = selectedInput.dataset.horarioinicio;
+                var valHorarioFinal = selectedInput.dataset.horariofinal;
+
+                console.log(valDataAgendada, valHorarioInicio, valHorarioFinal);
+
+                $('#dataAgendada').val(valDataAgendada);
+                $('#horarioInicio').val(valHorarioInicio);
+                $('#horarioFim').val(valHorarioFinal);
+            });
+        });
+    </script>
+}

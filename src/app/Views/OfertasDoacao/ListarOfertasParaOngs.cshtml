@@ -6,6 +6,14 @@
     Ofertas de doação disponíveis para sua ONG
 </h1>
 
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Sucesso"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
 @if (Model != null && Model.Any())
 {
     <div class="row cards-solicitacoes">
@@ -55,7 +63,7 @@
                                 @oferta.UsuarioDoador?.Cidade, @oferta.UsuarioDoador?.Estado
                             </li>
                         </ul>
-                        <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#detalhes-oferta-@oferta.Id">Ver detalhes</button>
+                            <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#detalhes-oferta-@oferta.Id">Ver detalhes</button>
                     </div>
                 </div>
             </div>
