@@ -37,12 +37,6 @@ a {
     border-radius: 1rem;
 }
 
-/* Estilo Título da Página */
-.page-title {
-    margin-bottom: 3rem;
-    text-align: center;
-}
-
 /* Estilo dos botões */
 .btn {
     border-radius: 0.5rem;
@@ -276,6 +270,60 @@ footer {
 .redes-sociais .btn-icon:hover {
     color: var(--verde-app);
     background-color: var(--off-white-app);
+}
+
+/* Estilo Painel Inicial */
+.container-acoes {
+    row-gap: 2rem;
+
+}
+
+.card-acao {
+    display:flex;
+    flex-direction: column;
+    padding: 2rem 1.2rem;
+    border: 1px solid var(--laranja-app);
+    border-radius: 10px;
+    background: transparent;
+    text-align: center;
+    row-gap: 0.8rem;
+    height: 100%;
+}
+
+.titulo-acao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 0.8rem;
+    color: var(--verde-app);
+}
+
+.titulo-acao .icon-container {
+    border: 1px solid var(--laranja-app);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%
+}
+
+.titulo-acao i {
+    font-size: 1.6em;
+    color: var(--laranja-app);
+}
+
+.card-acao:hover .icon-container {
+    background-color: var(--laranja-app);
+}
+
+.card-acao:hover i {
+    color: white;
+}
+
+.descricao-acao {
+    font-size: 1.1em;
+    color: black;
 }
 
 /* Estilos Usuarios */
@@ -650,7 +698,7 @@ footer {
 }
 
 .card-solicitacao .card-title {
-    color: var(--marrom-app);
+    color: var(--laranja-app);
 }
 
 .card-solicitacao .card-subtitle {
@@ -668,6 +716,7 @@ footer {
 }
 
 .card-solicitacao .btn {
+    margin-top: 1rem;
     width: 100%;
 }
 
@@ -757,6 +806,9 @@ footer {
 }
 
 .container-agendamento {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.5rem;
     padding: 3rem;
     border-radius: 1.2rem;
     box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
@@ -787,9 +839,23 @@ footer {
     margin-right: 0.5rem;
 }
 #formAgendamento .grupo-btn {
-    margin-top: 1.5rem;
+    margin-top: 3rem;
 }
 
 #formAgendamento .btn {
     width: 100%;
+}
+
+.wrapper-resumo .grupo-btn {
+    text-align: end;
+    margin-top: 1rem;
+}
+
+.wrapper-resumo .btn {
+    font-size: 1.1em;
+    padding: 0.3rem 2rem;
+}
+
+.subtitulo-agendamento {
+    margin-bottom: 1rem;
 }

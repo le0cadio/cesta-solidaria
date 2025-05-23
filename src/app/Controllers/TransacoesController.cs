@@ -21,6 +21,18 @@ namespace app.Controllers
             _context = context;
         }
 
+        public async Task<IActionResult> ListarAgendamentos()
+        {
+            //Adicionar autorização de acordo com o usuário de forma que ele possa ver apenas os agendamentos que o envolve 
+
+            var applicationDbContext = _context.Transacoes
+                .Include(t => t.Doador)
+                .Include(t => t.Oferta)
+                .Include(t => t.Ong)
+                .Include(t => t.Solicitacao);
+            return View(await applicationDbContext.ToListAsync());
+        }
+
         public async Task<IActionResult> AgendarDoacao(int? idDoacao)
         {
             if (idDoacao == null)
@@ -31,72 +43,38 @@ namespace app.Controllers
             var idUsuario = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var usuarioLogado = await _context.Usuarios.FindAsync(idUsuario);
 
-            //VERIFICA SE USUÁRIO É DOADOR OU ONG
-
-            //Se for ONG, a doação deve ser do tipo oferta
             if (usuarioLogado.Perfil == PerfilDeUsuario.ONG)
             {
                 var oferta = await _context.OfertasDoacao
+                    .Include(o => o.UsuarioDoador)
                     .Include(o => o.ItensOferta)
                     .Include(o => o.OpcoesAgendamento)
                     .FirstOrDefaultAsync(o => o.Id == idDoacao);
 
-                var usuarioDoador = await _context.Usuarios
-                    .FirstOrDefaultAsync(u => u.Id == oferta.IdUsuarioDoador);
-
-                //Criando novo objeto do ViewModel
-                var agendamentoOfertaVM = new AgendamentoViewModel
+                if (oferta == null)
                 {
-                    //Dados do usuário
-                    NomeUsuario = usuarioDoador.Nome,
-                    TelefoneUsuario = usuarioDoador.Telefone,
-                    EmailUsuario = usuarioDoador.Email,
+                    return NotFound();
+                }
 
-                    //Dados da doação
+                var transacao = new Transacao
+                {
                     TipoDoacao = TipoDoacao.Oferta,
-                    IdDoacao = oferta.Id,
-                    DataCadastro = oferta.DataCadastro,
-                    IsCestaCompleta = oferta.IsCestaCompleta,
-                    QtdeCestas = oferta.QtdeCestas,
-                    ItensOferta = oferta.ItensOferta,
-
-                    //Dados do agendamento
-                    AgendamentosOferta = oferta.OpcoesAgendamento.ToList(),
-
-                    //Dados do transporte
-                    TipoTransporte = oferta.TipoTransporte,
+                    IdDoador = oferta.IdUsuarioDoador,
+                    IdOng = idUsuario,
+                    IdOferta = oferta.Id,
+                    Oferta = oferta,
+                    TipoTransporte = oferta.TipoTransporte 
                 };
 
-                //Se tipo de transporte for retirada, o endereço será do doador
-                if (oferta.TipoTransporte == TipoTransporte.Retirada)
-                {
-                    agendamentoOfertaVM.EnderecoEntrega = new EnderecoViewModel
-                        (usuarioDoador.Rua,
-                        usuarioDoador.Numero,
-                        usuarioDoador.Complemento,
-                        usuarioDoador.Bairro,
-                        usuarioDoador.Cidade,
-                        usuarioDoador.Estado);
-                }
-                //Se tipo de transporte for entrega, o endereço será do usuário logado (ONG)
-                else
-                {
-                    agendamentoOfertaVM.EnderecoEntrega = new EnderecoViewModel
-                        (usuarioLogado.Rua,
-                        usuarioLogado.Numero,
-                        usuarioLogado.Complemento,
-                        usuarioLogado.Bairro,
-                        usuarioLogado.Cidade,
-                        usuarioLogado.Estado);
-                }
-
-                return View(agendamentoOfertaVM);
+                ViewBag.EnderecoDoador = $"{oferta.UsuarioDoador.Rua}, nº {oferta.UsuarioDoador.Numero}, {oferta.UsuarioDoador.Complemento} {oferta.UsuarioDoador.Bairro}, {oferta.UsuarioDoador.Cidade}/{oferta.UsuarioDoador.Estado}";
+                ViewBag.EnderecoOng = $"{usuarioLogado.Rua}, nº {usuarioLogado.Numero}, {usuarioLogado.Bairro}, {usuarioLogado.Cidade}/{usuarioLogado.Estado}";
+                return View(transacao);
             }
 
-            //Se for doador, a doação deve ser do tipo solicitação
             else
             {
                 var solicitacao = await _context.SolicitacoesDoacao
+                    .Include(s => s.UsuarioOng)
                     .Include(s => s.ItensSolicitacao)
                     .Include(s => s.AgendamentosSolicitacao)
                     .FirstOrDefaultAsync(s => s.Id == idDoacao);
@@ -106,252 +84,113 @@ namespace app.Controllers
                     return NotFound();
                 }
 
-                var usuarioOng = await _context.Usuarios
-                    .FirstOrDefaultAsync(u => u.Id == solicitacao.IdUsuarioOng);
-
-                //Criando novo objeto do ViewModel
-                var agendamentoSolicitacaoVM = new AgendamentoViewModel
+                var transacao = new Transacao
                 {
-                    //Dados do usuário
-                    NomeUsuario = usuarioOng.Nome,
-                    TelefoneUsuario = usuarioOng.Telefone,
-                    EmailUsuario = usuarioOng.Email,
-
-                    //Dados da doação
                     TipoDoacao = TipoDoacao.Solicitacao,
-                    IdDoacao = solicitacao.Id,
-                    DataCadastro = solicitacao.DataSolicitacao,
-                    IsCestaCompleta = solicitacao.IsCestaCompleta,
-                    QtdeCestas = solicitacao.QtdeCestas,
-                    ItensSolicitacao = solicitacao.ItensSolicitacao,
-
-                    //Dados do agendamento
-                    AgendamentosSolicitacao = solicitacao.AgendamentosSolicitacao,
-
-                    //Dados do transporte
-                    TipoTransporte = solicitacao.TipoTransporte,
+                    IdDoador = idUsuario,
+                    IdOng = (int)solicitacao.IdUsuarioOng,
+                    IdSolicitacao = solicitacao.Id,
+                    Solicitacao = solicitacao,
+                    TipoTransporte = solicitacao.TipoTransporte
                 };
 
-                //Se tipo de transporte for retirada, o endereço será da ONG
-                if (solicitacao.TipoTransporte == TipoTransporte.Retirada)
-                {
-                    agendamentoSolicitacaoVM.EnderecoEntrega = new EnderecoViewModel
-                        (usuarioOng.Rua,
-                        usuarioOng.Numero,
-                        usuarioOng.Complemento,
-                        usuarioOng.Bairro,
-                        usuarioOng.Cidade,
-                        usuarioOng.Estado);
-                }
-                //Se tipo de transporte for entrega, o endereço será do usuário logado (doador)
-                else
-                {
-                    agendamentoSolicitacaoVM.EnderecoEntrega = new EnderecoViewModel
-                        (usuarioLogado.Rua,
-                        usuarioLogado.Numero,
-                        usuarioLogado.Complemento,
-                        usuarioLogado.Bairro,
-                        usuarioLogado.Cidade,
-                        usuarioLogado.Estado);
-                }
-
-                return View(agendamentoSolicitacaoVM);
+                ViewBag.EnderecoOng = $"{solicitacao.UsuarioOng.Rua}, nº {solicitacao.UsuarioOng.Numero}, {solicitacao.UsuarioOng.Complemento} {solicitacao.UsuarioOng.Bairro}, {solicitacao.UsuarioOng.Cidade}/{solicitacao.UsuarioOng.Estado}";
+                ViewBag.EnderecoDoador = $"{usuarioLogado.Rua}, nº {usuarioLogado.Numero}, {usuarioLogado.Bairro}, {usuarioLogado.Cidade}/{usuarioLogado.Estado}";
+                return View(transacao);
             }
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AgendarDoacao(AgendamentoViewModel viewModel)
+        public async Task<IActionResult> AgendarDoacao(Transacao transacao)
         {
-            var idUsuario = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var usuarioLogado = await _context.Usuarios.FindAsync(idUsuario);
-
             if (ModelState.IsValid)
             {
-                if (usuarioLogado.Perfil == PerfilDeUsuario.ONG)
+                _context.Add(transacao);
+                
+                if (transacao.TipoDoacao == TipoDoacao.Oferta)
                 {
-                    var oferta = await _context.OfertasDoacao.FindAsync(viewModel.IdDoacao);
-                    var transacao = new Transacao
-                    {
-                        IdDoador = oferta.IdUsuarioDoador,
-                        IdOng = idUsuario,
-                        IdOferta = viewModel.IdDoacao,
-                        IdSolicitacao = null,
-                        TipoDoacao = viewModel.TipoDoacao,
-                        TipoTransporte = viewModel.TipoTransporte,
-                        DataAgendada = viewModel.DataAgendada,
-                        InicioHorarioAgendado = viewModel.InicioHorarioAgendado,
-                        FimHorarioAgendado = viewModel.FimHorarioAgendado
-                    };
-
-                    _context.Add(transacao);
+                    var oferta = await _context.OfertasDoacao.FindAsync(transacao.IdOferta);
                     oferta.Status = Status.Confirmada;
                     _context.Update(oferta);
-                    await _context.SaveChangesAsync();
-
-                    TempData["Sucesso"] = "Doação agendada com sucesso!";
-                    return RedirectToAction("ListarOfertasParaOngs", "OfertasDoacao");
                 }
 
-                else if (usuarioLogado.Perfil == PerfilDeUsuario.Doador)
+                else if (transacao.TipoDoacao == TipoDoacao.Solicitacao)
                 {
-                    var solicitacao = await _context.SolicitacoesDoacao.FindAsync(viewModel.IdDoacao);
-                    var transacao = new Transacao
-                    {
-                        IdDoador = idUsuario,
-                        IdOng = (int)solicitacao.IdUsuarioOng,
-                        IdOferta = null,
-                        IdSolicitacao = viewModel.IdDoacao,
-                        TipoDoacao = viewModel.TipoDoacao,
-                        TipoTransporte = viewModel.TipoTransporte,
-                        DataAgendada = viewModel.DataAgendada,
-                        InicioHorarioAgendado = viewModel.InicioHorarioAgendado,
-                        FimHorarioAgendado = viewModel.FimHorarioAgendado
-                    };
-
-                    _context.Add(transacao);
+                    var solicitacao = await _context.SolicitacoesDoacao.FindAsync(transacao.IdSolicitacao);
                     //solicitacao.Status = Status.Confirmada;
-                    //_context.Update(solicitacao);
-                    await _context.SaveChangesAsync();
-                    return RedirectToAction("ListarSolicitacoesParaDoadores", "SolicitacoesDoacao");
+                    _context.Update(solicitacao);
                 }
+
+                await _context.SaveChangesAsync();
+
+                TempData["Sucesso"] = "Doação agendada com sucesso!";
+                return RedirectToAction(nameof(Index));
             }
 
-            return View(viewModel);
+            ViewBag.EnderecoOng = $"{transacao.Ong.Rua}, nº {transacao.Ong.Numero}, {transacao.Ong.Complemento} {transacao.Ong.Bairro}, {transacao.Ong.Cidade}/{transacao.Ong.Estado}";
+            ViewBag.EnderecoDoador = $"{transacao.Doador.Rua}, nº {transacao.Doador.Numero}, {transacao.Doador.Complemento} {transacao.Doador.Bairro}, {transacao.Doador.Cidade}/{transacao.Doador.Estado}";
+            return View(transacao);
+        }
+
+        public async Task<IActionResult> GerenciarAgendamento(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var transacao = await _context.Transacoes
+                .Include(t => t.Doador)
+                .Include(t => t.Oferta)
+                .Include(t => t.Oferta.ItensOferta)
+                .Include(t => t.Oferta.OpcoesAgendamento)
+                .Include(t => t.Ong)
+                .Include(t => t.Solicitacao)
+                .FirstOrDefaultAsync(m => m.Id == id);
+            
+            if (transacao == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.EnderecoOng = $"{transacao.Ong.Rua}, nº {transacao.Ong.Numero}, {transacao.Ong.Complemento} {transacao.Ong.Bairro}, {transacao.Ong.Cidade}/{transacao.Ong.Estado}";
+            ViewBag.EnderecoDoador = $"{transacao.Doador.Rua}, nº {transacao.Doador.Numero}, {transacao.Doador.Complemento} {transacao.Doador.Bairro}, {transacao.Doador.Cidade}/{transacao.Doador.Estado}";
+            return View(transacao);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Reagendar(Transacao transacao)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _context.Update(transacao);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!TransacaoExists(transacao.Id))
+                    {
+                        return NotFound();
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+
+                TempData["Sucesso"] = "Doação reagendada com sucesso!";
+                return RedirectToAction("Details", new { id = transacao.Id });
+            }
+            
+            return View(transacao);
         }
 
 
-        // GET: Transacoes
-        //public async Task<IActionResult> Index()
-        //{
-        //    var applicationDbContext = _context.Transacoes
-        //        .Include(t => t.Doador)
-        //        .Include(t => t.Oferta)
-        //        .Include(t => t.Ong)
-        //        .Include(t => t.Solicitacao);
-        //    return View(await applicationDbContext.ToListAsync());
-        //}
-
-        // GET: Transacoes/Details/5
-        //public async Task<IActionResult> Details(int? id)
-        //{
-        //    if (id == null)
-        //    {
-        //        return NotFound();
-        //    }
-
-        //    var transacao = await _context.Transacoes
-        //        .Include(t => t.Doador)
-        //        .Include(t => t.Oferta)
-        //        .Include(t => t.Ong)
-        //        .Include(t => t.Solicitacao)
-        //        .FirstOrDefaultAsync(m => m.Id == id);
-        //    if (transacao == null)
-        //    {
-        //        return NotFound();
-        //    }
-
-        //    return View(transacao);
-        //}
-
-        //// GET: Transacoes/Edit/5
-        //public async Task<IActionResult> Edit(int? id)
-        //{
-        //    if (id == null)
-        //    {
-        //        return NotFound();
-        //    }
-
-        //    var transacao = await _context.Transacoes.FindAsync(id);
-        //    if (transacao == null)
-        //    {
-        //        return NotFound();
-        //    }
-        //    ViewData["IdDoador"] = new SelectList(_context.Usuarios, "Id", "Bairro", transacao.IdDoador);
-        //    ViewData["IdOferta"] = new SelectList(_context.OfertasDoacao, "Id", "Id", transacao.IdOferta);
-        //    ViewData["IdOng"] = new SelectList(_context.Usuarios, "Id", "Bairro", transacao.IdOng);
-        //    ViewData["IdSolicitacao"] = new SelectList(_context.SolicitacoesDoacao, "Id", "Id", transacao.IdSolicitacao);
-        //    return View(transacao);
-        //}
-
-        //// POST: Transacoes/Edit/5
-        //// To protect from overposting attacks, enable the specific properties you want to bind to.
-        //// For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Edit(int id, [Bind("Id,IdDoador,IdOng,IdOferta,IdSolicitacao,TipoDoacao,TipoTransporte,DataAgendada,DataConclusao")] Transacao transacao)
-        //{
-        //    if (id != transacao.Id)
-        //    {
-        //        return NotFound();
-        //    }
-
-        //    if (ModelState.IsValid)
-        //    {
-        //        try
-        //        {
-        //            _context.Update(transacao);
-        //            await _context.SaveChangesAsync();
-        //        }
-        //        catch (DbUpdateConcurrencyException)
-        //        {
-        //            if (!TransacaoExists(transacao.Id))
-        //            {
-        //                return NotFound();
-        //            }
-        //            else
-        //            {
-        //                throw;
-        //            }
-        //        }
-        //        return RedirectToAction(nameof(Index));
-        //    }
-        //    ViewData["IdDoador"] = new SelectList(_context.Usuarios, "Id", "Bairro", transacao.IdDoador);
-        //    ViewData["IdOferta"] = new SelectList(_context.OfertasDoacao, "Id", "Id", transacao.IdOferta);
-        //    ViewData["IdOng"] = new SelectList(_context.Usuarios, "Id", "Bairro", transacao.IdOng);
-        //    ViewData["IdSolicitacao"] = new SelectList(_context.SolicitacoesDoacao, "Id", "Id", transacao.IdSolicitacao);
-        //    return View(transacao);
-        //}
-
-        //// GET: Transacoes/Delete/5
-        //public async Task<IActionResult> Delete(int? id)
-        //{
-        //    if (id == null)
-        //    {
-        //        return NotFound();
-        //    }
-
-        //    var transacao = await _context.Transacoes
-        //        .Include(t => t.Doador)
-        //        .Include(t => t.Oferta)
-        //        .Include(t => t.Ong)
-        //        .Include(t => t.Solicitacao)
-        //        .FirstOrDefaultAsync(m => m.Id == id);
-        //    if (transacao == null)
-        //    {
-        //        return NotFound();
-        //    }
-
-        //    return View(transacao);
-        //}
-
-        //// POST: Transacoes/Delete/5
-        //[HttpPost, ActionName("Delete")]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> DeleteConfirmed(int id)
-        //{
-        //    var transacao = await _context.Transacoes.FindAsync(id);
-        //    if (transacao != null)
-        //    {
-        //        _context.Transacoes.Remove(transacao);
-        //    }
-
-        //    await _context.SaveChangesAsync();
-        //    return RedirectToAction(nameof(Index));
-        //}
-
-
-
+        //Adicionar Action para Cancelar um agendamento já realizado, sem excluí-lo do DB
 
         private bool TransacaoExists(int id)
         {
