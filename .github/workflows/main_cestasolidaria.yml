@@ -36,7 +36,13 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.x'
-
+      
+      - name: Verify project structure
+        run: |
+          ls -la
+          ls -la src/
+          ls -la src/app/
+          
       - name: Build with dotnet
         working-directory: ./src/app
         run: dotnet build src/app/app.csproj --configuration Release
