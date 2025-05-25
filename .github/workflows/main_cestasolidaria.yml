@@ -15,6 +15,9 @@ jobs:
       contents: read
 
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Azure CLI Login
         uses: azure/login@v2
         with:
@@ -35,9 +38,11 @@ jobs:
           dotnet-version: '8.x'
 
       - name: Build with dotnet
+        working-directory: ./src/app
         run: dotnet build src/app/app.csproj --configuration Release
 
       - name: dotnet publish
+        working-directory: ./src/app
         run: dotnet publish src/app/app.csproj -c Release -o publish
 
       - name: Login to Azure
@@ -52,4 +57,4 @@ jobs:
         with:
           app-name: 'cestasolidaria'
           slot-name: 'Production'
-          package: ./publish
+          package: ${{ github.workspace }}/publish
