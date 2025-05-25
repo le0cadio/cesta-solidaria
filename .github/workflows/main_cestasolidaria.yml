@@ -36,20 +36,12 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.x'
-      
-      - name: Verify project structure
-        run: |
-          ls -la
-          ls -la src/
-          ls -la src/app/
           
       - name: Build with dotnet
-        working-directory: ./src/app
-        run: dotnet build src/app/app.csproj --configuration Release
+        run: dotnet build ./src/app/app.csproj --configuration Release
 
       - name: dotnet publish
-        working-directory: ./src/app
-        run: dotnet publish src/app/app.csproj -c Release -o publish
+        run: dotnet publish ./src/app/app.csproj -c Release -o ${{ github.workspace }}/publish
 
       - name: Login to Azure
         uses: azure/login@v2
