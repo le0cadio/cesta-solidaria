@@ -2,7 +2,7 @@
 @using app.Extensions
 @using app.Enums
 
-<div id="wrapperSolicitacaoDisponivel">
+<div class="wrapper-doacao-disponivel">
     <div class="header border-bottom">
         <h2 class="title">
             Detalhes da Solicitação de Doação
@@ -60,7 +60,7 @@
 
     <div class="row grupo-btn">
         <div class="col-lg-6">
-            <button type="button" class="btn btn-primary-app">Aceitar essa solicitação e agendar</button>
+            <a class="btn btn-primary-app" asp-controller="Transacoes" asp-action="AgendarDoacao" asp-route-idDoacao="@Model.Id">Aceitar essa doação e agendar</a>
         </div>
         <div class="col-lg-6">
             <button type="button" class="btn btn-secondary-app" data-bs-dismiss="modal">Ver mais solicitações disponíveis</button>

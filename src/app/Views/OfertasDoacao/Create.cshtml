@@ -7,22 +7,22 @@
 }
 
 <div class="row justify-content-center">
-    <div class="wrapper-oferta col-lg-8 col-xl-7">
-        <div class="header-oferta">
-            <h1 class="titulo-oferta">
+    <div class="wrapper-doacao wrapper-oferta col-lg-8 col-xl-7">
+        <div class="header-doacao header-oferta">
+            <h1 class="page-title titulo-oferta">
                 @(Model.IsCestaCompleta ? 
                         "Oferecer Cestas Básicas de Alimentos" : 
                         "Oferecer Itens Não Perecíveis")
             </h1>
-            <h5 class="descricao-oferta">
+            <h5 class="description descricao-oferta">
                 @(Model.IsCestaCompleta ? 
                         "Doe uma cesta básica de alimentos completa, com itens pré-definidos" :
                         "Selecione quais alimentos não perecíveis você gostaria de doar")
             </h5>
         </div>
 
-        <div class="container-form-oferta align-items-center">
-            <form asp-action="Create" class="form-oferta" id="formCreateOferta">
+        <div class="container-form container-form-doacao container-form-oferta align-items-center">
+            <form asp-action="Create" class="form-doacao form-oferta" id="formCreateOferta">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                 @* Adicionar informações dos itens a doar *@
@@ -32,7 +32,7 @@
                     //Exibe opções de oferta de cestas
                     <section id="sectionItensCesta">
                         <div class="row">
-                            <h4 class="titulo-section-oferta col-12">Itens da doação</h4>
+                            <h4 class="section-title titulo-section-doacao titulo-section-oferta col-12">Itens da doação</h4>
                             <div class="col-md-6 d-flex flex-column gap-3">
                                 <img src="https://placehold.co/300/EDF2F7/EDF2F7" alt="Imagem placeholder" class="img-placeholder-cesta">
                                 <div class="form-group row input-qtde-cestas">
@@ -115,7 +115,7 @@
                     <input type="hidden" asp-for="IsCestaCompleta" value="false" />
 					//Exibe opções de oferta de itens avulsos
                     <section id="sectionItensAvulsos">
-                        <h4 class="titulo-section-oferta col-12">
+                        <h4 class="section-title titulo-section-doacao titulo-section-oferta col-12">
                             Itens da doação
                         </h4>
                         <div class="row">
@@ -189,11 +189,11 @@
 
                 @* Adicionar informações da entrega *@
                 <section id="sectionInfoEntrega">
-                    <h4 class="titulo-section-oferta col-12">Informações para entrega da doação</h4>
+                    <h4 class="titulo-section-doacao titulo-section-oferta col-12">Informações para entrega da doação</h4>
 
                     @* Selecionar tipo de entrega *@
                     <div class="row">
-                        <h5 class="col-12 subtitulo-section-oferta">
+                        <h5 class="col-12 subtitulo-section-doacao subtitulo-section-oferta">
                             Selecione a opção de entrega desejada
                         </h5>
                         <div class="col-md-6">
@@ -235,7 +235,7 @@
 
                     @* Adicionar opções agendamento da entrega *@
                     <div class="row">
-                        <h5 class="subtitulo-section-oferta col-12">
+                        <h5 class="subtitulo-section-doacao subtitulo-section-oferta col-12">
                             Adicione opções para agendamento
                         </h5>
                         <div class="col-12 add-opcao-agendamento">
@@ -273,7 +273,7 @@
 
                     @* Opções de agendamento selecionadas *@
                     <div class="row">
-                        <h5 class="subtitulo-section-oferta col-12">
+                        <h5 class="subtitulo-section-doacao subtitulo-section-oferta col-12">
                             Opções de agendamento
                         </h5>
                         <table class="table col-12">
@@ -304,12 +304,12 @@
 
                 @* Cadastrar oferta *@
                 <div class="form-group">
-                    <input type="submit" value="Cadastrar oferta" class="btn btn-primary-app btn-cadastrar-oferta" id="btnCadastrarOferta" />
+                    <input type="submit" value="Cadastrar oferta" class="btn btn-primary-app btn-cadastrar-doacao btn-cadastrar-oferta" id="btnCadastrarOferta" />
                 </div>
             </form>
             
             @* Cancelar *@
-            <div class="opcao-cancelar-oferta">
+            <div class="opcao-cancelar opcao-cancelar-oferta">
                 <a asp-controller="Home" asp-action="PaginaInicial" class="link-app">Cancelar</a>
             </div>
         </div>

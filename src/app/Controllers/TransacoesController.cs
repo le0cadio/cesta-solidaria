@@ -23,14 +23,17 @@ namespace app.Controllers
 
         public async Task<IActionResult> ListarAgendamentos()
         {
-            //Adicionar autorização de acordo com o usuário de forma que ele possa ver apenas os agendamentos que o envolve 
+            var idUsuario = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
 
-            var applicationDbContext = _context.Transacoes
+            var transacoes = await _context.Transacoes
+                .Where(t => t.IdDoador == idUsuario || t.IdOng == idUsuario) //Exibe apenas transações em que o usuário participa
                 .Include(t => t.Doador)
                 .Include(t => t.Oferta)
                 .Include(t => t.Ong)
-                .Include(t => t.Solicitacao);
-            return View(await applicationDbContext.ToListAsync());
+                .Include(t => t.Solicitacao)
+                .ToListAsync();
+
+            return View(transacoes);
         }
 
         public async Task<IActionResult> AgendarDoacao(int? idDoacao)
@@ -75,7 +78,6 @@ namespace app.Controllers
             {
                 var solicitacao = await _context.SolicitacoesDoacao
                     .Include(s => s.UsuarioOng)
-                    .Include(s => s.ItensSolicitacao)
                     .Include(s => s.AgendamentosSolicitacao)
                     .FirstOrDefaultAsync(s => s.Id == idDoacao);
 
@@ -105,9 +107,7 @@ namespace app.Controllers
         public async Task<IActionResult> AgendarDoacao(Transacao transacao)
         {
             if (ModelState.IsValid)
-            {
-                _context.Add(transacao);
-                
+            {                
                 if (transacao.TipoDoacao == TipoDoacao.Oferta)
                 {
                     var oferta = await _context.OfertasDoacao.FindAsync(transacao.IdOferta);
@@ -122,10 +122,11 @@ namespace app.Controllers
                     _context.Update(solicitacao);
                 }
 
+                _context.Add(transacao);
                 await _context.SaveChangesAsync();
 
                 TempData["Sucesso"] = "Doação agendada com sucesso!";
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(ListarAgendamentos));
             }
 
             ViewBag.EnderecoOng = $"{transacao.Ong.Rua}, nº {transacao.Ong.Numero}, {transacao.Ong.Complemento} {transacao.Ong.Bairro}, {transacao.Ong.Cidade}/{transacao.Ong.Estado}";
@@ -183,14 +184,86 @@ namespace app.Controllers
                 }
 
                 TempData["Sucesso"] = "Doação reagendada com sucesso!";
-                return RedirectToAction("Details", new { id = transacao.Id });
+                return RedirectToAction("GerenciarAgendamento", new { id = transacao.Id });
             }
             
             return View(transacao);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CancelarAgendamento(int id, string justificativaCancelamento)
+        {
+            var transacao = await _context.Transacoes.FindAsync(id);
+            if (transacao == null)
+            {
+                return NotFound();
+            }
 
-        //Adicionar Action para Cancelar um agendamento já realizado, sem excluí-lo do DB
+            var idUsuario = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var usuarioLogado = await _context.Usuarios.FindAsync(idUsuario);
+
+            var registroJustificativa = $"{usuarioLogado.Nome}: {justificativaCancelamento}";
+
+            transacao.Status = Status.Cancelada;
+            transacao.JustificativaCancelamento = registroJustificativa;
+
+            if (transacao.TipoDoacao == TipoDoacao.Oferta)
+            {
+                var oferta = await _context.OfertasDoacao.FindAsync(transacao.IdOferta);
+                oferta.Status = Status.Pendente;
+                _context.Update(oferta);
+            }
+
+            else if (transacao.TipoDoacao == TipoDoacao.Solicitacao)
+            {
+                var solicitacao = await _context.SolicitacoesDoacao.FindAsync(transacao.IdSolicitacao);
+                //solicitacao.Status = Status.Pendente;
+                _context.Update(solicitacao);
+            }
+
+            _context.Update(transacao);
+            await _context.SaveChangesAsync();
+
+            TempData["Sucesso"] = "Agendamento cancelado com sucesso!";
+            return RedirectToAction(nameof(ListarAgendamentos));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConcluirDoacao(int id, DateTime dataConclusao)
+        {
+            var transacao = await _context.Transacoes.FindAsync(id);
+            if (transacao == null)
+            {
+                return NotFound();
+            }
+
+            transacao.Status = Status.Concluida;
+            transacao.DataConclusao = dataConclusao;
+
+            if (transacao.TipoDoacao == TipoDoacao.Oferta)
+            {
+                var oferta = await _context.OfertasDoacao.FindAsync(transacao.IdOferta);
+                oferta.Status = Status.Concluida;
+                oferta.DataConclusao = dataConclusao;
+                _context.Update(oferta);
+            }
+
+            else if (transacao.TipoDoacao == TipoDoacao.Solicitacao)
+            {
+                var solicitacao = await _context.SolicitacoesDoacao.FindAsync(transacao.IdSolicitacao);
+                //solicitacao.Status = Status.Concluida;
+                solicitacao.DataConclusao = dataConclusao;
+                _context.Update(solicitacao);
+            }
+
+            _context.Update(transacao);
+            await _context.SaveChangesAsync();
+
+            TempData["Sucesso"] = "Doação concluída com sucesso!";
+            return RedirectToAction(nameof(ListarAgendamentos));
+        }
 
         private bool TransacaoExists(int id)
         {

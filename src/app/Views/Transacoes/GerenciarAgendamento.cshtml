@@ -31,25 +31,65 @@
 
             <hr />
 
-            @* Horário Agendado*@
-            <div class="agendamento col-12">
-                <h3 class="subtitulo-agendamento">Horário agendado</h3>
-                <h5>@Model.DataAgendada.ToString("dd/MM/yyyy") - Entre @Model.InicioHorarioAgendado.ToString(@"hh\:mm") e @Model.FimHorarioAgendado.ToString(@"hh\:mm")</h5>
-            </div>
-        
-            @* Ações *@
-            <div class="grupo-btn col-12">
-                <hr />
-                @* <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary-app">Editar</a> *@
-                <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#modalReagendar">Reagendar</button>
-                <a asp-action="ListarAgendamentos" class="btn btn-secondary-app">Voltar</a>
-            </div>
+
+            @if (Model.Status == Status.Confirmada)
+            {
+                @* Horário Agendado*@
+                <div class="agendamento col-12">
+                    <h3 class="subtitulo-agendamento">Horário agendado</h3>
+                    <div class="row">
+                        <h5 class="col-lg-6">@Model.DataAgendada.ToString("dd/MM/yyyy") - Entre @Model.InicioHorarioAgendado.ToString(@"hh\:mm") e @Model.FimHorarioAgendado.ToString(@"hh\:mm")</h5>
+                        <div class="acoes-agendamento col-lg-6">
+                            <button class="btn btn-primary-outline-app" data-bs-toggle="modal" data-bs-target="#modalReagendar">
+                                <i class="bi bi-pencil-square"></i>
+                                Reagendar
+                            </button>
+                            <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalCancelar">
+                                <i class="bi bi-x"></i>
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                @* Ações *@
+                <div class="grupo-btn col-12">
+                    <hr />
+                    <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#modalConcluir">Esta doação foi concluída</button>
+                    <a asp-action="ListarAgendamentos" class="btn btn-secondary-app">Voltar</a>
+                </div>
+            }
+
+            else if (Model.Status == Status.Cancelada)
+            {
+                @* Informações do cancelamento *@
+                <div class="agendamento-cancelado">
+                    <h3 class="mb-3 text-danger"><i class="bi bi-x-circle-fill"></i> Agendamento cancelado</h3>
+                    <h5>Justificativa:</h5>
+                    @Model.JustificativaCancelamento
+                </div>
+                <div>
+                    <a asp-action="ListarAgendamentos" class="btn btn-secondary-app">Voltar</a>
+                </div>
+            }
+
+            else if (Model.Status == Status.Concluida)
+            {
+                @* Informações da conclusão *@
+                <div class="doacao-concluida">
+                    <h3 class="mb-3 text-success"><i class="bi bi-check-circle-fill"></i>  Doação concluída</h3>
+                    <h5>Data de conclusão: @Model.DataConclusao?.ToString("dd/MM/yyyy")</h5>
+                </div>
+                <div>
+                    <a asp-action="ListarAgendamentos" class="btn btn-secondary-app">Voltar</a>
+                </div>
+            }
         </div>
     </div>
 </div>
 
-<div class="modal fade" id="modalReagendar" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal fade modal-agendamento" id="modalReagendar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -71,6 +111,60 @@
                         </div>
                     </div>
                 
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modal-agendamento" id="modalConcluir" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h3>Marcar doação como concluída</h3>
+                <form asp-action="ConcluirDoacao" id="formConclusao">
+					<input type="hidden" name="id" value="@Model.Id"/>
+                    <label for="dataConclusao">Data de conclusão</label>
+					<input type="date" class="form-control mb-4" id="dataConclusao" name="dataConclusao" required />
+                    <div class="row grupo-btn">
+                        <div class="col-lg-6">
+                            <input type="submit" value="Concluir" class="btn btn-primary-app" />
+                        </div>
+                        <div class="col-lg-6">
+                            <button type="button" class="btn btn-secondary-app" data-bs-dismiss="modal">Cancelar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modal-agendamento" id="modalCancelar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h3 class="text-danger mb-3">Cancelar agendamento</h3>
+                <h5>
+                    Atenção: Esta ação é irreversível. Confirme o cancelamento informando uma justificativa.
+                </h5>
+                <form asp-action="CancelarAgendamento" id="formCancelamento">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <textarea name="justificativaCancelamento" id="justificativaCancelamento" class="form-control mb-4" rows="4" required></textarea>
+                    <div class="grupo-btn row">
+                        <div class="col">
+                            <input type="submit" value="Cancelar" class="btn btn-danger" />
+                        </div>
+                        <div class="col">
+                            <button type="button" class="btn btn-primary-outline-app" data-bs-dismiss="modal">Voltar</button>
+                        </div>
+                    </div>
                 </form>
             </div>
         </div>

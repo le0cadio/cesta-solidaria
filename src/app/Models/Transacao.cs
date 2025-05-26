@@ -55,5 +55,10 @@ namespace app.Models
         public TimeSpan FimHorarioAgendado { get; set; }
 
         public DateTime? DataConclusao { get; set; }
+
+        //Status da transação
+        public Status Status { get; set; }
+
+        public string JustificativaCancelamento { get; set; }
     }
 }

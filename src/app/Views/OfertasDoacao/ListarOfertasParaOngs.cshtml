@@ -16,11 +16,11 @@
 
 @if (Model != null && Model.Any())
 {
-    <div class="row cards-solicitacoes">
+    <div class="row cards-doacoes">
         @foreach (var oferta in Model)
         {
             <div class="col-md-6 col-xl-4">
-                <div class="card card-solicitacao shadow-sm">
+                <div class="card card-doacao shadow-sm">
                     <div class="card-body">
                         <h5 class="card-title mb-2">
                             @(oferta.IsCestaCompleta ? "Oferta de Cestas Completas" : "Oferta de Itens Não Perecíveis")

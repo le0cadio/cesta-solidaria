@@ -230,6 +230,12 @@ namespace app.Migrations
                     b.Property<TimeSpan>("InicioHorarioAgendado")
                         .HasColumnType("time");
 
+                    b.Property<string>("JustificativaCancelamento")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.Property<int>("TipoDoacao")
                         .HasColumnType("int");
 
