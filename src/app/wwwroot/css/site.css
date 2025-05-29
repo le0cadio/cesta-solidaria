@@ -93,6 +93,10 @@ a {
     height: 25px;
 }
 
+.navbar-logo-reduzida {
+    height: 2.3rem;
+}
+
 .nav-link.btn {
     margin: 0.3rem 0;
     width: max-content;
@@ -118,6 +122,70 @@ a {
 
 .navbar-toggler {
     color: var(--verde-app-focus) !important;
+}
+
+.navbar-notification .btn {
+    padding: 0.25rem 0.75rem;
+    font-size: 1.25rem;
+    color: var(--verde-app); 
+    border-color: rgba(0, 0, 0, .1);
+    border-radius: 0.25rem;
+}
+
+.navbar-notification .rounded-circle {
+    background-color: var(--laranja-app);
+    padding: 0.4rem;
+}
+
+#listaNotificacoes {
+    width: 85vw;
+}
+
+@media screen and (min-width: 576px) {
+    #listaNotificacoes {
+        width: 30rem;
+    }
+}
+
+.notificacao, .sem-notificacao, .dropdown-footer {
+    padding: 0.5rem 1rem;
+}
+
+.notificacao.lida {
+    color: gray;
+}
+
+.lida .link-detalhes {
+    color: gray;
+}
+
+.btn-marcar-como-lida, .btn-excluir-notificacao {
+    border: none;
+    background: transparent;
+    color: gray;
+    font-size: 0.9rem;
+}
+
+.btn-marcar-como-lida:hover, #btnLerTodas:hover {
+    color: green;
+}
+
+.btn-excluir-notificacao:hover, #btnExcluirTodas:hover {
+    color: red;
+}
+
+.icon-nao-lida {
+    font-size: 0.75rem;
+    color: var(--laranja-app);
+}
+
+.dropdown-footer a {
+    font-size: 0.75em;
+    color: gray
+}
+
+.dropdown-footer a {
+    text-decoration: underline;
 }
 
 /* Barra offcanvas */

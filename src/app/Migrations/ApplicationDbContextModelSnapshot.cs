@@ -46,7 +46,7 @@ namespace app.Migrations
 
                     b.HasIndex("IdOferta");
 
-                    b.ToTable("ItemOferta");
+                    b.ToTable("ItemOferta", (string)null);
                 });
 
             modelBuilder.Entity("app.Models.ItemSolicitacao", b =>
@@ -63,7 +63,34 @@ namespace app.Migrations
                     b.Property<int>("QtdeItem")
                         .HasColumnType("int");
 
-                    b.ToTable("ItemSolicitacao");
+                    b.ToTable("ItemSolicitacao", (string)null);
+                });
+
+            modelBuilder.Entity("app.Models.Notificacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataNotificacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdUsuario")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsLida")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("TipoNotificacao")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUsuario");
+
+                    b.ToTable("Notificacao", (string)null);
                 });
 
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
@@ -105,7 +132,7 @@ namespace app.Migrations
 
                     b.HasIndex("IdUsuarioDoador");
 
-                    b.ToTable("OfertaDoacao");
+                    b.ToTable("OfertaDoacao", (string)null);
                 });
 
             modelBuilder.Entity("app.Models.OpcaoAgendamentoOferta", b =>
@@ -132,7 +159,7 @@ namespace app.Migrations
 
                     b.HasIndex("IdOferta");
 
-                    b.ToTable("OpcaoAgendamentoOferta");
+                    b.ToTable("OpcaoAgendamentoOferta", (string)null);
                 });
 
             modelBuilder.Entity("app.Models.OpcaoAgendamentoSolicit", b =>
@@ -159,7 +186,7 @@ namespace app.Migrations
 
                     b.HasIndex("SolicitacaoDoacaoId");
 
-                    b.ToTable("OpcaoAgendamentoSolicit");
+                    b.ToTable("OpcaoAgendamentoSolicit", (string)null);
                 });
 
             modelBuilder.Entity("app.Models.SolicitacaoDoacao", b =>
@@ -195,7 +222,7 @@ namespace app.Migrations
 
                     b.HasIndex("IdUsuarioOng");
 
-                    b.ToTable("SolicitacaoDoacao");
+                    b.ToTable("SolicitacaoDoacao", (string)null);
                 });
 
             modelBuilder.Entity("app.Models.Transacao", b =>
@@ -252,7 +279,7 @@ namespace app.Migrations
 
                     b.HasIndex("IdSolicitacao");
 
-                    b.ToTable("Transacao");
+                    b.ToTable("Transacao", (string)null);
                 });
 
             modelBuilder.Entity("app.Models.Usuario", b =>
@@ -318,7 +345,7 @@ namespace app.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Usuario");
+                    b.ToTable("Usuario", (string)null);
 
                     b.HasDiscriminator<string>("TipoDeUsuario").HasValue("Usuario");
 
@@ -337,7 +364,7 @@ namespace app.Migrations
                     b.Property<DateTime>("DataNascimento")
                         .HasColumnType("datetime2");
 
-                    b.ToTable("Usuario");
+                    b.ToTable("Usuario", (string)null);
 
                     b.HasDiscriminator().HasValue("UsuarioDoadorPf");
                 });
@@ -360,7 +387,7 @@ namespace app.Migrations
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("RazaoSocial");
 
-                    b.ToTable("Usuario");
+                    b.ToTable("Usuario", (string)null);
 
                     b.HasDiscriminator().HasValue("UsuarioDoadorPj");
                 });
@@ -383,7 +410,7 @@ namespace app.Migrations
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("RazaoSocial");
 
-                    b.ToTable("Usuario");
+                    b.ToTable("Usuario", (string)null);
 
                     b.HasDiscriminator().HasValue("UsuarioOng");
                 });
@@ -397,6 +424,17 @@ namespace app.Migrations
                         .IsRequired();
 
                     b.Navigation("Oferta");
+                });
+
+            modelBuilder.Entity("app.Models.Notificacao", b =>
+                {
+                    b.HasOne("app.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("IdUsuario")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>

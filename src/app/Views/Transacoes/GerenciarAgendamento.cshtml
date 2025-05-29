@@ -55,7 +55,7 @@
                 @* Ações *@
                 <div class="grupo-btn col-12">
                     <hr />
-                    <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#modalConcluir">Esta doação foi concluída</button>
+                    <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#modalConcluir">Marcar como concluída</button>
                     <a asp-action="ListarAgendamentos" class="btn btn-secondary-app">Voltar</a>
                 </div>
             }
@@ -107,7 +107,7 @@
                             <input type="submit" value="Reagendar" class="btn btn-primary-app" />
                         </div>
                         <div class="col-lg-6">
-                            <a class="btn btn-secondary-app" asp-action="">Cancelar agendamento</a>
+                            <button type="button" class="btn btn-secondary-app" data-bs-dismiss="modal">Manter meu horário</button>
                         </div>
                     </div>
                 

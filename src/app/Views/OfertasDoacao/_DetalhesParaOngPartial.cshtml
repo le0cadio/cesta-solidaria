@@ -39,7 +39,7 @@
         }
 
         <dt class="col-lg-4">Tipo de transporte</dt>
-        <dd class="col-lg-8">@Model.TipoTransporte</dd>
+        <dd class="col-lg-8">@Model.TipoTransporte.GetDisplayName()</dd>
 
         <dt class="col-lg-4">Horários disponíveis</dt>
         <dd class="col-lg-8">
@@ -48,7 +48,7 @@
                 <ul>
                     @foreach (var horario in Model.OpcoesAgendamento)
                     {
-                        <li>@horario.DiaDaSemana - das @horario.HorarioInicio.ToString(@"hh\:mm") até @horario.HorarioFinal.ToString(@"hh\:mm")</li>
+                        <li>@horario.DiaDaSemana.GetDisplayName() - das @horario.HorarioInicio.ToString(@"hh\:mm") até @horario.HorarioFinal.ToString(@"hh\:mm")</li>
                     }
                 </ul>
             }
