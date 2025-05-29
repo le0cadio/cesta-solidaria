@@ -54,7 +54,9 @@ namespace app.Controllers
                 usuarioDoadorPf.Perfil = (PerfilDeUsuario)1;
                 _context.Add(usuarioDoadorPf);
                 await _context.SaveChangesAsync();
-                return RedirectToAction("CreateConfirmed");
+                //return RedirectToAction("CreateConfirmed");
+                TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
+                return RedirectToAction(nameof(Login));
             }
             return View(usuarioDoadorPf);
         }
@@ -71,7 +73,9 @@ namespace app.Controllers
                 usuarioDoadorPj.Perfil = (PerfilDeUsuario)1;
                 _context.Add(usuarioDoadorPj);
                 await _context.SaveChangesAsync();
-                return RedirectToAction("CreateConfirmed");
+                //return RedirectToAction("CreateConfirmed");
+                TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
+                return RedirectToAction(nameof(Login));
             }
             return View(usuarioDoadorPj);
         }
@@ -88,7 +92,9 @@ namespace app.Controllers
                 usuarioOng.Perfil = (PerfilDeUsuario)2;
                 _context.Add(usuarioOng);
                 await _context.SaveChangesAsync();
-                return RedirectToAction("CreateConfirmed");
+                //return RedirectToAction("CreateConfirmed");
+                TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
+                return RedirectToAction(nameof(Login));
             }
             return View(usuarioOng);
         }
@@ -253,6 +259,8 @@ namespace app.Controllers
                         throw;
                     }
                 }
+
+                TempData["Sucesso"] = "Alterações salvas com sucesso!";
                 return RedirectToAction("Details");
             }
             return View("Details", usuarioDoadorPf);
@@ -287,6 +295,8 @@ namespace app.Controllers
                         throw;
                     }
                 }
+
+                TempData["Sucesso"] = "Alterações salvas com sucesso!";
                 return RedirectToAction("Details");
             }
             return View("Details", usuarioDoadorPj);
@@ -321,6 +331,8 @@ namespace app.Controllers
                         throw;
                     }
                 }
+
+                TempData["Sucesso"] = "Alterações salvas com sucesso!";
                 return RedirectToAction("Details");
             }
             return View("Details", usuarioOng);
@@ -358,6 +370,7 @@ namespace app.Controllers
                 _context.Usuarios.Remove(usuario);
                 await _context.SaveChangesAsync();
                 await Logout();
+
                 return RedirectToAction("Index", "Home");
             }
             else

@@ -15,6 +15,8 @@ namespace app.Models
         public DbSet<SolicitacaoDoacao> SolicitacoesDoacao { get; set; }
         public DbSet<OpcaoAgendamentoSolicit> OpcoesAgendamentoSolicit { get; set; }
         public DbSet<Transacao> Transacoes { get; set; }
+        public DbSet<Notificacao> Notificacoes { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Usuario>()

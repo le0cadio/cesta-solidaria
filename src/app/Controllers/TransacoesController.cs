@@ -113,6 +113,8 @@ namespace app.Controllers
                     var oferta = await _context.OfertasDoacao.FindAsync(transacao.IdOferta);
                     oferta.Status = Status.Confirmada;
                     _context.Update(oferta);
+
+                    GerarNotificacao(transacao.IdDoador, TipoNotificacao.OfertaAceita);
                 }
 
                 else if (transacao.TipoDoacao == TipoDoacao.Solicitacao)
@@ -120,6 +122,8 @@ namespace app.Controllers
                     var solicitacao = await _context.SolicitacoesDoacao.FindAsync(transacao.IdSolicitacao);
                     //solicitacao.Status = Status.Confirmada;
                     _context.Update(solicitacao);
+
+                    GerarNotificacao(transacao.IdOng, TipoNotificacao.SolicitacaoAceita);
                 }
 
                 _context.Add(transacao);
@@ -164,6 +168,7 @@ namespace app.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Reagendar(Transacao transacao)
         {
+            //Atualiza agendamento da doação
             if (ModelState.IsValid)
             {
                 try
@@ -183,6 +188,11 @@ namespace app.Controllers
                     }
                 }
 
+                //Gera notificações
+                var idUsuario = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+                var idUsuarioNotificado = idUsuario == transacao.IdDoador ? transacao.IdOng : transacao.IdDoador; //Notifica a ONG quando o doador reagenda a doação e vice-versa
+                GerarNotificacao(idUsuarioNotificado, TipoNotificacao.Reagendamento);
+
                 TempData["Sucesso"] = "Doação reagendada com sucesso!";
                 return RedirectToAction("GerenciarAgendamento", new { id = transacao.Id });
             }
@@ -194,6 +204,7 @@ namespace app.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CancelarAgendamento(int id, string justificativaCancelamento)
         {
+            //Atualiza status da transação e adiciona justificativa de cancelamento
             var transacao = await _context.Transacoes.FindAsync(id);
             if (transacao == null)
             {
@@ -208,13 +219,13 @@ namespace app.Controllers
             transacao.Status = Status.Cancelada;
             transacao.JustificativaCancelamento = registroJustificativa;
 
+            //Atualiza status da oferta ou solicitação de doação
             if (transacao.TipoDoacao == TipoDoacao.Oferta)
             {
                 var oferta = await _context.OfertasDoacao.FindAsync(transacao.IdOferta);
                 oferta.Status = Status.Pendente;
                 _context.Update(oferta);
             }
-
             else if (transacao.TipoDoacao == TipoDoacao.Solicitacao)
             {
                 var solicitacao = await _context.SolicitacoesDoacao.FindAsync(transacao.IdSolicitacao);
@@ -222,6 +233,11 @@ namespace app.Controllers
                 _context.Update(solicitacao);
             }
 
+            //Gera notificações
+            var idUsuarioNotificado = idUsuario == transacao.IdDoador ? transacao.IdOng : transacao.IdDoador; //Notifica a ONG quando o doador reagenda a doação e vice-versa
+            GerarNotificacao(idUsuarioNotificado, TipoNotificacao.AgendamentoCancelado);
+
+            //Atualiza a transação
             _context.Update(transacao);
             await _context.SaveChangesAsync();
 
@@ -233,15 +249,16 @@ namespace app.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConcluirDoacao(int id, DateTime dataConclusao)
         {
+            //Atualiza status da transação e adiciona data de conclusão
             var transacao = await _context.Transacoes.FindAsync(id);
             if (transacao == null)
             {
                 return NotFound();
             }
-
             transacao.Status = Status.Concluida;
             transacao.DataConclusao = dataConclusao;
 
+            //Atualiza status da oferta ou solicitação de doação e adiciona data de conclusão
             if (transacao.TipoDoacao == TipoDoacao.Oferta)
             {
                 var oferta = await _context.OfertasDoacao.FindAsync(transacao.IdOferta);
@@ -249,7 +266,6 @@ namespace app.Controllers
                 oferta.DataConclusao = dataConclusao;
                 _context.Update(oferta);
             }
-
             else if (transacao.TipoDoacao == TipoDoacao.Solicitacao)
             {
                 var solicitacao = await _context.SolicitacoesDoacao.FindAsync(transacao.IdSolicitacao);
@@ -258,11 +274,31 @@ namespace app.Controllers
                 _context.Update(solicitacao);
             }
 
+            //Atualiza a transação no banco de dados
             _context.Update(transacao);
             await _context.SaveChangesAsync();
 
+            //Gera notificações
+            var idUsuario = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var idUsuarioNotificado = idUsuario == transacao.IdDoador ? transacao.IdOng : transacao.IdDoador; //Notifica a ONG quando o doador reagenda a doação e vice-versa
+            GerarNotificacao(idUsuarioNotificado, TipoNotificacao.DoacaoConcluida);
+
             TempData["Sucesso"] = "Doação concluída com sucesso!";
             return RedirectToAction(nameof(ListarAgendamentos));
+        }
+
+        public void GerarNotificacao(int idUsuario, TipoNotificacao tipoNotificacao)
+        {
+            var notificacao = new Notificacao
+            {
+                DataNotificacao = DateTime.Now,
+                TipoNotificacao = tipoNotificacao,
+                IsLida = false,
+                IdUsuario = idUsuario,
+            };
+
+            _context.Notificacoes.Add(notificacao);
+            _context.SaveChanges();
         }
 
         private bool TransacaoExists(int id)
