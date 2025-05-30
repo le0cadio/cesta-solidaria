@@ -66,6 +66,13 @@ namespace app.Migrations
                     b.Property<int>("QtdeItem")
                         .HasColumnType("int");
 
+                    b.Property<int>("SolicitacaoDoacaoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SolicitacaoDoacaoId");
+
                     b.ToTable("ItemSolicitacao");
                 });
 
@@ -173,6 +180,9 @@ namespace app.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("DiaDaSemana")
+                        .HasColumnType("int");
+
                     b.Property<string>("DiaSemana")
                         .HasColumnType("nvarchar(max)");
 
@@ -219,6 +229,9 @@ namespace app.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("QtdeCestas")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<int>("TipoTransporte")
@@ -430,6 +443,28 @@ namespace app.Migrations
                     b.Navigation("Oferta");
                 });
 
+            modelBuilder.Entity("app.Models.ItemSolicitacao", b =>
+                {
+                    b.HasOne("app.Models.SolicitacaoDoacao", "SolicitacaoDoacao")
+                        .WithMany("ItensSolicitacao")
+                        .HasForeignKey("SolicitacaoDoacaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SolicitacaoDoacao");
+                });
+
+            modelBuilder.Entity("app.Models.Notificacao", b =>
+                {
+                    b.HasOne("app.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("IdUsuario")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
                 {
                     b.HasOne("app.Models.Usuario", "UsuarioDoador")
@@ -454,11 +489,13 @@ namespace app.Migrations
 
             modelBuilder.Entity("app.Models.OpcaoAgendamentoSolicit", b =>
                 {
-                    b.HasOne("app.Models.SolicitacaoDoacao", null)
+                    b.HasOne("app.Models.SolicitacaoDoacao", "SolicitacaoDoacao")
                         .WithMany("AgendamentosSolicitacao")
                         .HasForeignKey("SolicitacaoDoacaoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("SolicitacaoDoacao");
                 });
 
             modelBuilder.Entity("app.Models.SolicitacaoDoacao", b =>

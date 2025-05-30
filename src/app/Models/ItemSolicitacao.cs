@@ -5,18 +5,18 @@ using app.Enums;
 
 namespace app.Models
 {
+    [Table("ItemSolicitacao")]
     public class ItemSolicitacao
     {
         [Key]
         public int Id { get; set; } 
 
         [NotMapped]
-        public string ClientId { get; set; } = Guid.NewGuid().ToString(); 
+        public Guid ClientId { get; set; } = Guid.NewGuid(); 
 
         [Display(Name = "Alimento")]
         public AlimentoNaoPerecivel Alimento { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "A quantidade deve ser maior que zero.")]
         [Display(Name = "Quantidade")]
         public int QtdeItem { get; set; }
 
@@ -25,7 +25,7 @@ namespace app.Models
 
         // Chave estrangeira
         public int SolicitacaoDoacaoId { get; set; }
-
+        [ForeignKey("SolicitacaoDoacaoId")]
         public SolicitacaoDoacao SolicitacaoDoacao { get; set; }
     }
 }

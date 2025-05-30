@@ -41,6 +41,8 @@ namespace app.Models
         [Display(Name = "Data de conclusão")]
         public DateTime? DataConclusao { get; set; }
 
+        public Status Status { get; set; } = Status.Pendente;
+
         [Display(Name = "Justificativa do cancelamento")]
         public string JustificativaCancelamento { get; set; }
     }
