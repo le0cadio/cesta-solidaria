@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel;
 using app.ViewModels;
+using app.Enums;
 
 namespace app.Models
 {
@@ -41,9 +42,8 @@ namespace app.Models
         [StringLength(50)]
         public string Cidade { get; set; }
         
-        [Required(ErrorMessage = "Insira o estado para prosseguir.")]
-        [StringLength(30)]
-        public string Estado { get; set; }
+        [Required(ErrorMessage = "Selecione o estado para prosseguir.")]
+        public Estado Estado { get; set; }
 
         [Required(ErrorMessage = "Insira um e-mail para prosseguir.")]
         [EmailAddress(ErrorMessage = "E-mail em formato inválido.")]

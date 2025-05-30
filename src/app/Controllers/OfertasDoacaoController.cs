@@ -236,16 +236,19 @@ namespace app.Controllers
         }
 
         [Authorize(Roles = "ONG")]
-        public IActionResult ListarOfertasParaOngs()
+        public async Task<IActionResult> ListarOfertasParaOngs()
 		{
-		var ofertasDisponiveis = _context.OfertasDoacao
-        	.Where(o => o.Status == Status.Pendente)
-			.Include(o => o.UsuarioDoador)
-			.Include(o => o.ItensOferta)
-            .Include(o => o.OpcoesAgendamento)
-            .ToList();
+            var idUsuarioLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var usuarioLogado = await _context.Usuarios.FindAsync(idUsuarioLogado);
+
+            var ofertasDisponiveis = await _context.OfertasDoacao
+                .Where(o => o.UsuarioDoador.Estado == usuarioLogado.Estado && o.Status == Status.Pendente) // Exibe apenas ofertas pendentes do mesmo estado
+                .Include(o => o.UsuarioDoador)
+			    .Include(o => o.ItensOferta)
+                .Include(o => o.OpcoesAgendamento)
+                .ToListAsync();
 			
-		return View(ofertasDisponiveis);
+		    return View(ofertasDisponiveis);
         }
 	} 
 }

@@ -1,6 +1,6 @@
 ﻿namespace app.Enums
 {
-    public enum EstadoBrasil
+    public enum Estado
     {
         AC,
         AL,
