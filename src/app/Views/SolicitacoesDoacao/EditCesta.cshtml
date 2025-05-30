@@ -1,0 +1,131 @@
+﻿@model app.Models.SolicitacaoDoacao
+@using app.Enums
+
+@{
+    ViewData["Title"] = "Editar solicitação - Cesta Completa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="wrapper-oferta col-lg-8 col-xl-7">
+        <div class="header-oferta">
+            <h1 class="titulo-oferta">Editar solicitação - Cesta Completa</h1>
+        </div>
+
+        <div class="container-form-oferta align-items-center">
+            <form asp-action="EditCesta" method="post" class="form-oferta">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="IsCestaCompleta" value="true" />
+                <section id="sectionItensCesta">
+                    <h4 class="titulo-section-oferta">Itens da solicitação</h4>
+                    <div class="row">
+                        <div class="col-md-6 d-flex flex-column gap-3">
+                            <img src="https://placehold.co/300/EDF2F7/EDF2F7" alt="Imagem placeholder" class="img-placeholder-cesta" />
+                            <div class="form-group row input-qtde-cestas">
+                                <div class="col-12">
+                                    <label asp-for="QtdeCestas" class="control-label">Quantidade de cestas a solicitar</label>
+                                </div>
+                                <div class="col-4">
+                                    <input asp-for="QtdeCestas" class="form-control" id="QtdeCestas" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table cesta-completa">
+                                <thead>
+                                    <tr><th>Item</th><th>Quantidade</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Arroz branco</td><td>1kg</td></tr>
+                                    <tr><td>Feijão carioca</td><td>1kg</td></tr>
+                                    <tr><td>Macarrão</td><td>500g</td></tr>
+                                    <tr><td>Óleo de soja</td><td>900ml</td></tr>
+                                    <tr><td>Sal refinado</td><td>1kg</td></tr>
+                                    <tr><td>Goma de tapioca</td><td>90g</td></tr>
+                                    <tr><td>Farinha de trigo</td><td>1kg</td></tr>
+                                    <tr><td>Açúcar</td><td>1kg</td></tr>
+                                    <tr><td>Água mineral</td><td>2L</td></tr>
+                                    <tr><td>Café tradicional</td><td>250g</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <hr />
+
+                <section id="sectionInfoEntrega">
+                    <h4 class="titulo-section-oferta col-12">Informações para entrega da doação</h4>
+                    <div class="row">
+                        <h5 class="col-12 subtitulo-section-oferta">Selecione a opção de entrega desejada</h5>
+                        <div class="col-md-6">
+                            <div class="form-check container-tipo-entrega">
+                                <input type="radio" name="TipoTransporte" value="Entrega" @(Model.TipoTransporte == TipoTransporte.Entrega ? "checked" : "") class="form-check-input" />
+                                <label class="form-check-label">Entrega</label>
+                                <p class="descricao-entrega">O doador ficará responsável por entregar a doação no meu endereço.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check container-tipo-entrega">
+                                <input type="radio" name="TipoTransporte" value="Retirada" @(Model.TipoTransporte == TipoTransporte.Retirada ? "checked" : "") class="form-check-input" />
+                                <label class="form-check-label">Retirada</label>
+                                <p class="descricao-retirada">Eu ficarei responsável por retirar a doação no endereço do doador.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <h5 class="subtitulo-section-oferta col-12">Opções de agendamento</h5>
+                        <table class="table col-12">
+                            <thead>
+                                <tr>
+                                    <th>Dia da semana</th>
+                                    <th>Horário de início</th>
+                                    <th>Horário final</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.AgendamentosSolicitacao.Count; i++)
+                                {
+                                    <tr>
+                                        <td>
+                                            <select name="DiasDaSemana" class="form-control">
+                                                @{
+                                                    var dias = new[] {
+                                            "Domingo", "Segunda-feira", "Terça-feira",
+                                            "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"
+                                            };
+                                                }
+                                                @foreach (var dia in dias)
+                                                {
+                                                    <option value="@dia" selected="@(dia == Model.AgendamentosSolicitacao[i].DiaSemana)">
+                                                        @dia
+                                                    </option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input name="HorariosInicio" type="time" class="form-control"
+                                                   value="@Model.AgendamentosSolicitacao[i].HorarioInicio.ToString(@"hh\:mm")" />
+                                        </td>
+                                        <td>
+                                            <input name="HorariosFim" type="time" class="form-control"
+                                                   value="@Model.AgendamentosSolicitacao[i].HorarioFim.ToString(@"hh\:mm")" />
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <div class="form-group">
+                    <input type="submit" value="Salvar" class="btn btn-primary-app btn-cadastrar-oferta" />
+                </div>
+            </form>
+            <div class="opcao-cancelar-oferta">
+                <a asp-controller="SolicitacoesDoacao" asp-action="GerenciarSolicitacoes" class="link-app">Cancelar</a>
+            </div>
+        </div>
+    </div>
+</div>

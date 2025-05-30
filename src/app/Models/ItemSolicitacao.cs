@@ -1,11 +1,17 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using app.Enums;
 
 namespace app.Models
 {
     public class ItemSolicitacao
     {
-        public string ClientId { get; set; } = Guid.NewGuid().ToString();
+        [Key]
+        public int Id { get; set; } 
+
+        [NotMapped]
+        public string ClientId { get; set; } = Guid.NewGuid().ToString(); 
 
         [Display(Name = "Alimento")]
         public AlimentoNaoPerecivel Alimento { get; set; }
@@ -16,5 +22,10 @@ namespace app.Models
 
         [Display(Name = "Medida")]
         public MedidaItem MedidaItem { get; set; }
+
+        // Chave estrangeira
+        public int SolicitacaoDoacaoId { get; set; }
+
+        public SolicitacaoDoacao SolicitacaoDoacao { get; set; }
     }
 }

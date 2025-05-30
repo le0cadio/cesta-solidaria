@@ -6,6 +6,7 @@ using app.Enums;
 
 namespace app.Models
 {
+
     [Table("SolicitacaoDoacao")]
     public class SolicitacaoDoacao
     {
@@ -28,7 +29,6 @@ namespace app.Models
         [Display(Name = "Quantidade de cestas")]
         public int QtdeCestas { get; set; }
 
-        [NotMapped]
         [Display(Name = "Itens solicitados")]
         public List<ItemSolicitacao> ItensSolicitacao { get; set; } = new();
 
@@ -40,5 +40,8 @@ namespace app.Models
 
         [Display(Name = "Data de conclusão")]
         public DateTime? DataConclusao { get; set; }
+
+        [Display(Name = "Justificativa do cancelamento")]
+        public string JustificativaCancelamento { get; set; }
     }
 }

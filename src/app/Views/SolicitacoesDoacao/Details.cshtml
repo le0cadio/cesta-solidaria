@@ -30,18 +30,16 @@
             @if (!Model.IsCestaCompleta && Model.ItensSolicitacao?.Any() == true)
             {
                 <ul>
-                    @foreach (var item in Model.ItensSolicitacao.Distinct())
+                    @foreach (var item in Model.ItensSolicitacao)
                     {
-                        var nomeExibicao = item.GetType()
-                        .GetMember(item.ToString())
+                        var display = item.Alimento.GetType()
+                        .GetMember(item.Alimento.ToString())
                         .First()
                         .GetCustomAttributes(typeof(DisplayAttribute), false)
                         .Cast<DisplayAttribute>()
-                        .FirstOrDefault()?.Name ?? item.ToString();
+                        .FirstOrDefault()?.Name ?? item.Alimento.ToString();
 
-                        var quantidade = Model.ItensSolicitacao.Count(x => x == item);
-
-                        <li>@nomeExibicao (@quantidade)</li>
+                        <li>@display - @item.QtdeItem @item.MedidaItem</li>
                     }
                 </ul>
             }
@@ -49,6 +47,7 @@
             {
                 <em>N/A</em>
             }
+        </dd>
         </dd>
 
         <dt class="col-sm-2">Tipo de transporte</dt>
@@ -74,6 +73,6 @@
 </div>
 
 <div>
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
-    <a asp-action="Index" class="btn btn-secondary">Voltar à lista</a>
+    <a asp-action="GerenciarSolicitacoes" class="btn btn-secondary">Voltar à lista</a>
 </div>
+
