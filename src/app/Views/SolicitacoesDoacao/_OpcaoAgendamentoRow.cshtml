@@ -4,12 +4,12 @@
     <td>@Model.DiaSemana</td>
     <td>@Model.HorarioInicio.ToString(@"hh\:mm") - @Model.HorarioFim.ToString(@"hh\:mm")</td>
     <td>
-        <button type="button" class="btn btn-danger btn-sm remover-opcao">Remover</button>
+        <button type="button" class="btn btn-danger" onclick="this.closest('tr').remove()">Remover</button>
 
-        <input type="hidden" name="DiasDaSemana" value="@Model.DiaSemana" />
-        <input type="hidden" name="HorariosInicio" value="@Model.HorarioInicio" />
-        <input type="hidden" name="HorariosFim" value="@Model.HorarioFim" />
-        <input type="hidden" name="AgendamentosSolicitacao.Index" value="@Model.ClientId" />
+        <input type="hidden" name="AgendamentosSolicitacao[@Model.ClientId].DiaSemana" value="@Model.DiaSemana" />
+        <input type="hidden" name="AgendamentosSolicitacao[@Model.ClientId].HorarioInicio" value="@Model.HorarioInicio" />
+        <input type="hidden" name="AgendamentosSolicitacao[@Model.ClientId].HorarioFim" value="@Model.HorarioFim" />
         <input type="hidden" name="AgendamentosSolicitacao[@Model.ClientId].ClientId" value="@Model.ClientId" />
+        <input type="hidden" name="AgendamentosSolicitacao.Index" value="@Model.ClientId" />
     </td>
 </tr>

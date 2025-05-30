@@ -51,11 +51,14 @@ namespace app.Migrations
 
             modelBuilder.Entity("app.Models.ItemSolicitacao", b =>
                 {
-                    b.Property<int>("Alimento")
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<string>("ClientId")
-                        .HasColumnType("nvarchar(max)");
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Alimento")
+                        .HasColumnType("int");
 
                     b.Property<int>("MedidaItem")
                         .HasColumnType("int");
@@ -63,34 +66,7 @@ namespace app.Migrations
                     b.Property<int>("QtdeItem")
                         .HasColumnType("int");
 
-                    b.ToTable("ItemSolicitacao", (string)null);
-                });
-
-            modelBuilder.Entity("app.Models.Notificacao", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("DataNotificacao")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("IdUsuario")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("IsLida")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("TipoNotificacao")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("IdUsuario");
-
-                    b.ToTable("Notificacao", (string)null);
+                    b.ToTable("ItemSolicitacao");
                 });
 
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
@@ -208,6 +184,9 @@ namespace app.Migrations
 
                     b.Property<bool>("IsCestaCompleta")
                         .HasColumnType("bit");
+
+                    b.Property<string>("JustificativaCancelamento")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NomeOng")
                         .HasColumnType("nvarchar(max)");
@@ -426,17 +405,6 @@ namespace app.Migrations
                     b.Navigation("Oferta");
                 });
 
-            modelBuilder.Entity("app.Models.Notificacao", b =>
-                {
-                    b.HasOne("app.Models.Usuario", "Usuario")
-                        .WithMany()
-                        .HasForeignKey("IdUsuario")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Usuario");
-                });
-
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
                 {
                     b.HasOne("app.Models.Usuario", "UsuarioDoador")
@@ -518,6 +486,8 @@ namespace app.Migrations
             modelBuilder.Entity("app.Models.SolicitacaoDoacao", b =>
                 {
                     b.Navigation("AgendamentosSolicitacao");
+
+                    b.Navigation("ItensSolicitacao");
                 });
 #pragma warning restore 612, 618
         }

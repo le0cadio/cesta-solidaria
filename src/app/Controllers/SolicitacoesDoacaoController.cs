@@ -31,8 +31,10 @@ namespace app.Controllers
         public async Task<IActionResult> Details(int id)
         {
             var solicitacao = await _context.SolicitacoesDoacao
-                .Include(s => s.AgendamentosSolicitacao)
-                .FirstOrDefaultAsync(s => s.Id == id);
+            .Include(s => s.AgendamentosSolicitacao)
+            .Include(s => s.ItensSolicitacao) 
+            .FirstOrDefaultAsync(s => s.Id == id);
+
 
             if (solicitacao == null)
             {
@@ -41,6 +43,62 @@ namespace app.Controllers
             }
 
             return View(solicitacao);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditCesta(int id)
+        {
+            var solicitacao = await _context.SolicitacoesDoacao
+                .Include(s => s.AgendamentosSolicitacao)
+                .FirstOrDefaultAsync(s => s.Id == id && s.IsCestaCompleta);
+
+            if (solicitacao == null)
+            {
+                TempData["Erro"] = "Solicitação não encontrada.";
+                return RedirectToAction(nameof(GerenciarSolicitacoes));
+            }
+
+            return View("EditCesta", solicitacao);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditCesta(SolicitacaoDoacao solicitacao, List<string> DiasDaSemana, List<TimeSpan> HorariosInicio, List<TimeSpan> HorariosFim)
+        {
+            bool cestaValida = solicitacao.QtdeCestas > 0;
+            bool agendamentoValido = DiasDaSemana.Any() && HorariosInicio.Any() && HorariosFim.Any();
+
+            if (!cestaValida)
+            {
+                TempData["Erro"] = "Informe a quantidade de cestas.";
+                PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
+                return View("EditCesta", solicitacao);
+            }
+
+            if (!agendamentoValido)
+            {
+                TempData["Erro"] = "Informe ao menos um horário de agendamento.";
+                PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
+                return View("EditCesta", solicitacao);
+            }
+
+            var existente = await _context.SolicitacoesDoacao
+                .Include(s => s.AgendamentosSolicitacao)
+                .FirstOrDefaultAsync(s => s.Id == solicitacao.Id);
+
+            if (existente == null)
+            {
+                TempData["Erro"] = "Solicitação não encontrada.";
+                return RedirectToAction("GerenciarSolicitacoes");
+            }
+
+            existente.QtdeCestas = solicitacao.QtdeCestas;
+            existente.TipoTransporte = solicitacao.TipoTransporte;
+            existente.AgendamentosSolicitacao.Clear();
+            PreencherAgendamentos(existente, DiasDaSemana, HorariosInicio, HorariosFim);
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction("GerenciarSolicitacoes");
         }
 
         public async Task<IActionResult> Edit(int id)
@@ -52,100 +110,87 @@ namespace app.Controllers
             if (solicitacao == null)
             {
                 TempData["Erro"] = "Solicitação não encontrada.";
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("GerenciarSolicitacoes");
             }
 
-            return View(solicitacao);
+            // Carregar os ItensSolicitacao manualmente
+            await _context.Entry(solicitacao)
+                .Collection("ItensSolicitacao")
+                .LoadAsync();
+
+            // Preencher os ClientIds para funcionar com as partials
+            if (solicitacao.ItensSolicitacao != null)
+            {
+                for (int i = 0; i < solicitacao.ItensSolicitacao.Count; i++)
+                {
+                    solicitacao.ItensSolicitacao[i].ClientId = i.ToString();
+                }
+            }
+
+            if (solicitacao.AgendamentosSolicitacao != null)
+            {
+                for (int i = 0; i < solicitacao.AgendamentosSolicitacao.Count; i++)
+                {
+                    solicitacao.AgendamentosSolicitacao[i].ClientId = i.ToString();
+                }
+            }
+
+            if (solicitacao.IsCestaCompleta)
+                return View("EditCesta", solicitacao);
+            else
+                return View("EditItens", solicitacao);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(
-            int id,
-            SolicitacaoDoacao solicitacao,
-            List<string> itens,
-            List<string> quantidades,
-            List<string> DiasDaSemana,
-            List<TimeSpan> HorariosInicio,
-            List<TimeSpan> HorariosFim)
+        public async Task<IActionResult> EditItens(SolicitacaoDoacao solicitacao, List<string> DiasDaSemana, List<TimeSpan> HorariosInicio, List<TimeSpan> HorariosFim)
         {
-            if (id != solicitacao.Id) return NotFound();
+            bool itensValidos = solicitacao.ItensSolicitacao != null &&
+                                solicitacao.ItensSolicitacao.Any(i => i.QtdeItem > 0);
 
-            bool cestaMarcada = solicitacao.IsCestaCompleta && solicitacao.QtdeCestas > 0;
-            bool itensValidos = itens != null && quantidades != null && itens.Any() && quantidades.Any(q => int.TryParse(q, out int val) && val > 0);
             bool agendamentoValido = DiasDaSemana.Any() && HorariosInicio.Any() && HorariosFim.Any();
 
-            if (!cestaMarcada && !itensValidos)
+            if (!itensValidos)
             {
-                TempData["Erro"] = "Preencha a quantidade de cestas ou selecione ao menos um item avulso com quantidade válida.";
+                TempData["Erro"] = "Selecione ao menos um item com quantidade válida.";
                 PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
-                return View(solicitacao);
+                return View("EditItens", solicitacao);
             }
 
             if (!agendamentoValido)
             {
-                TempData["Erro"] = "Informe ao menos um dia e horário de agendamento.";
+                TempData["Erro"] = "Informe ao menos um horário de agendamento.";
                 PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
-                return View(solicitacao);
+                return View("EditItens", solicitacao);
             }
 
-            if (ModelState.IsValid)
+            var existente = await _context.SolicitacoesDoacao
+                .Include(s => s.AgendamentosSolicitacao)
+                .Include(s => s.ItensSolicitacao)
+
+                .FirstOrDefaultAsync(s => s.Id == solicitacao.Id);
+
+            if (existente == null)
             {
-                try
-                {
-                    var solicitacaoOriginal = await _context.SolicitacoesDoacao
-                        .Include(s => s.AgendamentosSolicitacao)
-                        .FirstOrDefaultAsync(s => s.Id == id);
-
-                    if (solicitacaoOriginal == null)
-                        return NotFound();
-
-                    solicitacaoOriginal.IsCestaCompleta = solicitacao.IsCestaCompleta;
-                    solicitacaoOriginal.QtdeCestas = solicitacao.QtdeCestas;
-                    solicitacaoOriginal.TipoTransporte = solicitacao.TipoTransporte;
-
-                    solicitacaoOriginal.ItensSolicitacao = new List<ItemSolicitacao>();
-                    for (int i = 0; i < itens.Count; i++)
-                    {
-                        if (int.TryParse(quantidades[i], out int quantidade) && quantidade > 0)
-                        {
-                            if (Enum.TryParse<AlimentoNaoPerecivel>(itens[i], out var itemEnum))
-                            {
-                                solicitacaoOriginal.ItensSolicitacao.Add(new ItemSolicitacao
-                                {
-                                    Alimento = itemEnum,
-                                    QtdeItem = quantidade,
-                                    MedidaItem = MedidaItem.un
-                                });
-                            }
-                        }
-                    }
-
-                    solicitacaoOriginal.AgendamentosSolicitacao.Clear();
-                    for (int i = 0; i < DiasDaSemana.Count; i++)
-                    {
-                        solicitacaoOriginal.AgendamentosSolicitacao.Add(new OpcaoAgendamentoSolicit
-                        {
-                            DiaSemana = DiasDaSemana[i],
-                            HorarioInicio = HorariosInicio[i],
-                            HorarioFim = HorariosFim[i]
-                        });
-                    }
-
-                    _context.Update(solicitacaoOriginal);
-                    await _context.SaveChangesAsync();
-
-                    TempData["Sucesso"] = "Solicitação atualizada com sucesso!";
-                    return RedirectToAction(nameof(Index));
-                }
-                catch
-                {
-                    TempData["Erro"] = "Erro ao atualizar a solicitação.";
-                }
+                TempData["Erro"] = "Solicitação não encontrada.";
+                return RedirectToAction("GerenciarSolicitacoes");
             }
 
-            PreencherAgendamentos(solicitacao, DiasDaSemana, HorariosInicio, HorariosFim);
-            return View(solicitacao);
+            existente.TipoTransporte = solicitacao.TipoTransporte;
+            existente.AgendamentosSolicitacao.Clear();
+            existente.ItensSolicitacao.Clear();
+
+            PreencherAgendamentos(existente, DiasDaSemana, HorariosInicio, HorariosFim);
+
+            // Corrige o vínculo dos itens com a solicitação
+            foreach (var item in solicitacao.ItensSolicitacao)
+            {
+                item.SolicitacaoDoacaoId = existente.Id;
+                existente.ItensSolicitacao.Add(item);
+            }
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction("GerenciarSolicitacoes");
         }
 
         [HttpPost]
@@ -321,6 +366,43 @@ namespace app.Controllers
         public IActionResult CreateConfirmed()
         {
             return View();
+        }
+
+        [Authorize(Roles = "ONG")]
+        public async Task<IActionResult> GerenciarSolicitacoes()
+        {
+            var solicitacoes = await _context.SolicitacoesDoacao
+                .Include(s => s.AgendamentosSolicitacao)
+                .ToListAsync();
+
+            return View(solicitacoes);
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "ONG")]
+        public async Task<IActionResult> Cancelar(int id)
+        {
+            var solicitacao = await _context.SolicitacoesDoacao.FindAsync(id);
+            if (solicitacao == null)
+                return NotFound();
+
+            return View(solicitacao);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "ONG")]
+        public async Task<IActionResult> Cancelar(int id, string justificativaCancelamento)
+        {
+            var solicitacao = await _context.SolicitacoesDoacao.FindAsync(id);
+            if (solicitacao == null)
+                return NotFound();
+
+            solicitacao.JustificativaCancelamento = justificativaCancelamento;
+            await _context.SaveChangesAsync();
+
+            TempData["Sucesso"] = "Solicitação cancelada com sucesso.";
+            return RedirectToAction(nameof(GerenciarSolicitacoes));
         }
     }
 }

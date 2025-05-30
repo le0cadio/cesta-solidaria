@@ -11,6 +11,7 @@ namespace app.Models
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<OfertaDoacao> OfertasDoacao { get; set; }
         public DbSet<ItemOferta> ItensOferta { get; set; }
+        public DbSet<ItemSolicitacao> ItensSolicitacao { get; set; }
         public DbSet<OpcaoAgendamentoOferta> OpcoesAgendamentoOferta { get; set; }
         public DbSet<SolicitacaoDoacao> SolicitacoesDoacao { get; set; }
         public DbSet<OpcaoAgendamentoSolicit> OpcoesAgendamentoSolicit { get; set; }
@@ -48,9 +49,7 @@ namespace app.Models
                 .HasOne(rd => rd.Oferta)
                 .WithMany(r => r.OpcoesAgendamento)
                 .HasForeignKey(d => d.IdOferta);
-
-            modelBuilder.Entity<ItemSolicitacao>().HasNoKey();
-
+                        
             base.OnModelCreating(modelBuilder);
         }
         public DbSet<app.Models.UsuarioDoadorPf> UsuarioDoadorPf { get; set; } = default!;
