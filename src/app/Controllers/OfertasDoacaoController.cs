@@ -131,6 +131,48 @@ namespace app.Controllers
         public async Task<IActionResult> Edit(int id, OfertaDoacao ofertaDoacao)
         {
             if (id != ofertaDoacao.Id)
+                return NotFound();
+
+            var ofertaExistente = await _context.OfertasDoacao
+                .Include(o => o.ItensOferta)
+                .Include(o => o.OpcoesAgendamento)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
+            if (ofertaExistente == null)
+                return NotFound();
+
+            // Atualiza campos simples
+            ofertaExistente.IsCestaCompleta = ofertaDoacao.IsCestaCompleta;
+            ofertaExistente.DataCadastro = ofertaDoacao.DataCadastro;  // ou outro campo editável
+
+            // Atualiza ItensOferta
+            _context.ItensOferta.RemoveRange(ofertaExistente.ItensOferta);
+            ofertaExistente.ItensOferta = ofertaDoacao.ItensOferta;
+
+            // Atualiza OpcoesAgendamento
+            _context.OpcoesAgendamentoOferta.RemoveRange(ofertaExistente.OpcoesAgendamento);
+            ofertaExistente.OpcoesAgendamento = ofertaDoacao.OpcoesAgendamento;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!OfertaDoacaoExists(ofertaDoacao.Id))
+                    return NotFound();
+                else
+                    throw;
+            }
+
+            return RedirectToAction(nameof(GerenciarOfertas));
+        }
+
+
+        // Código anterior, caso necessário apague o novo e descomente o antigo.
+        /* public async Task<IActionResult> Edit(int id, OfertaDoacao ofertaDoacao)
+        {
+            if (id != ofertaDoacao.Id)
             {
                 return NotFound();
             }
@@ -184,7 +226,7 @@ namespace app.Controllers
         private bool OfertaDoacaoExists(int id)
         {
             throw new NotImplementedException();
-        }
+        } */
 
         [Authorize(Roles = "Doador")]
         // GET: OfertasDoacao/Gerenciar
@@ -237,18 +279,24 @@ namespace app.Controllers
 
         [Authorize(Roles = "ONG")]
         public async Task<IActionResult> ListarOfertasParaOngs()
-		{
+        {
             var idUsuarioLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var usuarioLogado = await _context.Usuarios.FindAsync(idUsuarioLogado);
 
             var ofertasDisponiveis = await _context.OfertasDoacao
                 .Where(o => o.UsuarioDoador.Estado == usuarioLogado.Estado && o.Status == Status.Pendente) // Exibe apenas ofertas pendentes do mesmo estado
                 .Include(o => o.UsuarioDoador)
-			    .Include(o => o.ItensOferta)
+                .Include(o => o.ItensOferta)
                 .Include(o => o.OpcoesAgendamento)
                 .ToListAsync();
-			
-		    return View(ofertasDisponiveis);
+
+            return View(ofertasDisponiveis);
         }
-	} 
+        private bool OfertaDoacaoExists(int id)
+        {
+            return _context.OfertasDoacao.Any(e => e.Id == id);
+        }
+
+    }
+
 }
