@@ -177,19 +177,6 @@ namespace app.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> DeleteOpcaoAgendamento([FromBody] int id)
-        {
-            var agendamento = await _context.OpcoesAgendamentoSolicit.FindAsync(id);
-            if (agendamento == null)
-            {
-                return NotFound();
-            }
-            _context.OpcoesAgendamentoSolicit.Remove(agendamento);
-            await _context.SaveChangesAsync();
-            return Ok();
-        }
-
-        [HttpPost]
         public IActionResult AddItemSolicitacaoRow([FromBody] ItemSolicitacao item)
         {
             if (!ModelState.IsValid)
@@ -201,19 +188,6 @@ namespace app.Controllers
             item.ClientId = Guid.NewGuid();
             ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensSolicitacao[{item.ClientId}]";
             return PartialView("_ItemSolicitacaoRow", item);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> DeleteItemSolicitacao([FromBody] int id)
-        {
-            var item = await _context.ItensSolicitacao.FindAsync(id);
-            if (item == null)
-            {
-                return NotFound();
-            }
-            _context.ItensSolicitacao.Remove(item);
-            await _context.SaveChangesAsync();
-            return Ok();
         }
 
         [Authorize(Roles = "ONG")]

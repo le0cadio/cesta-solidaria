@@ -1,4 +1,5 @@
 ﻿@using app.Enums
+@using app.Extensions
 @model app.Models.OfertaDoacao
 
 @{
@@ -7,41 +8,44 @@
 }
 
 <div class="row justify-content-center">
-    <div class="wrapper-doacao col-xl-7">
+    <div class="wrapper-doacao col-lg-9 col-xl-8 col-xxl-7">
         <div class="header-doacao">
             <h1 class="page-title">
                 @(Model.IsCestaCompleta ? 
                         "Oferecer Cestas Básicas de Alimentos" : 
                         "Oferecer Itens Não Perecíveis")
             </h1>
-            <h5 class="description descricao-oferta">
+            <h5 class="description">
                 @(Model.IsCestaCompleta ? 
                         "Doe uma cesta básica de alimentos completa, com itens pré-definidos" :
                         "Selecione quais alimentos não perecíveis você gostaria de doar")
             </h5>
         </div>
 
-        <div class="container-form container-form-doacao container-form-oferta align-items-center">
-            <form asp-action="CriarOferta" class="form-doacao form-oferta" id="formCreateOferta">
+        <div class="container-form-doacao align-items-center">
+            <form asp-action="CriarOferta" class="form-doacao" id="formCreateOferta">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="IsCestaCompleta" />
 
                 @* Adicionar informações dos itens a doar *@
                 @if (Model.IsCestaCompleta)
                 {
-                    <input type="hidden" asp-for="IsCestaCompleta" value="true" />
                     //Exibe opções de oferta de cestas
-                    <section id="sectionItensCesta">
+                    <section id="sectionItensCesta" class="section-doacao">
+                        <h4 class="titulo-section-doacao col-12">Itens da doação</h4>
                         <div class="row">
-                            <h4 class="section-title titulo-section-doacao titulo-section-oferta col-12">Itens da doação</h4>
-                            <div class="col-md-6 d-flex flex-column gap-3">
-                                <img src="https://placehold.co/300/EDF2F7/EDF2F7" alt="Imagem placeholder" class="img-placeholder-cesta">
+                            
+                            @* Adicionar quantidade de cestas *@
+                            <div class="col-md-6 d-flex flex-column gap-3 order-1 order-md-0">
+                                <img src="~/img/cesta-alimentos.png" alt="Desenho de uma Cesta Básica de Alimentos" class="img-cesta-alimentos d-none d-md-block">
                                 <div class="form-group row input-qtde-cestas">
                                     <div class="col-8">
                                         <label asp-for="QtdeCestas" class="control-label">
                                             Quantidade de cestas
                                         </label>
                                     </div>
-                                    <div class="col-4">
+                                    <div class="col-3">
                                         <input asp-for="QtdeCestas" class="form-control" value="1" type="number" min="1" aria-describedby="validacaoQtde">
                                         <div id="validacaoQtde" class="invalid-feedback">
                                             A quantidade deve ser no mínimo 1.
@@ -49,55 +53,24 @@
                                     </div>
                                 </div>
                             </div>
+
+                            @* Descrição dos itens pré-definidos da cesta *@
                             <div class="col-md-6">
                                 <table class="table cesta-completa">
                                     <thead>
-                                        <tr>
-                                            <th>Item</th>
-                                            <th>Quantidade</th>
-                                        </tr>
+                                        <tr><th>Item</th><th>Quantidade</th></tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>Arroz branco</td>
-                                            <td>1kg</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Feijão carioca</td>
-                                            <td>1kg</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Macarrão</td>
-                                            <td>500g</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Óleo de soja</td>
-                                            <td>900ml</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Sal refinado</td>
-                                            <td>1kg</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Goma de tapioca</td>
-                                            <td>90g</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Farinha de trigo</td>
-                                            <td>1kg</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Açúcar</td>
-                                            <td>1kg</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Água mineral</td>
-                                            <td>2L</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Café tradicional</td>
-                                            <td>250g</td>
-                                        </tr>
+                                        <tr><td>Arroz branco</td><td>1kg</td></tr>
+                                        <tr><td>Feijão carioca</td><td>1kg</td></tr>
+                                        <tr><td>Macarrão</td><td>500g</td></tr>
+                                        <tr><td>Óleo de soja</td><td>900ml</td></tr>
+                                        <tr><td>Sal refinado</td><td>1kg</td></tr>
+                                        <tr><td>Goma de tapioca</td><td>90g</td></tr>
+                                        <tr><td>Farinha de trigo</td><td>1kg</td></tr>
+                                        <tr><td>Açúcar</td><td>1kg</td></tr>
+                                        <tr><td>Água mineral</td><td>2L</td></tr>
+                                        <tr><td>Café tradicional</td><td>250g</td></tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -107,73 +80,75 @@
 
                 @if (!Model.IsCestaCompleta)
                 {
-                    <input type="hidden" asp-for="IsCestaCompleta" value="false" />
 					//Exibe opções de oferta de itens avulsos
-                    <section id="sectionItensAvulsos">
-                        <h4 class="section-title titulo-section-doacao titulo-section-oferta col-12">
+                    <section id="sectionItensAvulsos" class="section-doacao">
+                        <h4 class="section-title titulo-section-doacao col-12">
                             Itens da doação
                         </h4>
-                        <div class="row">
-                            <h5 class="col-12 subtitulo-section-oferta">
+                        <div class="row subsection-doacao">
+                            <h5 class="col-12 subtitulo-section-doacao">
                                 Selecione um alimento para doar
                             </h5>
-                            <div class="row input-row" id="addOpcaoItens">
-                                <div class="form-group col-sm-4 col-md-3">
-                                    <label for="alimentoNaoPerecivel" class="control-label">Alimento</label>
-                                    <select id="alimentoNaoPerecivel" asp-items="Html.GetEnumSelectList<AlimentoNaoPerecivel>()" class="form-control form-select" aria-describedby="validacaoAlimento">
-                                        <option value="" disabled selected>Selecione...</option>
-                                    </select>
-                                    <div id="validacaoAlimento" class="invalid-feedback">
-                                        Selecione um alimento.
+                            
+                            @* Adicionar alimentos para doar *@
+                            <div class="col-12 add-opcao-itens">
+                                <div class="row input-row" id="addOpcaoItens">
+                                    <div class="form-group col-sm-4 col-md-3">
+                                        <label for="alimentoNaoPerecivel" class="control-label">Alimento</label>
+                                        <select id="alimentoNaoPerecivel" asp-items="Html.GetEnumSelectList<AlimentoNaoPerecivel>()" class="form-control form-select" aria-describedby="validacaoAlimento">
+                                            <option value="" disabled selected>Selecione...</option>
+                                        </select>
+                                        <div id="validacaoAlimento" class="invalid-feedback">
+                                            Selecione um alimento.
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="form-group col-6 col-sm-4 col-md-3">
-                                    <label for="qtdeItem" class="control-label">Quantidade</label>
-                                    <input id="qtdeItem" type="number" min="1" class="form-control" value="1" aria-describedby="validacaoQtde" />
-                                    <div id="validacaoQtde" class="invalid-feedback">
-                                        A quantidade deve ser no mínimo 1.
+                                    <div class="form-group col-6 col-sm-4 col-md-3">
+                                        <label for="qtdeItem" class="control-label">Quantidade</label>
+                                        <input id="qtdeItem" type="number" min="1" class="form-control" value="1" aria-describedby="validacaoQtde" />
+                                        <div id="validacaoQtde" class="invalid-feedback">
+                                            A quantidade deve ser no mínimo 1.
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="form-group col-6 col-sm-4 col-md-3">
-                                    <label for="medidaItem" class="control-label">Medida</label>
-                                    <select id="medidaItem" asp-items="Html.GetEnumSelectList<MedidaItem>()" class="form-control form-select" aria-describedby="validacaoMedida">
-                                        <option value="" disabled selected>Selecione...</option>
-                                    </select>
-                                    <div id="validacaoMedida" class="invalid-feedback">
-                                        Selecione uma medida.
+                                    <div class="form-group col-6 col-sm-4 col-md-3">
+                                        <label for="medidaItem" class="control-label">Medida</label>
+                                        <select id="medidaItem" asp-items="Html.GetEnumSelectList<MedidaItem>()" class="form-control form-select" aria-describedby="validacaoMedida">
+                                            <option value="" disabled selected>Selecione...</option>
+                                        </select>
+                                        <div id="validacaoMedida" class="invalid-feedback">
+                                            Selecione uma medida.
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="form-group col-md-3">
-                                    <label class="control-label">&nbsp;</label>
-                                    <button type="button" id="btnAddItem" class="btn btn-secondary-app form-control add-row">Adicionar</button>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label">&nbsp;</label>
+                                        <button type="button" id="btnAddItem" class="btn btn-secondary-app form-control add-row">Adicionar</button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <h5 class="subtitulo-section-oferta col-12">
-                                Itens selecionados
-                            </h5>
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>Alimento</th>
-                                        <th>Quantidade</th>
-                                        <th></th>
-                                    </tr>
-                                </thead>
-                                <tbody id="listaItensDoacao">
-                                    @foreach (var item in Model.ItensOferta)
-                                    {
-                                        ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensOferta[{item.ClientId}]";
-                                        <partial name="_ItemDoacaoRow" model="item" />
-                                    }
-                                </tbody>
-                            </table>
-                            <div id="listaItensVazia">
-                                Você ainda não adicionou nenhum alimento para doar.
-							    <div class="text-danger d-none" id="validacaoItens">
-                                    <i class="bi bi-exclamation-circle"></i>
-                                    Você precisa adicionar pelo menos um item para doação.
+
+                            @* Itens selecionados *@
+                            <div class="col-12 itens-selecionados">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Alimento</th>
+                                            <th>Quantidade</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="listaItensDoacao">
+                                        @foreach (var item in Model.ItensOferta)
+                                        {
+                                            ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensOferta[{item.ClientId}]";
+                                            <partial name="_ItemDoacaoRow" model="item" />
+                                        }
+                                    </tbody>
+                                </table>
+                                <div id="listaItensVazia">
+                                    Você ainda não adicionou nenhum alimento para doar.
+                                    <div class="text-danger d-none" id="validacaoItens">
+                                        <i class="bi bi-exclamation-circle"></i>
+                                        Você precisa adicionar pelo menos um item para doação.
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -183,23 +158,23 @@
                 <hr />
 
                 @* Adicionar informações da entrega *@
-                <section id="sectionInfoEntrega">
-                    <h4 class="titulo-section-doacao titulo-section-oferta col-12">Informações para entrega da doação</h4>
+                <section id="sectionInfoEntrega" class="section-doacao">
+                    <h4 class="titulo-section-doacao col-12">Informações para entrega da doação</h4>
 
                     @* Selecionar tipo de entrega *@
-                    <div class="row">
-                        <h5 class="col-12 subtitulo-section-doacao subtitulo-section-oferta">
+                    <div class="row subsection-doacao">
+                        <h5 class="col-12 subtitulo-section-doacao">
                             Selecione a opção de entrega desejada
                         </h5>
                         <div class="col-md-6">
                             <div class="form-check">
                                 <label for="opcaoEntrega" class="form-check-label container-tipo-entrega">
                                     <div>
-                                        <input type="radio" value="0" asp-for="TipoTransporte" id="opcaoEntrega" class="form-check-input" />
+                                        <input type="radio" value="@TipoTransporte.Entrega" asp-for="TipoTransporte" id="opcaoEntrega" class="form-check-input" />
                                     </div>
                                     <div>
                                         <div class="label-transporte">
-                                            Entrega
+                                            @TipoTransporte.Entrega.GetDisplayName()
                                         </div>
                                         <div class="descricao-opcao">
                                             Eu ficarei responsável por entregar a doação no endereço da ONG.
@@ -212,11 +187,11 @@
                             <div class="form-check">
                                 <label for="opcaoRetirada" class="form-check-label container-tipo-entrega">
                                     <div>
-                                        <input type="radio" value="1" asp-for="TipoTransporte" id="opcaoRetirada" class="form-check-input" />
+                                        <input type="radio" value="@TipoTransporte.Retirada" asp-for="TipoTransporte" id="opcaoRetirada" class="form-check-input" />
                                     </div>
                                     <div>
                                         <div class="label-transporte">
-                                            Retirada
+                                            @TipoTransporte.Retirada.GetDisplayName()
                                         </div>
                                         <div class="descricao-opcao">
                                             A ONG ficará responsável por retirar a doação em meu endereço.
@@ -229,8 +204,8 @@
                     </div>
 
                     @* Adicionar opções agendamento da entrega *@
-                    <div class="row">
-                        <h5 class="subtitulo-section-doacao subtitulo-section-oferta col-12">
+                    <div class="row subsection-doacao">
+                        <h5 class="subtitulo-section-doacao col-12">
                             Adicione opções para agendamento
                         </h5>
                         <div class="col-12 add-opcao-agendamento">
@@ -264,34 +239,31 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    @* Opções de agendamento selecionadas *@
-                    <div class="row">
-                        <h5 class="subtitulo-section-doacao subtitulo-section-oferta col-12">
-                            Opções de agendamento
-                        </h5>
-                        <table class="table col-12">
-                            <thead>
-                                <tr>
-                                    <th>Dia da semana</th>
-                                    <th>Horário</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody id="listaOpcoesAgendamento">
-                                @foreach (var opcao in Model.OpcoesAgendamento)
-                                {
-                                    ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
-                                    <partial name="_OpcaoAgendamentoRow" model="opcao" />
-                                }
-                            </tbody>
-                        </table>
-                        <div id="listaAgendaVazia">
-                            Você ainda não adicionou nenhuma opção de agendamento.
-                            <div class="text-danger d-none" id="validacaoAgendamento">
-                                <i class="bi bi-exclamation-circle"></i> 
-                                Você precisa oferecer pelo menos uma opção de agendamento.
+                        @* Opções de agendamento selecionadas *@
+                        <div class="col-12 opcoes-agendamento">
+                            <table class="table col-12">
+                                <thead>
+                                    <tr>
+                                        <th>Dia da semana</th>
+                                        <th>Horário</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="listaOpcoesAgendamento">
+                                    @foreach (var opcao in Model.OpcoesAgendamento)
+                                    {
+                                        ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
+                                        <partial name="_OpcaoAgendamentoRow" model="opcao" />
+                                    }
+                                </tbody>
+                            </table>
+                            <div id="listaAgendaVazia">
+                                Você ainda não adicionou nenhuma opção de agendamento.
+                                <div class="text-danger d-none" id="validacaoAgendamento">
+                                    <i class="bi bi-exclamation-circle"></i>
+                                    Você precisa oferecer pelo menos uma opção de agendamento.
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -299,7 +271,7 @@
 
                 @* Cadastrar oferta *@
                 <div class="form-group">
-                    <input type="submit" value="Cadastrar oferta" class="btn btn-primary-app btn-cadastrar-doacao btn-cadastrar-oferta" id="btnCadastrarOferta" />
+                    <input type="submit" value="Cadastrar oferta" class="btn btn-primary-app btn-cadastrar-doacao" id="btnCadastrarOferta" />
                 </div>
             </form>
             

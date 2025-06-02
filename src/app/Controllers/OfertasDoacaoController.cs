@@ -72,19 +72,6 @@ namespace app.Controllers
             return PartialView("_ItemDoacaoRow", item);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> DeleteItemOferta([FromBody] int id)
-        {
-            var item = await _context.ItensOferta.FindAsync(id);
-            if (item == null)
-            {
-                return NotFound();
-            }
-            _context.ItensOferta.Remove(item);
-            await _context.SaveChangesAsync();
-            return Ok();
-        }
-
         [Authorize(Roles = "Doador")]
         [HttpPost]
         public IActionResult AddOpcaoAgendamentoRow([FromBody] OpcaoAgendamentoOferta opcao)
@@ -98,19 +85,6 @@ namespace app.Controllers
             opcao.ClientId = Guid.NewGuid();
             ViewData.TemplateInfo.HtmlFieldPrefix = $"OpcoesAgendamento[{opcao.ClientId}]";
             return PartialView("_OpcaoAgendamentoRow", opcao);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> DeleteOpcaoAgendamento([FromBody] int id)
-        {
-            var agendamento = await _context.OpcoesAgendamentoOferta.FindAsync(id);
-            if (agendamento == null)
-            {
-                return NotFound();
-            }
-            _context.OpcoesAgendamentoOferta.Remove(agendamento);
-            await _context.SaveChangesAsync();
-            return Ok();
         }
 
         [Authorize(Roles = "Doador")]

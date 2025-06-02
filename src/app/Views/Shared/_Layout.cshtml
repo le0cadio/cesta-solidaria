@@ -153,8 +153,10 @@
                 </nav>
             </header>
 
-            <div class="container content-container">
+            <div class="container-fluid content-container">
                 <main role="main">
+
+                    @* Exibe mensagem de sucesso das ações no topo da página *@
                     @if (TempData["Sucesso"] != null)
                     {
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -163,6 +165,7 @@
                         </div>
                     }
 
+                    @* Exibe mensagem de erro das ações no topo da página *@
                     @if (TempData["Erro"] != null)
                     {
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -170,6 +173,7 @@
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     }
+
                     @RenderBody()
                 </main>
             </div>

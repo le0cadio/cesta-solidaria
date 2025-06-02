@@ -70,10 +70,10 @@
                                     @transacao.Ong.Nome
                                 </td>
                                 <td>
-                                    @transacao.TipoDoacao
+                                    @transacao.TipoDoacao.GetDisplayName()
                                 </td>
                                 <td>
-                                    @transacao.TipoTransporte
+                                    @transacao.TipoTransporte.GetDisplayName()
                                 </td>
                                 <td>
                                     @transacao.DataAgendada.ToString("dd/MM/yyyy") - @transacao.InicioHorarioAgendado.ToString(@"hh\:mm")-@transacao.FimHorarioAgendado.ToString(@"hh\:mm")
@@ -109,10 +109,10 @@
                                 Tipo de doação
                             </th>
                             <th>
-                                Formato de entrega
+                                Agendamento
                             </th>
                             <th>
-                                Agendamento
+                                Justificativa
                             </th>
                             <th></th>
                         </tr>
@@ -128,13 +128,13 @@
                                     @transacao.Ong.Nome
                                 </td>
                                 <td>
-                                    @transacao.TipoDoacao
-                                </td>
-                                <td>
-                                    @transacao.TipoTransporte
+                                    @transacao.TipoDoacao.GetDisplayName()
                                 </td>
                                 <td class="text-danger">
                                     Cancelado
+                                </td>
+                                <td>
+                                    @transacao.JustificativaCancelamento
                                 </td>
                                 <td>
                                     <a asp-action="GerenciarAgendamento" asp-route-id="@transacao.Id" class="btn btn-primary-outline-app">Ver detalhes</a>
@@ -186,10 +186,10 @@
                                     @transacao.Ong.Nome
                                 </td>
                                 <td>
-                                    @transacao.TipoDoacao
+                                    @transacao.TipoDoacao.GetDisplayName()
                                 </td>
                                 <td>
-                                    @transacao.TipoTransporte
+                                    @transacao.TipoTransporte.GetDisplayName()
                                 </td>
                                 <td>
                                     @transacao.DataConclusao?.ToString("dd/MM/yyyy")

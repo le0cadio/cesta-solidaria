@@ -12,20 +12,20 @@
         <h1 class="page-title text-center">
             Gerenciar agendamento de doação
         </h1>
-        @if (TempData["Sucesso"] != null)
-        {
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                @TempData["Sucesso"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        }
 
         <div class="container-agendamento row">
             @* Resumo da doação *@
-            @if (Model.TipoDoacao == TipoDoacao.Oferta)
+            @if (Model.TipoDoacao == TipoDoacao.Oferta && Model.Oferta != null)
             {
                 <div class="resumo col-12">
                     <partial name="_ResumoOfertaPartial" model="Model.Oferta" />
+                </div>
+            }
+
+            @if (Model.TipoDoacao == TipoDoacao.Solicitacao && Model.Solicitacao != null)
+            {
+                <div class="resumo col-12">
+                    <partial name="_ResumoSolicitacaoPartial" model="Model.Solicitacao" />
                 </div>
             }
 

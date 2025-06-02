@@ -1,33 +1,3 @@
-/* 
-
-CONTEÚDOS
-    - Paleta da aplicação
-    - Layouts Compartilhados ( _Layout e _LayoutHome) - aplicados automaticamente
-        - Estrutura das páginas
-        - Barra de navegação
-        - Barra offcanvas
-        - Rodapé
-    - Elementos padrão da aplicação - é necessário adicionar as classes para aplicar
-        - Botões
-        - Links
-        - Mensagens informativas (sucesso/erro)
-    - Páginas específicas - aplicável apenas a funcionalidades específicas
-        - Landing Page
-        - Painel Inicial
-        - Cadastro e Gerenciamento da Conta (Detalhes, Editar e Excluir)
-        - Login
-        - Tipo de Oferta ou Solicitação (Itens/Cestas)
-        - Cadastro de Ofertas e Solicitações
-        - Gerenciar Ofertas e Solicitações 
-        - Editar Ofertas e Solicitações 
-        - Detalhes Ofertas e Solicitações
-        - Listar Doações Disponíveis
-        - Agendar e Gerenciar Agendamento de Doação (Detalhes e Editar)
-        - Listar Agendamentos do Usuário
-        - Cancelar Agendamento
-
-*/
-
 :root {
     --verde-app: #424D1D;
     --verde-app-lighter: rgba(66, 77, 29, 0.75);
@@ -54,8 +24,19 @@ html {
 }
 
 main {
-    margin-top: 2rem;
-    margin-bottom: 3rem;
+    margin: 3rem 1rem;
+}
+
+@media screen and (min-width: 768px) {
+    main {
+        margin: 3rem;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    main {
+        margin: 3rem 5rem;
+    }
 }
 
 a {
@@ -123,6 +104,11 @@ a {
 .navbar-toggler {
     color: var(--verde-app-focus) !important;
 }
+
+.navbar .dropdown-item:active {
+    background-color: var(--verde-app);
+}
+
 
 .navbar-notification .btn {
     padding: 0.25rem 0.75rem;
@@ -248,7 +234,7 @@ footer {
 }
 
 .copyright {
-    color: white;
+    color: var(--off-white-app);
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -278,6 +264,10 @@ footer {
 .footer-small .footer-logo {
     height: 25px;
     margin-right: 0.5rem;
+}
+
+.links a {
+    color: var(--off-white-app);
 }
 
 .redes-sociais {
@@ -327,43 +317,56 @@ footer {
     border-radius: 1rem;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--verde-app);
+}
+
+.form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--verde-app-focus);
 }
 
-.btn-primary-app {
+.btn.btn-primary-app {
     color: white !important;
     background-color: var(--verde-app);
     border-color: var(--verde-app);
 }
 
-.btn-primary-app:hover {
+.btn.btn-primary-app:hover {
     background-color: var(--verde-app-hover);
 }
 
-.btn-primary-outline-app {
+.btn.btn-primary-outline-app {
     background-color: transparent;
     color: var(--verde-app) !important;
     border-color: var(--verde-app);
 }
 
-.btn-primary-outline-app:hover {
+.btn.btn-primary-outline-app:hover {
     background-color: var(--verde-app);
     color: white !important;
 }
 
-.btn-secondary-app {
+.btn.btn-secondary-app {
     color: var(--laranja-app) !important;
     border-color: var(--laranja-app);
+    transition: ease-in-out 0.5s;
 }
 
-.btn-secondary-app:hover {
-    color: var(--marrom-app) !important;
+.btn.btn-secondary-app:hover {
+    color: white !important;
+    background-color: var(--laranja-app);
+    transition: ease-in-out 0.5s;
 }
 
 .btn.btn-secondary-app:focus, .btn.btn-secondary-app:active:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--laranja-app);
+    border-color: var(--laranja-app);
 }
+
+.btn.btn-danger:focus, .btn.btn-outline-danger:focus, .btn.btn-danger:active:focus, .btn.btn-outline-danger:active:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #b02a37;
+}
+
 
 #navLanding .btn {
     padding-left: 1rem;
@@ -380,52 +383,303 @@ footer {
     color: var(--marrom-app);
 }
 
-/* Mensagens informativas (sucesso/erro) */
-.wrapper-sucesso, .wrapper-delete, .wrapper-erro {
-    height: 65vh;
-    align-items: center;
-}
-
-.container-sucesso, .container-delete, .container-erro {
-    padding: 3rem;
-    border-radius: 1.2rem;
-    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: 1.3rem;
-    text-align: center;
-}
-
-.form-delete {
-    row-gap: 1rem;
-}
-
-.container-sucesso i {
-    font-size: 3em;
-    color: green;
-}
-
-.container-erro i {
-    font-size: 3em;
-    color: red;
-}
-
-.container-sucesso .grupo-btn, .container-delete .grupo-btn {
-    display: flex;
-    flex-direction: column;
-    row-gap: 0.3rem;
-}
-
-.container-sucesso .opcao-voltar, .container-erro .opcao-voltar {
-    text-decoration: none;
-    color: #6c757d;
-}
-
 /* PÁGINAS ESPECÍFICAS */
 
 /* Landing Page */
+.landing-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 2rem;
+}
+
+.header-section {
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2em;
+    color: var(--verde-app);
+    text-align: center;
+}
+
+.section-description {
+    font-size: 1.1em;
+}
+
+#sectionHero {
+    text-align: center;
+    row-gap: 1.2rem;
+    min-height: 80vh;
+}
+
+.hero-icon {
+    width: 60px;
+}
+
+.hero-title {
+    font-size: 1.8em;
+    margin-bottom: 0.8rem;
+}
+
+.hero-subtitle {
+    font-size: 1.1em;
+}
+
+@media screen and (min-width: 500px) {
+    .section-title {
+        font-size: 2.2em;
+    }
+
+    .section-description {
+        font-size: 1.2em;
+    }
+
+    .hero-icon {
+        width: 80px;
+    }
+
+    .hero-title {
+        font-size: 2.2em;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2em;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .section-title {
+        font-size: 2.5em;
+    }
+
+    .section-description {
+        font-size: 1.3em;
+    }
+
+    .hero-title {
+        font-size: 2.5em;
+    }
+
+    .hero-subtitle {
+        font-size: 1.5em;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .section-title {
+        font-size: 2.8em;
+    }
+
+    .section-description {
+        font-size: 1.5em;
+    }
+
+    .hero-title {
+        font-size: 3em;
+    }
+
+    .hero-subtitle {
+        font-size: 1.8em;
+    }
+}
+
+#sectionComoFunciona {
+    margin-bottom: 5rem;
+}
+
+.features {
+    row-gap: 2rem;
+    align-items: center;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    row-gap: 1.2rem;
+    column-gap: 1rem;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    padding: 1.8rem;
+    border-radius: 0.75rem;
+    height: 100%;
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--laranja-app);
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.6rem;
+    flex-shrink: 0;
+}
+
+.feature-icon i {
+    font-size: 1.5em;
+    color: white;
+}
+
+.feature-title {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--verde-app);
+}
+
+.feature-description {
+    font-size: 1.2em;
+}
+
+@media screen and (min-width: 992px) {
+    .features {
+        align-items: stretch;
+    }
+
+    .feature {
+        align-items: start;
+        text-align: start;
+    }
+}
+
+#sectionStats {
+    background-color: var(--verde-app);
+    color: var(--off-white-app);
+    position: absolute;
+    right: 0;
+    left: 0;
+}
+
+.stats {
+    row-gap: 2rem;
+    align-items: center;
+    justify-content: center;
+}
+
+@media screen and (min-width: 768px) {
+
+}
+
+.stat {
+    display: flex;
+    column-gap: 1rem;
+    justify-content: center;
+}
+
+.stat i {
+    font-size: 2em;
+}
+
+.stat .number {
+    font-size: 2em;
+    font-weight: 600;
+}
+
+.stat .text {
+    font-size: 1.2em
+}
+
+#sectionDepoimentos {
+    margin-top: 40rem;
+}
+
+@media screen and (min-width: 575px) {
+    #sectionDepoimentos {
+        margin-top: 25rem;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    #sectionDepoimentos {
+        margin-top: 20rem;
+    }
+}
+
+.depoimentos {
+    row-gap: 2rem;
+}
+
+.depoimento {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2rem;
+    justify-content: space-between;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    padding: 1rem 1.2rem;
+    border-radius: 0.75rem;
+    height: 100%;
+}
+
+.depoimento .texto-depoimento i {
+    font-size: 3.5em;
+    color: var(--laranja-app);
+}
+
+.texto-depoimento {
+    font-size: 1.1em;
+}
+
+.autor-depoimento {
+    display: flex;
+    column-gap: 1rem;
+    align-items: center;
+}
+
+.foto-depoimento {
+    height: 5rem;
+    border-radius: 1rem;
+}
+
+.autor-depoimento .nome {
+    font-size: 1.3em;
+    margin-bottom: 0;
+    color: var(--verde-app);
+}
+
+.autor-depoimento .funcao {
+    font-size: 0.9em;
+    color: gray;
+}
+
+#btnCTA {
+    width: 100%;
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+    font-size: 1.2em;
+    border-radius: 1rem;
+    border-width: 2px;
+    font-weight: 600;
+}
+
+@media screen and (min-width: 575px) {
+    .depoimento {
+        padding: 1.2rem 2rem 2.2rem;
+    }
+
+    .texto-depoimento {
+        font-size: 1.2em;
+    }
+
+    .autor-depoimento .funcao {
+        font-size: 1.1em;
+        color: gray;
+    }
+
+    #btnCTA {
+        padding-top: 1.8rem;
+        padding-bottom: 1.8rem;
+        font-size: 2em;
+    }
+
+}
+
+@media screen and (min-width: 992px) {
+    #sectionDepoimentos {
+        margin-top: 20rem;
+    }
+}
 
 
 /* Painel Inicial */
@@ -444,6 +698,11 @@ footer {
     row-gap: 0.8rem;
     height: 100%;
 }
+
+.card-acao:active {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--laranja-app);
+}
+
 
 .titulo-acao {
     display: flex;
@@ -527,6 +786,11 @@ footer {
 
 .header-user {
     text-align: center;
+    margin-bottom: 3rem;
+}
+
+.titulo-cadastro-user {
+    color: var(--verde-app);
 }
 
 .descricao-cadastro-user {
@@ -675,10 +939,20 @@ footer {
     color: var(--laranja-app);
 }
 
+.opcao-cesta:active {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--laranja-app);
+}
+
+
 .opcao-itens {
     border-color: var(--verde-app);
     color: var(--verde-app);
 }
+
+.opcao-itens:active {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--verde-app);
+}
+
 
 .opcao-cesta:hover {
     background-color: var(--laranja-app);
@@ -690,13 +964,8 @@ footer {
     color: white;
 }
 
-.text-verde-app {
-    color: var(--verde-app) !important;
-}
-
-
-/* Cadastro de Ofertas e Solicitações */
-.header-doacao, .header-oferta {
+/* Cadastro e Gerenciamento de Ofertas e Solicitações */
+.header-doacao {
     text-align: center;
     margin-bottom: 2.5rem;
 }
@@ -705,7 +974,7 @@ footer {
     margin-bottom: 0.8rem;
 }
 
-.container-doacao, .container-form-doacao, .container-form-oferta {
+.container-doacao, .container-form-doacao {
     padding: 3rem;
     border-radius: 1.2rem;
     box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
@@ -720,24 +989,44 @@ footer {
     width: 100%;
 }
 
-.form-doacao, .form-oferta {
+.form-doacao {
     display: flex;
     flex-direction: column;
     row-gap: 1.5rem;
 }
 
-.titulo-section-doacao, .titulo-section-oferta {
+.section-doacao {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.7rem;
+}
+
+.subsection-doacao {
+    row-gap: 1rem;
+}
+
+.titulo-section-doacao {
     text-align: center;
 }
 
-.btn-cadastrar-doacao, .btn-cadastrar-oferta {
+.subtitulo-section-doacao {
+    text-align: center;
+}
+
+@media screen and (min-width: 768px) {
+    .subtitulo-section-doacao {
+        text-align: start;
+    }
+}
+
+.btn-cadastrar-doacao {
     width: 100%;
     font-size: 1.1em;
     margin-top: 0.8rem;
     margin-bottom: 0.5rem;
 }
 
-.opcao-cancelar, .opcao-cancelar-oferta {
+.opcao-cancelar {
     text-align: center;
 }
 
@@ -745,8 +1034,7 @@ footer {
     align-items: center;
 }
 
-.img-placeholder-cesta {
-    width: 100%;
+.img-cesta-alimentos {
     border-radius: 1rem;
 }
 
@@ -755,8 +1043,8 @@ footer {
 }
 
 .input-qtde-cestas label {
-    font-size: 1.2em;
-    font-weight: bold;
+    font-size: 1.1em;
+    font-weight: 700;
 }
 
 .input-qtde-cestas input {
@@ -781,6 +1069,10 @@ footer {
     cursor: pointer;
 }
 
+.container-tipo-entrega:active {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--laranja-app);
+}
+
 .container-tipo-entrega label {
     font-size: 1.1em;
     font-weight: 600;
@@ -801,22 +1093,6 @@ footer {
 #sectionInfoEntrega .form-check-input {
     margin-left: 0;
 }
-
-#sectionInfoEntrega, #sectionItensAvulsos {
-    display:flex;
-    flex-direction: column;
-    row-gap: 2rem;
-}
-
-
-/* Gerenciar Ofertas e Solicitações */
-
-
-/* Editar Ofertas e Solicitações */
-
-
-/* Detalhes Ofertas e Solicitações */
-
 
 /* Listar Doações Disponíveis */
 .cards-doacoes {
@@ -876,7 +1152,6 @@ footer {
 .wrapper-doacao-disponivel .subtitle {
     color: var(--verde-app-lighter);
 }
-
 
 /* Agendar e Gerenciar Agendamento da Doação */
 .container-agendamento {
