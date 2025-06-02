@@ -8,31 +8,32 @@
 
 @if (Model != null && Model.Any())
 {
-    <div class="row cards-solicitacoes">
+    <div class="row cards-doacoes">
         @foreach (var solicitacao in Model)
         {
             <div class="col-md-6 col-xl-4">
-                <div class="card card-solicitacao shadow-sm">
+                <div class="card card-doacao shadow-sm">
                     <div class="card-body">
                         <h5 class="card-title mb-2">
                             @(solicitacao.IsCestaCompleta ? "Solicitação de Cestas Completas" : "Solicitação de Itens Não Perecíveis")
                         </h5>
                         <h6 class="card-subtitle pb-3 mb-3 border-bottom">
-                            @solicitacao.NomeOng
+                            @solicitacao.UsuarioOng?.Nome
                         </h6>
                         <ul>
-                            @if (!solicitacao.IsCestaCompleta)
+                            @if (!solicitacao.IsCestaCompleta && solicitacao.ItensSolicitacao?.Any() == true)
                             {
                                 <li>
                                     <i class="bi bi-list-task"></i>
-                                    @foreach (var item in solicitacao.ItensSolicitados.Distinct())
-                                    {
-                                        @item.GetDisplayName()
-                                        @if(item != solicitacao.ItensSolicitados.Last()) 
-                                        {
-                                            <text>, </text>
-                                        }
+                                    @{
+                                        var itensAgrupados = solicitacao.ItensSolicitacao
+                                        .GroupBy(i => i.Alimento)
+                                        .Select(g => $"{g.Key.GetDisplayName()} ({g.Sum(x => x.QtdeItem)})")
+                                        .ToList();
+
+                                        var listaFormatada = string.Join(", ", itensAgrupados);
                                     }
+                                    @Html.Raw(listaFormatada)
                                 </li>
                             }
 
@@ -40,15 +41,8 @@
                             {
                                 <li>
                                     <i class="bi bi-box2-heart"></i>
-									@solicitacao.QtdeCestas
-									@if (solicitacao.QtdeCestas > 1)
-									{
-										<span>cestas</span>
-									}
-									else
-									{
-										<span>cesta</span>
-									}
+                                    @solicitacao.QtdeCestas
+                                    <span>@(solicitacao.QtdeCestas == 1 ? "cesta" : "cestas")</span>
                                 </li>
                             }
 
@@ -58,10 +52,10 @@
                             </li>
                             <li>
                                 <i class="bi bi-geo-alt"></i>
-                                Cidade, Estado
+                                @solicitacao.UsuarioOng?.Cidade/@solicitacao.UsuarioOng?.Estado
                             </li>
                         </ul>
-                        <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#detalhes-solicitacao-@solicitacao.Id">Ver detalhes</button>
+                        <button class="btn btn-primary-outline-app" data-bs-toggle="modal" data-bs-target="#detalhes-solicitacao-@solicitacao.Id">Ver detalhes</button>
                     </div>
                 </div>
             </div>
@@ -73,7 +67,7 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <partial name="_DetalhesParaDoadoresPartial" model="solicitacao"/>
+                            <partial name="_DetalhesParaDoadoresPartial" model="solicitacao" />
                         </div>
                     </div>
                 </div>
@@ -81,9 +75,7 @@
         }
     </div>
 }
-
 else
 {
     <p>Não há solicitações de doação disponíveis no momento.</p>
 }
-

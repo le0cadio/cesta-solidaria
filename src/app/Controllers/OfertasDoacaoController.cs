@@ -25,22 +25,20 @@ namespace app.Controllers
         }
 
         [Authorize(Roles = "Doador")]
-        public IActionResult Create(bool? isCestaCompleta)
+        public IActionResult CriarOferta(bool isCestaCompleta)
         {
-            if (isCestaCompleta == true)
+            var oferta = new OfertaDoacao
             {
-                return View("Create", new OfertaDoacao { IsCestaCompleta = true });
-            }
-            else
-            {
-                return View("Create", new OfertaDoacao { IsCestaCompleta = false });
-            }
+                IsCestaCompleta = isCestaCompleta,
+            };
+
+            return View(oferta);
         }
 
         [Authorize(Roles = "Doador")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(OfertaDoacao ofertaDoacao)
+        public async Task<IActionResult> CriarOferta(OfertaDoacao ofertaDoacao)
         {
             if (ModelState.IsValid)
             {
@@ -50,8 +48,12 @@ namespace app.Controllers
                 ofertaDoacao.Status = Status.Pendente;
                 _context.Add(ofertaDoacao);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(CreateConfirmed));
+
+                TempData["Sucesso"] = "Oferta de doação criada com sucesso!";
+                return RedirectToAction("Details", new { id = ofertaDoacao.Id });
             }
+
+            TempData["Erro"] = "Ocorreu um erro ao criar a oferta. Verifique os dados e tente novamente.";
             return View(ofertaDoacao);
         }
 
@@ -61,13 +63,26 @@ namespace app.Controllers
         {
             if (!ModelState.IsValid)
             {
-                ViewBag.Message = "Ocorreu um erro ao cadastrar sua oferta. Tente novamente.";
-                return BadRequest(ModelState);
+                ViewBag.Message = "Selecione pelo menos um alimento válido e sua medida.";
+                return BadRequest();
             }
 
             item.ClientId = Guid.NewGuid();
             ViewData.TemplateInfo.HtmlFieldPrefix = $"ItensOferta[{item.ClientId}]";
             return PartialView("_ItemDoacaoRow", item);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteItemOferta([FromBody] int id)
+        {
+            var item = await _context.ItensOferta.FindAsync(id);
+            if (item == null)
+            {
+                return NotFound();
+            }
+            _context.ItensOferta.Remove(item);
+            await _context.SaveChangesAsync();
+            return Ok();
         }
 
         [Authorize(Roles = "Doador")]
@@ -85,10 +100,17 @@ namespace app.Controllers
             return PartialView("_OpcaoAgendamentoRow", opcao);
         }
 
-        [Authorize(Roles = "Doador")]
-        public IActionResult CreateConfirmed()
+        [HttpPost]
+        public async Task<IActionResult> DeleteOpcaoAgendamento([FromBody] int id)
         {
-            return View();
+            var agendamento = await _context.OpcoesAgendamentoOferta.FindAsync(id);
+            if (agendamento == null)
+            {
+                return NotFound();
+            }
+            _context.OpcoesAgendamentoOferta.Remove(agendamento);
+            await _context.SaveChangesAsync();
+            return Ok();
         }
 
         [Authorize(Roles = "Doador")]
@@ -97,31 +119,35 @@ namespace app.Controllers
             ViewBag.NomeDoador = User.FindFirstValue(ClaimTypes.Name);
 
             var oferta = await _context.OfertasDoacao
+                .Include(o => o.UsuarioDoador)
                 .Include(o => o.ItensOferta)
                 .Include(o => o.OpcoesAgendamento)
                 .FirstOrDefaultAsync(o => o.Id == id);
 
             if (oferta == null)
             {
-                return NotFound();
+                TempData["Erro"] = "Oferta de doação não encontrada.";
+                return RedirectToAction(nameof(GerenciarOfertas));
             }
 
             return View(oferta);
         }
 
         [Authorize(Roles = "Doador")]
-        // Ação para exibir o formulário de edição
         public async Task<IActionResult> Edit(int id)
         {
             var oferta = await _context.OfertasDoacao
+                .Include(o => o.UsuarioDoador)
                 .Include(o => o.ItensOferta)
                 .Include(o => o.OpcoesAgendamento)
                 .FirstOrDefaultAsync(o => o.Id == id);
 
             if (oferta == null)
             {
-                return NotFound();
+                TempData["Erro"] = "Oferta de doação não encontrada.";
+                return RedirectToAction(nameof(GerenciarOfertas));
             }
+
             return View(oferta);
         }
 
@@ -131,63 +157,49 @@ namespace app.Controllers
         public async Task<IActionResult> Edit(int id, OfertaDoacao ofertaDoacao)
         {
             if (id != ofertaDoacao.Id)
-            {
                 return NotFound();
-            }
 
-            var usuarioOriginal = await _context.Usuarios.FindAsync(ofertaDoacao.IdUsuarioDoador);
-            if (usuarioOriginal == null)
+            var ofertaExistente = await _context.OfertasDoacao
+                .Include(o => o.ItensOferta)
+                .Include(o => o.OpcoesAgendamento)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
+            if (ofertaExistente == null)
+                return NotFound();
+
+            // Atualiza campos simples
+            ofertaExistente.QtdeCestas = ofertaDoacao.QtdeCestas;
+
+            // Atualiza ItensOferta
+            _context.ItensOferta.RemoveRange(ofertaExistente.ItensOferta);
+            ofertaExistente.ItensOferta = ofertaDoacao.ItensOferta;
+
+            // Atualiza OpcoesAgendamento
+            _context.OpcoesAgendamentoOferta.RemoveRange(ofertaExistente.OpcoesAgendamento);
+            ofertaExistente.OpcoesAgendamento = ofertaDoacao.OpcoesAgendamento;
+
+            if (ModelState.IsValid)
             {
-                return NotFound("Usuário doador não encontrado.");
-            }
-
-            ofertaDoacao.UsuarioDoador = null;
-
-            try
-            {
-                _context.Update(ofertaDoacao);
-
-                foreach (var opcao in ofertaDoacao.OpcoesAgendamento)
+                try
                 {
-                    var opcaoExistente = await _context.OpcoesAgendamentoOferta
-                        .FirstOrDefaultAsync(o => o.Id == opcao.Id);
-
-                    if (opcaoExistente != null)
-                    {
-                        opcaoExistente.DiaDaSemana = opcao.DiaDaSemana;
-                        opcaoExistente.HorarioInicio = opcao.HorarioInicio;
-                        opcaoExistente.HorarioFinal = opcao.HorarioFinal;
-                        _context.Update(opcaoExistente); 
-                    }
+                    await _context.SaveChangesAsync();
+                    TempData["Sucesso"] = "Oferta de doação atualizada com sucesso!";
+                    return RedirectToAction("Details", new { id = ofertaDoacao.Id });
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!OfertaDoacaoExists(ofertaDoacao.Id))
+                        return NotFound();
                     else
-                    {
-                        _context.Add(opcao); 
-                    }
-                }
-
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!OfertaDoacaoExists(ofertaDoacao.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
+                        throw;
                 }
             }
 
-            return RedirectToAction(nameof(GerenciarOfertas));
-        }
-        private bool OfertaDoacaoExists(int id)
-        {
-            throw new NotImplementedException();
+            TempData["Erro"] = "Ocorreu um erro ao atualizar a oferta. Verifique os dados e tente novamente.";
+            return RedirectToAction("Edit", new { id = ofertaDoacao.Id });
         }
 
         [Authorize(Roles = "Doador")]
-        // GET: OfertasDoacao/Gerenciar
         public async Task<IActionResult> GerenciarOfertas()
         {
             var idDoador = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
@@ -202,7 +214,6 @@ namespace app.Controllers
         }
 
         [Authorize(Roles = "Doador")]
-        // GET: OfertasDoacao/Cancelar
         public async Task<IActionResult> Cancelar(int id)
         {
             var oferta = await _context.OfertasDoacao.FindAsync(id);
@@ -215,7 +226,6 @@ namespace app.Controllers
         }
 
         [Authorize(Roles = "Doador")]
-        // POST: OfertasDoacao/Cancelar
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Cancelar(int id, string justificativaCancelamento)
@@ -232,19 +242,32 @@ namespace app.Controllers
             _context.Update(oferta);
             await _context.SaveChangesAsync();
 
+            TempData["Sucesso"] = "Solicitação cancelada com sucesso.";
             return RedirectToAction(nameof(GerenciarOfertas));
         }
 
         [Authorize(Roles = "ONG")]
-        public IActionResult ListarOfertasParaOngs()
-		{
-		var ofertasDisponiveis = _context.OfertasDoacao
-        	.Where(o => o.Status == Status.Pendente)
-			.Include(o => o.UsuarioDoador)
-			.Include(o => o.ItensOferta)
-			.ToList();
-			
-		return View(ofertasDisponiveis);
+        public async Task<IActionResult> ListarOfertasParaOngs()
+        {
+            var idUsuarioLogado = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var usuarioLogado = await _context.Usuarios.FindAsync(idUsuarioLogado);
+
+            var ofertasDisponiveis = await _context.OfertasDoacao
+                .Where(o => o.UsuarioDoador.Estado == usuarioLogado.Estado &&
+                            o.Status == Status.Pendente) // Exibe apenas ofertas pendentes do mesmo estado
+                .Where(o => o.Status == Status.Pendente) 
+                .Include(o => o.UsuarioDoador)
+                .Include(o => o.ItensOferta)
+                .Include(o => o.OpcoesAgendamento)
+                .ToListAsync();
+
+            return View(ofertasDisponiveis);
         }
-	} 
+        private bool OfertaDoacaoExists(int id)
+        {
+            return _context.OfertasDoacao.Any(e => e.Id == id);
+        }
+
+    }
+
 }

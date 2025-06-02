@@ -1,4 +1,5 @@
 ﻿@model app.Models.Usuario
+@using app.Enums
 
 <div class="form-group col-12">
     <div class="container-endereco row">
@@ -29,7 +30,9 @@
             <span asp-validation-for="Cidade" class="text-danger"></span>
         </div>
         <div class="form-group form-floating col-md-6">
-            <input asp-for="Estado" class="form-control" placeholder="Estado" />
+            <select asp-for="Estado" asp-items="Html.GetEnumSelectList<Estado>()" class="form-control form-select">
+                <option value="" disabled selected>Selecione...</option>
+            </select>
             <label asp-for="Estado" class="control-label"></label>
             <span asp-validation-for="Estado" class="text-danger"></span>
         </div>

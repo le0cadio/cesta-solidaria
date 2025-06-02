@@ -1,3 +1,33 @@
+/* 
+
+CONTEÚDOS
+    - Paleta da aplicação
+    - Layouts Compartilhados ( _Layout e _LayoutHome) - aplicados automaticamente
+        - Estrutura das páginas
+        - Barra de navegação
+        - Barra offcanvas
+        - Rodapé
+    - Elementos padrão da aplicação - é necessário adicionar as classes para aplicar
+        - Botões
+        - Links
+        - Mensagens informativas (sucesso/erro)
+    - Páginas específicas - aplicável apenas a funcionalidades específicas
+        - Landing Page
+        - Painel Inicial
+        - Cadastro e Gerenciamento da Conta (Detalhes, Editar e Excluir)
+        - Login
+        - Tipo de Oferta ou Solicitação (Itens/Cestas)
+        - Cadastro de Ofertas e Solicitações
+        - Gerenciar Ofertas e Solicitações 
+        - Editar Ofertas e Solicitações 
+        - Detalhes Ofertas e Solicitações
+        - Listar Doações Disponíveis
+        - Agendar e Gerenciar Agendamento de Doação (Detalhes e Editar)
+        - Listar Agendamentos do Usuário
+        - Cancelar Agendamento
+
+*/
+
 :root {
     --verde-app: #424D1D;
     --verde-app-lighter: rgba(66, 77, 29, 0.75);
@@ -8,13 +38,12 @@
     --off-white-app: #F2E0D0;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--verde-app-focus);
-}
+/* SHARED LAYOUTS */
 
+/* Estrutura da página */
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 .page-wrapper {
@@ -33,19 +62,273 @@ a {
     text-decoration: none;
 }
 
+/* Barra de navegação */
+.navbar .container-fluid {
+    row-gap: 1.2rem;
+}
+
+.navbar {
+    padding: 1rem;
+}
+
+@media screen and (min-width: 576px) {
+    .navbar {
+        padding: 1rem 2rem;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .navbar {
+        padding: 1rem 3rem;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    #navLanding .navbar-nav {
+        align-items: center;
+    }
+}
+
+.navbar-logo {
+    height: 25px;
+}
+
+.navbar-logo-reduzida {
+    height: 2.3rem;
+}
+
+.nav-link.btn {
+    margin: 0.3rem 0;
+    width: max-content;
+}
+
+@media screen and (min-width: 768px) {
+    .nav-link.btn {
+        margin: 0 0.3rem;
+    }
+}
+
+.nav-item-group {
+    display: flex;
+    align-items: center;
+    column-gap: 0.5rem;
+}
+
+.nav-item .btn-logout i {
+    color: var(--laranja-app);
+    font-size: 1.4em;
+    display: block;
+}
+
+.navbar-toggler {
+    color: var(--verde-app-focus) !important;
+}
+
+.navbar-notification .btn {
+    padding: 0.25rem 0.75rem;
+    font-size: 1.25rem;
+    color: var(--verde-app); 
+    border-color: rgba(0, 0, 0, .1);
+    border-radius: 0.25rem;
+}
+
+.navbar-notification .rounded-circle {
+    background-color: var(--laranja-app);
+    padding: 0.4rem;
+}
+
+#listaNotificacoes {
+    width: 85vw;
+}
+
+@media screen and (min-width: 576px) {
+    #listaNotificacoes {
+        width: 30rem;
+    }
+}
+
+.notificacao, .sem-notificacao, .dropdown-footer {
+    padding: 0.5rem 1rem;
+}
+
+.notificacao.lida {
+    color: gray;
+}
+
+.lida .link-detalhes {
+    color: gray;
+}
+
+.btn-marcar-como-lida, .btn-excluir-notificacao {
+    border: none;
+    background: transparent;
+    color: gray;
+    font-size: 0.9rem;
+}
+
+.btn-marcar-como-lida:hover, #btnLerTodas:hover {
+    color: green;
+}
+
+.btn-excluir-notificacao:hover, #btnExcluirTodas:hover {
+    color: red;
+}
+
+.icon-nao-lida {
+    font-size: 0.75rem;
+    color: var(--laranja-app);
+}
+
+.dropdown-footer a {
+    font-size: 0.75em;
+    color: gray
+}
+
+.dropdown-footer a {
+    text-decoration: underline;
+}
+
+/* Barra offcanvas */
+.offcanvas-title {
+    color: var(--verde-app);
+}
+
+.offcanvas-header {
+    padding: 2rem 2rem;
+}
+
+.offcanvas-body {
+    padding: 1rem 2rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.offcanvas-footer {
+    padding-top: 1rem;
+}
+
+.nav-item i {
+    color: var(--laranja-app);
+    margin-right: 0.5rem;
+}
+
+.navbar-logout {
+    color: var(--verde-app);
+    font-weight: 600;
+}
+
+.navbar-logout i {
+    color: var(--verde-app);
+    margin-right: 0.5rem;
+}
+
+.navbar-logout:hover {
+    color: var(--laranja-app);
+}
+
+/* Rodapé */
+footer {
+    width: 100%;
+    padding: 1.2rem 3rem;
+    background-color: var(--verde-app);
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 1.5rem;
+}
+
+@media screen and (min-width: 500px) {
+    .footer-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.copyright {
+    color: white;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    row-gap: 0.5rem;
+}
+
+@media screen and (min-width: 500px) {
+    .copyright {
+        flex-direction: row;
+    }
+}
+
+.footer-logo {
+    height: 32px;
+    margin-right: 0.5rem;
+}
+
+.footer-small {
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+.footer-small .footer-container, .footer-small .copyright {
+    flex-direction: row;
+}
+
+.footer-small .footer-logo {
+    height: 25px;
+    margin-right: 0.5rem;
+}
+
+.redes-sociais {
+    display: flex;
+    column-gap: 0.5rem;
+}
+
+.redes-sociais .btn-icon {
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--verde-app);
+    border: 1px solid white;
+    color: var(--off-white-app);
+    background-color: transparent;
+}
+
+.redes-sociais .btn-icon:hover {
+    color: var(--verde-app);
+    background-color: var(--off-white-app);
+}
+
+/* ELEMENTOS PADRÃO DAS PÁGINAS */
+
+.page-title {
+    color: var(--verde-app);
+    margin-bottom: 2.5rem;
+    font-size: 2em;
+    text-align: center;
+}
+
+@media screen and (min-width: 768px) {
+    .page-title {
+        font-size: 2.2em;
+    }
+}
+
+/* Botões */
+.btn {
+    border-radius: 0.5rem;
+}
+
 .modal-content {
     border-radius: 1rem;
 }
 
-/* Estilo Título da Página */
-.page-title {
-    margin-bottom: 3rem;
-    text-align: center;
-}
-
-/* Estilo dos botões */
-.btn {
-    border-radius: 0.5rem;
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--verde-app-focus);
 }
 
 .btn-primary-app {
@@ -56,10 +339,6 @@ a {
 
 .btn-primary-app:hover {
     background-color: var(--verde-app-hover);
-}
-
-.btn.btn-primary-app:focus, .btn.btn-primary-app:active:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--verde-app);
 }
 
 .btn-primary-outline-app {
@@ -91,106 +370,7 @@ a {
     padding-right: 1rem;
 }
 
-/* Estilo da barra de navegação */
-
-.navbar .container-fluid {
-    row-gap: 1.2rem;
-}
-
-.navbar {
-    padding: 1rem;
-}
-
-@media screen and (min-width: 576px) {
-    .navbar {
-        padding: 1rem 2rem;
-    }
-}
-
-@media screen and (min-width: 992px) {
-    .navbar {
-        padding: 1rem 3rem;
-    }
-}
-
-@media screen and (min-width: 768px) {
-    #navLanding .navbar-nav {
-        align-items: center;
-    }
-}
-
-.navbar-logo {
-    height: 25px;
-}
-
-.nav-link.btn {
-    margin: 0.3rem 0;
-    width: max-content;
-}
-
-@media screen and (min-width: 768px) {
-    .nav-link.btn {
-        margin: 0 0.3rem;
-    }
-}
-
-.nav-item-group {
-    display: flex;
-    align-items: center;
-    column-gap: 0.5rem;
-}
-
-.nav-item .btn-logout i {
-    color: var(--laranja-app);
-    font-size: 1.4em;
-    display: block;
-}
-
-.navbar-toggler {
-    color: var(--verde-app-focus) !important;
-}
-
-/* Estilo da barra offcanvas */
-
-.offcanvas-title {
-    color: var(--verde-app);
-}
-
-.offcanvas-header {
-    padding: 2rem 2rem;
-}
-
-.offcanvas-body {
-    padding: 1rem 2rem 2rem 2rem;
-    display: flex;
-    flex-direction: column;
-}
-
-.offcanvas-footer {
-    padding-top:1rem;
-}
-
-.nav-item i {
-    color: var(--laranja-app);
-    margin-right: 0.5rem;
-}
-
-.navbar-logout {
-    color: var(--verde-app);
-    font-weight: 600;
-}
-
-.navbar-logout i {
-    color: var(--verde-app);
-    margin-right: 0.5rem;
-}
-
-.navbar-logout:hover {
-    color: var(--laranja-app);
-}
-
-/* Estilo de links */
-
+/* Links */
 .link-app {
     color: var(--laranja-app);
     text-decoration: underline;
@@ -200,119 +380,109 @@ a {
     color: var(--marrom-app);
 }
 
-/* Estilo do rodapé 
-   Variações: 
-        .footer-small - rodapé mais estreito
-        .footer-dark - rodapé em tom escuro
-
-*/
-
-footer {
-    width: 100%;
-    padding: 1.2rem 3rem;
+/* Mensagens informativas (sucesso/erro) */
+.wrapper-sucesso, .wrapper-delete, .wrapper-erro {
+    height: 65vh;
+    align-items: center;
 }
 
-.footer-container {
+.container-sucesso, .container-delete, .container-erro {
+    padding: 3rem;
+    border-radius: 1.2rem;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
     display: flex;
     flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    row-gap: 1.5rem;
-}
-
-@media screen and (min-width: 500px) {
-    .footer-container {
-        flex-direction: row;
-        justify-content: space-between;
-    }
-}
-
-.copyright {
-    color: var(--verde-app);
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    row-gap: 0.5rem;
-}
-
-@media screen and (min-width: 500px) {
-    .copyright {
-        flex-direction: row;
-    }
-}
-
-.footer-logo, .footer-logo-dark {
-    height: 32px;
-    margin-right: 0.5rem;
-}
-
-.footer-logo-dark {
-    display: none;
-}
-
-.footer-small {
-    padding: 1rem 2rem;
+    row-gap: 1.3rem;
     text-align: center;
 }
 
-.footer-small .footer-container, .footer-small .copyright {
-    flex-direction: row;
+.form-delete {
+    row-gap: 1rem;
 }
 
-.footer-small .footer-logo, .footer-small .footer-logo-dark {
-    height: 25px;
-    margin-right: 0.5rem;
+.container-sucesso i {
+    font-size: 3em;
+    color: green;
 }
 
-.redes-sociais {
+.container-erro i {
+    font-size: 3em;
+    color: red;
+}
+
+.container-sucesso .grupo-btn, .container-delete .grupo-btn {
     display: flex;
-    column-gap: 0.5rem;
+    flex-direction: column;
+    row-gap: 0.3rem;
 }
 
-.redes-sociais .btn-icon {
-    border: 1px solid var(--verde-app);
-    height: 32px;
-    width: 32px;
-    border-radius: 50%;
+.container-sucesso .opcao-voltar, .container-erro .opcao-voltar {
+    text-decoration: none;
+    color: #6c757d;
+}
+
+/* PÁGINAS ESPECÍFICAS */
+
+/* Landing Page */
+
+
+/* Painel Inicial */
+.container-acoes {
+    row-gap: 2rem;
+}
+
+.card-acao {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    padding: 2rem 1.2rem;
+    border: 1px solid var(--laranja-app);
+    border-radius: 10px;
+    background: transparent;
+    text-align: center;
+    row-gap: 0.8rem;
+    height: 100%;
+}
+
+.titulo-acao {
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    row-gap: 0.8rem;
     color: var(--verde-app);
-    background-color: transparent;
 }
 
-.redes-sociais .btn-icon:hover {
-    color: var(--off-white-app);
-    background-color: var(--verde-app);
+.titulo-acao .icon-container {
+    border: 1px solid var(--laranja-app);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%
 }
 
-footer.footer-dark {
-    background-color: var(--verde-app);
+.titulo-acao i {
+    font-size: 1.6em;
+    color: var(--laranja-app);
 }
 
-footer.footer-dark .copyright {
+.card-acao:hover .icon-container {
+    background-color: var(--laranja-app);
+}
+
+.card-acao:hover i {
     color: white;
 }
 
-footer.footer-dark .footer-logo {
-    display: none;
+.descricao-acao {
+    font-size: 1.1em;
+    color: black;
 }
 
-footer.footer-dark .footer-logo-dark {
-    display: inline-flex;
-}
 
-.footer-dark .redes-sociais .btn-icon {
-    border: 1px solid white;
-    color: var(--off-white-app);
-    background-color: transparent;
-}
-
-.footer-dark .redes-sociais .btn-icon:hover {
-    color: var(--verde-app);
-    background-color: var(--off-white-app);
-}
-
-/* Estilos Usuarios */
+/* Cadastro e gerenciamento da conta */
 #modalCadastro .modal-body {
     padding: 1rem 2rem 3rem;
 }
@@ -353,12 +523,6 @@ footer.footer-dark .footer-logo-dark {
 .btn-tipo-cadastro {
     font-size: 1.1em;
     padding: 0.6rem;
-}
-
-.wrapper-user {
-    display: flex;
-    flex-direction: column;
-    row-gap: 2rem;
 }
 
 .header-user {
@@ -418,57 +582,16 @@ footer.footer-dark .footer-logo-dark {
     margin-top: 1rem;
 }
 
-.wrapper-sucesso, .wrapper-delete, .wrapper-erro {
-    height: 65vh;
-    align-items: center;
-}
-
-.container-sucesso, .container-delete, .container-erro {
-    padding: 3rem;
-    border-radius: 1.2rem;
-    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: 1.3rem;
-    text-align: center;
-}
-
-.form-delete {
-    row-gap: 1rem;
-}
-
-.container-sucesso i {
-    font-size: 3em;
-    color: green;
-}
-
-.container-erro i {
-    font-size: 3em;
-    color: red;
-}
-
-.container-sucesso .grupo-btn, .container-delete .grupo-btn {
-    display: flex;
-    flex-direction: column;
-    row-gap: 0.3rem;
-}
-
-.container-sucesso .opcao-login, .container-erro .opcao-login {
-    font-size: 1.1em;
-}
-
-.container-sucesso .opcao-voltar, .container-erro .opcao-voltar {
-    text-decoration: none;
-    color: #6c757d;
-}
-
 .btn-tipo-cadastro {
     font-size: 1.1em;
     padding: 0.6rem;
 }
 
+.opcao-login {
+    font-size: 1.1em;
+}
+
+/* Login */
 .wrapper-login {
     display: flex;
     flex-direction: column;
@@ -495,10 +618,12 @@ footer.footer-dark .footer-logo-dark {
  }
 
 .opcao-fazer-cadastro {
+    margin-top: 0.5rem;
     text-align: center;
 }
 
 .esqueci-senha {
+    margin-top: 0.5rem;
     text-align: end;
 }
 
@@ -515,35 +640,33 @@ footer.footer-dark .footer-logo-dark {
     margin: 0.5rem;
 }
 
-/* Estilos OfertasDoacao */
-.wrapper-tipo-oferta {
+
+/* Tipo de Oferta ou Solicitação (Itens/Cestas) */
+.wrapper-tipo-doacao {
     padding-bottom: 2rem;
 }
 
-.wrapper-tipo-oferta .header {
+.wrapper-tipo-doacao .header {
     text-align: center;
     margin-bottom: 2rem
 }
 
-.opcoes-oferta {
+.opcoes-doacao {
     row-gap: 1rem;
 }
 
-.opcao-oferta {
+.opcao-doacao {
     font-size: 1.2em;
     display: flex;
     column-gap: 0.8rem;
     height: 100%;
     align-items: center;
-}
-
-.opcao-oferta {
     border: 1px solid;
     border-radius: 8px;
     padding: 0.3rem 0.7rem;
 }
 
-.opcao-oferta i {
+.opcao-doacao i {
     font-size: 1.7em;
 }
 
@@ -567,41 +690,54 @@ footer.footer-dark .footer-logo-dark {
     color: white;
 }
 
-
-.wrapper-oferta {
-    display: flex;
-    flex-direction: column;
-    row-gap: 2rem;
+.text-verde-app {
+    color: var(--verde-app) !important;
 }
 
-.header-oferta {
+
+/* Cadastro de Ofertas e Solicitações */
+.header-doacao, .header-oferta {
     text-align: center;
+    margin-bottom: 2.5rem;
 }
 
-.container-form-oferta {
+.wrapper-doacao .page-title {
+    margin-bottom: 0.8rem;
+}
+
+.container-doacao, .container-form-doacao, .container-form-oferta {
     padding: 3rem;
     border-radius: 1.2rem;
     box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
 }
 
-.form-oferta {
+.container-doacao ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.container-doacao .grupo-btn .btn {
+    width: 100%;
+}
+
+.form-doacao, .form-oferta {
     display: flex;
     flex-direction: column;
     row-gap: 1.5rem;
 }
 
-.titulo-section-oferta {
+.titulo-section-doacao, .titulo-section-oferta {
     text-align: center;
 }
 
-.btn-cadastrar-oferta {
+.btn-cadastrar-doacao, .btn-cadastrar-oferta {
     width: 100%;
     font-size: 1.1em;
     margin-top: 0.8rem;
     margin-bottom: 0.5rem;
 }
 
-.opcao-cancelar-oferta {
+.opcao-cancelar, .opcao-cancelar-oferta {
     text-align: center;
 }
 
@@ -631,16 +767,27 @@ footer.footer-dark .footer-logo-dark {
     width: 100%;
 }
 
+.form-check {
+    padding-left: 0;
+}
+
 .container-tipo-entrega {
     background-color: transparent;
     border: 1px solid var(--laranja-app);
     padding: 1rem;
     display: flex;
     column-gap: 0.5rem;
-    border-radius: 1rem
+    border-radius: 1rem;
+    cursor: pointer;
 }
 
-.container-tipo-entrega label{
+.container-tipo-entrega label {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--laranja-app);
+}
+
+.container-tipo-entrega .label-transporte {
     font-size: 1.1em;
     font-weight: 600;
     color: var(--laranja-app);
@@ -661,60 +808,144 @@ footer.footer-dark .footer-logo-dark {
     row-gap: 2rem;
 }
 
-/* Estilo Solicitações Disponíveis */
-.cards-solicitacoes {
+
+/* Gerenciar Ofertas e Solicitações */
+
+
+/* Editar Ofertas e Solicitações */
+
+
+/* Detalhes Ofertas e Solicitações */
+
+
+/* Listar Doações Disponíveis */
+.cards-doacoes {
     row-gap: 1.5rem;
 }
 
-.card-solicitacao {
+.card-doacao {
     border-radius: 10px;
     padding: 0.5rem;
     padding-bottom: 1.5rem;
 }
 
-.card-solicitacao .card-title {
-    color: var(--marrom-app);
+.card-doacao .card-title {
+    color: var(--verde-app);
 }
 
-.card-solicitacao .card-subtitle {
-    color: var(--verde-app-lighter);
+.card-doacao .card-subtitle {
+    color: var(--laranja-app);
 }
 
-.card-solicitacao ul {
+.card-doacao ul {
     list-style: none;
     padding-left: 0;
 }
 
-.card-solicitacao i {
+.card-doacao i {
     color: var(--laranja-app);
     margin-right: 0.5rem;
 }
 
-.card-solicitacao .btn {
+.card-doacao .btn {
+    margin-top: 1rem;
     width: 100%;
 }
 
-#wrapperSolicitacaoDisponivel {
+.wrapper-doacao-disponivel {
     padding: 1rem 2rem 3rem 2rem;
 }
 
-#wrapperSolicitacaoDisponivel .header {
+.wrapper-doacao-disponivel .header {
     margin-bottom: 2rem;
     padding-bottom: 1rem;
 }
 
-#wrapperSolicitacaoDisponivel .btn {
+.wrapper-doacao-disponivel .btn {
     width: 100%;
 }
 
-#wrapperSolicitacaoDisponivel .grupo-btn {
+.wrapper-doacao-disponivel .grupo-btn {
     row-gap: 1rem;
 }
 
-#wrapperSolicitacaoDisponivel .title {
+.wrapper-doacao-disponivel .title {
     color: var(--laranja-app);
 }
 
-#wrapperSolicitacaoDisponivel .subtitle {
+.wrapper-doacao-disponivel .subtitle {
     color: var(--verde-app-lighter);
+}
+
+
+/* Agendar e Gerenciar Agendamento da Doação */
+.container-agendamento {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.5rem;
+    padding: 3rem;
+    border-radius: 1.2rem;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+.wrapper-agendamento ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.btn-expandir {
+    background: transparent;
+    border: solid 1px var(--laranja-app);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: var(--laranja-app);
+    transition: ease-in-out 0.5s;
+}
+
+.btn-expandir:not(.collapsed) {
+    transform: rotate(180deg);
+    transition: ease-in-out 0.5s;
+}
+
+#formAgendamento input {
+    margin-left: 0;
+    margin-right: 0.5rem;
+}
+
+#formAgendamento .grupo-btn {
+    margin-top: 3rem;
+}
+
+#formAgendamento .btn {
+    width: 100%;
+}
+
+.wrapper-resumo .grupo-btn {
+    text-align: end;
+    margin-top: 1rem;
+}
+
+.wrapper-resumo .btn {
+    font-size: 1.1em;
+    padding: 0.3rem 2rem;
+}
+
+.subtitulo-agendamento {
+    margin-bottom: 1rem;
+}
+
+.acoes-agendamento {
+    display: flex;
+    justify-content: end;
+    column-gap: 0.5rem;
+}
+
+.acoes-agendamento .btn {
+    padding: 0.3rem 0.8rem;
+    font-size: 1em;
+}
+
+.modal-agendamento .grupo-btn .btn {
+    width: 100%;
 }

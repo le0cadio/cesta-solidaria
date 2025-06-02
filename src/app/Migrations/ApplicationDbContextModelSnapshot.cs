@@ -17,7 +17,7 @@ namespace app.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.7")
+                .HasAnnotation("ProductVersion", "9.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -47,6 +47,60 @@ namespace app.Migrations
                     b.HasIndex("IdOferta");
 
                     b.ToTable("ItemOferta");
+                });
+
+            modelBuilder.Entity("app.Models.ItemSolicitacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Alimento")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MedidaItem")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QtdeItem")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SolicitacaoDoacaoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SolicitacaoDoacaoId");
+
+                    b.ToTable("ItemSolicitacao");
+                });
+
+            modelBuilder.Entity("app.Models.Notificacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataNotificacao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IdUsuario")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsLida")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("TipoNotificacao")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUsuario");
+
+                    b.ToTable("Notificacao");
                 });
 
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
@@ -126,6 +180,9 @@ namespace app.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("DiaDaSemana")
+                        .HasColumnType("int");
+
                     b.Property<string>("DiaSemana")
                         .HasColumnType("nvarchar(max)");
 
@@ -159,10 +216,13 @@ namespace app.Migrations
                     b.Property<DateTime>("DataSolicitacao")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("IdUsuarioOng")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsCestaCompleta")
                         .HasColumnType("bit");
 
-                    b.Property<string>("ItensSolicitados")
+                    b.Property<string>("JustificativaCancelamento")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NomeOng")
@@ -171,12 +231,74 @@ namespace app.Migrations
                     b.Property<int>("QtdeCestas")
                         .HasColumnType("int");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.Property<int>("TipoTransporte")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("IdUsuarioOng");
+
                     b.ToTable("SolicitacaoDoacao");
+                });
+
+            modelBuilder.Entity("app.Models.Transacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataAgendada")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DataConclusao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<TimeSpan>("FimHorarioAgendado")
+                        .HasColumnType("time");
+
+                    b.Property<int>("IdDoador")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("IdOferta")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdOng")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("IdSolicitacao")
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan>("InicioHorarioAgendado")
+                        .HasColumnType("time");
+
+                    b.Property<string>("JustificativaCancelamento")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TipoDoacao")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TipoTransporte")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdDoador");
+
+                    b.HasIndex("IdOferta");
+
+                    b.HasIndex("IdOng");
+
+                    b.HasIndex("IdSolicitacao");
+
+                    b.ToTable("Transacao");
                 });
 
             modelBuilder.Entity("app.Models.Usuario", b =>
@@ -205,10 +327,8 @@ namespace app.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Estado")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                    b.Property<int>("Estado")
+                        .HasColumnType("int");
 
                     b.Property<string>("Nome")
                         .IsRequired()
@@ -323,6 +443,28 @@ namespace app.Migrations
                     b.Navigation("Oferta");
                 });
 
+            modelBuilder.Entity("app.Models.ItemSolicitacao", b =>
+                {
+                    b.HasOne("app.Models.SolicitacaoDoacao", "SolicitacaoDoacao")
+                        .WithMany("ItensSolicitacao")
+                        .HasForeignKey("SolicitacaoDoacaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SolicitacaoDoacao");
+                });
+
+            modelBuilder.Entity("app.Models.Notificacao", b =>
+                {
+                    b.HasOne("app.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("IdUsuario")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
                 {
                     b.HasOne("app.Models.Usuario", "UsuarioDoador")
@@ -347,11 +489,53 @@ namespace app.Migrations
 
             modelBuilder.Entity("app.Models.OpcaoAgendamentoSolicit", b =>
                 {
-                    b.HasOne("app.Models.SolicitacaoDoacao", null)
-                        .WithMany("DatasAgendamento")
+                    b.HasOne("app.Models.SolicitacaoDoacao", "SolicitacaoDoacao")
+                        .WithMany("AgendamentosSolicitacao")
                         .HasForeignKey("SolicitacaoDoacaoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("SolicitacaoDoacao");
+                });
+
+            modelBuilder.Entity("app.Models.SolicitacaoDoacao", b =>
+                {
+                    b.HasOne("app.Models.Usuario", "UsuarioOng")
+                        .WithMany()
+                        .HasForeignKey("IdUsuarioOng");
+
+                    b.Navigation("UsuarioOng");
+                });
+
+            modelBuilder.Entity("app.Models.Transacao", b =>
+                {
+                    b.HasOne("app.Models.Usuario", "Doador")
+                        .WithMany()
+                        .HasForeignKey("IdDoador")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("app.Models.OfertaDoacao", "Oferta")
+                        .WithMany()
+                        .HasForeignKey("IdOferta");
+
+                    b.HasOne("app.Models.Usuario", "Ong")
+                        .WithMany()
+                        .HasForeignKey("IdOng")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("app.Models.SolicitacaoDoacao", "Solicitacao")
+                        .WithMany()
+                        .HasForeignKey("IdSolicitacao");
+
+                    b.Navigation("Doador");
+
+                    b.Navigation("Oferta");
+
+                    b.Navigation("Ong");
+
+                    b.Navigation("Solicitacao");
                 });
 
             modelBuilder.Entity("app.Models.OfertaDoacao", b =>
@@ -363,7 +547,9 @@ namespace app.Migrations
 
             modelBuilder.Entity("app.Models.SolicitacaoDoacao", b =>
                 {
-                    b.Navigation("DatasAgendamento");
+                    b.Navigation("AgendamentosSolicitacao");
+
+                    b.Navigation("ItensSolicitacao");
                 });
 #pragma warning restore 612, 618
         }

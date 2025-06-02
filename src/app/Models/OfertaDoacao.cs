@@ -30,7 +30,7 @@ namespace app.Models
 
         public List<ItemOferta> ItensOferta { get; set; } = new List<ItemOferta>();
 
-        [Required]
+        [Required(ErrorMessage = "Selecione uma forma de transporte da doação.")]
         public TipoTransporte TipoTransporte { get; set; }
 
         public ICollection<OpcaoAgendamentoOferta> OpcoesAgendamento { get; set; } = new List<OpcaoAgendamentoOferta>();

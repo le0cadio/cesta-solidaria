@@ -8,8 +8,23 @@
 
 <div class="row justify-content-center">
     <div class="wrapper-login col-md-8 col-lg-6 col-xl-5">
+        @if (TempData["Sucesso"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Sucesso"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
         <div class="container-form-login align-items-center">
             <h1 class="header-login">Acesse sua conta</h1>
+            @if (TempData["Erro"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["Erro"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
             <form asp-action="Login" class="form-login row">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group form-floating">
@@ -25,13 +40,14 @@
                         <a href="#" class="link-app">Esqueci minha senha</a>
                     </div>
                 </div>
+                <div class="text-danger">
+                    @ViewBag.Message
+                </div>
                 <div class="form-group">
                     <input type="submit" value="Fazer login" class="btn btn-primary-app" id="btnFazerLogin" />
                 </div>
             </form>
-            <div class="mensagem-erro">
-                @ViewBag.Message
-            </div>
+
             <div class="opcao-fazer-cadastro">
                 Ainda não tem uma conta?
                 <a asp-controller="Home" asp-action="Index" data-bs-toggle="modal" data-bs-target="#modalCadastro" class="link-app">Cadastre-se</a>

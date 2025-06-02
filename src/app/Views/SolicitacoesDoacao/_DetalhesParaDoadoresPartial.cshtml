@@ -2,7 +2,7 @@
 @using app.Extensions
 @using app.Enums
 
-<div id="wrapperSolicitacaoDisponivel">
+<div class="wrapper-doacao-disponivel">
     <div class="header border-bottom">
         <h2 class="title">
             Detalhes da Solicitação de Doação
@@ -12,7 +12,7 @@
 
     <dl class="row">
         <dt class="col-lg-4">Nome da ONG</dt>
-        <dd class="col-lg-8">@Model.NomeOng</dd>
+        <dd class="col-lg-8">@Model.UsuarioOng?.Nome</dd>
 
         <dt class="col-lg-4">Data da Solicitação</dt>
         <dd class="col-lg-8">@Model.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
@@ -23,30 +23,39 @@
             <dd class="col-lg-8">@Model.QtdeCestas</dd>
         }
 
-        @if (!Model.IsCestaCompleta)
+        @if (!Model.IsCestaCompleta && Model.ItensSolicitacao?.Any() == true)
         {
             <dt class="col-lg-4">Itens solicitados</dt>
             <dd class="col-lg-8">
                 <ul>
-                    @foreach (var item in Model.ItensSolicitados.Distinct())
+                    @foreach (var item in Model.ItensSolicitacao)
                     {
-                        var quantidade = Model.ItensSolicitados.Count(x => x == item);
-                        <li>@item.GetDisplayName() - (@quantidade)</li>
+                        <li>@item.Alimento.GetDisplayName() - @item.QtdeItem @item.MedidaItem</li>
                     }
                 </ul>
             </dd>
         }
 
         <dt class="col-lg-4">Tipo de transporte</dt>
-        <dd class="col-lg-8">@Model.TipoTransporte</dd>
+        <dd class="col-lg-8">@Model.TipoTransporte.GetDisplayName()</dd>
+
+        @if (Model.TipoTransporte == TipoTransporte.Entrega)
+        {
+            <dt class="col-lg-4">Endereço para entrega</dt>
+            <dd class="col-lg-8">@Model.UsuarioOng?.Rua, nº @Model.UsuarioOng?.Numero, @Model.UsuarioOng?.Bairro, @Model.UsuarioOng?.Cidade/@Model.UsuarioOng?.Estado</dd>
+        }
 
         <dt class="col-lg-4">Horários para agendamento</dt>
         <dd class="col-lg-8">
-            @if (Model.DatasAgendamento?.Any() == true)
+            @if (Model.AgendamentosSolicitacao?.Any() == true)
             {
                 <ul>
-                    @foreach (var agendamento in Model.DatasAgendamento)
+                    @foreach (var agendamento in Model.AgendamentosSolicitacao)
                     {
+                        @* var stringDia = agendamento.DiaSemana;
+                        DiaDaSemana enumDia = (DiaDaSemana)Enum.Parse(typeof(DiaDaSemana), stringDia);
+
+                        <li>@enumDia.GetDisplayName() - das @agendamento.HorarioInicio.ToString(@"hh\:mm") até @agendamento.HorarioFim.ToString(@"hh\:mm")</li> *@
                         <li>@agendamento.DiaSemana - das @agendamento.HorarioInicio.ToString(@"hh\:mm") até @agendamento.HorarioFim.ToString(@"hh\:mm")</li>
                     }
                 </ul>
@@ -60,7 +69,7 @@
 
     <div class="row grupo-btn">
         <div class="col-lg-6">
-            <button type="button" class="btn btn-primary-app">Aceitar essa solicitação e agendar</button>
+            <a class="btn btn-primary-app" asp-controller="Transacoes" asp-action="AgendarDoacao" asp-route-idDoacao="@Model.Id">Aceitar essa doação e agendar</a>
         </div>
         <div class="col-lg-6">
             <button type="button" class="btn btn-secondary-app" data-bs-dismiss="modal">Ver mais solicitações disponíveis</button>
