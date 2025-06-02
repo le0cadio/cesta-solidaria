@@ -7,9 +7,9 @@
 }
 
 <div class="row justify-content-center">
-    <div class="wrapper-doacao wrapper-oferta col-lg-8 col-xl-7">
-        <div class="header-doacao header-oferta">
-            <h1 class="page-title titulo-oferta">
+    <div class="wrapper-doacao col-xl-7">
+        <div class="header-doacao">
+            <h1 class="page-title">
                 @(Model.IsCestaCompleta ? 
                         "Oferecer Cestas Básicas de Alimentos" : 
                         "Oferecer Itens Não Perecíveis")
@@ -22,7 +22,7 @@
         </div>
 
         <div class="container-form container-form-doacao container-form-oferta align-items-center">
-            <form asp-action="Create" class="form-doacao form-oferta" id="formCreateOferta">
+            <form asp-action="CriarOferta" class="form-doacao form-oferta" id="formCreateOferta">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                 @* Adicionar informações dos itens a doar *@
@@ -47,11 +47,6 @@
                                             A quantidade deve ser no mínimo 1.
                                         </div>
                                     </div>
-@*                                     <div class="col">
-                                        <a href="#sectionInfoEntrega" class="btn btn-secondary-app">
-                                            Doar
-                                        </a>
-                                    </div> *@
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -309,7 +304,7 @@
             </form>
             
             @* Cancelar *@
-            <div class="opcao-cancelar opcao-cancelar-oferta">
+            <div class="opcao-cancelar">
                 <a asp-controller="Home" asp-action="PaginaInicial" class="link-app">Cancelar</a>
             </div>
         </div>
@@ -321,6 +316,10 @@
 
     <script>
         $(document).ready(function() {
+            initItens();
+            initAgendamento();
+            removerInvalido();
+
             //Adicionar item na doação
 			$('#btnAddItem').click(function() {
                 var alimentoSelecionado = $('#alimentoNaoPerecivel').val();
@@ -440,10 +439,6 @@
                     $('#validacaoAgendamento').removeClass('d-none');
                 } 
             });
-
-            initItens();
-            initAgendamento();
-            removerInvalido();
 
             // Formata time span para '00:00'
             function parseTimeInput(timeStr) {

@@ -63,10 +63,10 @@
                                             </a>
                                             <ul class="dropdown-menu">
                                                 <li>
-                                                    <a class="dropdown-item" asp-controller="OfertasDoacao" asp-action="Create" asp-route-isCestaCompleta="true">Oferecer cestas completas</a>
+                                                    <a class="dropdown-item" asp-controller="OfertasDoacao" asp-action="CriarOferta" asp-route-isCestaCompleta="true">Oferecer cestas completas</a>
                                                 </li>
                                                 <li>
-                                                    <a class="dropdown-item" asp-controller="OfertasDoacao" asp-action="Create" asp-route-isCestaCompleta="false">Oferecer itens não perecíveis</a>
+                                                    <a class="dropdown-item" asp-controller="OfertasDoacao" asp-action="CriarOferta" asp-route-isCestaCompleta="false">Oferecer itens não perecíveis</a>
                                                 </li>
                                             </ul>
                                         </li>
@@ -155,6 +155,21 @@
 
             <div class="container content-container">
                 <main role="main">
+                    @if (TempData["Sucesso"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["Sucesso"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @if (TempData["Erro"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["Erro"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
                     @RenderBody()
                 </main>
             </div>

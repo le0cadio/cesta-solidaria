@@ -7,44 +7,26 @@
 }
 
 <div class="mt-3">
-    <h1>Minhas solicitações de doações</h1>
-    @if (TempData["Sucesso"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @TempData["Sucesso"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-
-    @if (TempData["Erro"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            @TempData["Erro"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-
-
     <!-- Abas para status -->
     <ul class="nav nav-tabs" id="tabSolicitacoes" role="tablist">
         <li class="nav-item" role="presentation">
             <a class="nav-link active" id="pendentes-tab" data-bs-toggle="tab" href="#pendentes" role="tab" aria-selected="true">
                 Solicitações Pendentes
-                <span class="badge bg-primary">@Model.Count(s => s.DataConclusao == null && string.IsNullOrEmpty(s.JustificativaCancelamento))</span>
+                <span class="badge bg-primary">@Model.Count(s => s.Status == Status.Pendente)</span>
             </a>
         </li>
 
         <li class="nav-item" role="presentation">
             <a class="nav-link" id="canceladas-tab" data-bs-toggle="tab" href="#canceladas" role="tab" aria-selected="false">
                 Canceladas
-                <span class="badge bg-danger">@Model.Count(s => !string.IsNullOrEmpty(s.JustificativaCancelamento))</span>
+                <span class="badge bg-danger">@Model.Count(s => s.Status == Status.Cancelada)</span>
             </a>
         </li>
 
         <li class="nav-item" role="presentation">
             <a class="nav-link" id="concluidas-tab" data-bs-toggle="tab" href="#concluidas" role="tab" aria-selected="false">
                 Concluídas
-                <span class="badge bg-success">@Model.Count(s => s.DataConclusao != null && string.IsNullOrEmpty(s.JustificativaCancelamento))</span>
+                <span class="badge bg-success">@Model.Count(s => s.Status == Status.Concluida)</span>
             </a>
         </li>
     </ul>
@@ -54,20 +36,30 @@
 
         <!-- Pendentes -->
         <div class="tab-pane fade show active" id="pendentes" role="tabpanel" aria-labelledby="pendentes-tab">
-            @if (Model.Any(s => s.DataConclusao == null && string.IsNullOrEmpty(s.JustificativaCancelamento)))
+            @if (Model.Any(s => s.Status == Status.Pendente))
             {
                 <div class="list-group">
-                    @foreach (var solicitacao in Model.Where(s => s.DataConclusao == null && string.IsNullOrEmpty(s.JustificativaCancelamento)))
+                @foreach (var solicitacao in Model.Where(s => s.Status == Status.Pendente))
                     {
                         <div class="list-group-item mb-3">
                             <h5>Solicitação @solicitacao.Id</h5>
-                            <p><strong>ONG:</strong> @solicitacao.NomeOng</p>
+                            <p><strong>ONG:</strong> @solicitacao.UsuarioOng?.Nome</p>
                             <p><strong>Data da solicitação:</strong> @solicitacao.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</p>
                             <p><strong>Tipo:</strong> @(solicitacao.IsCestaCompleta ? "Cesta completa" : "Itens avulsos")</p>
 
                             @if (solicitacao.IsCestaCompleta)
                             {
                                 <p><strong>Quantidade de cestas:</strong> @solicitacao.QtdeCestas</p>
+                            }
+                            else if (solicitacao.ItensSolicitacao != null && solicitacao.ItensSolicitacao.Any())
+                            {
+                                <strong>Itens:</strong>
+                                <ul>
+                                    @foreach (var item in solicitacao.ItensSolicitacao)
+                                    {
+                                        <li>@item.Alimento.GetDisplayName() - @item.QtdeItem @item.MedidaItem</li>
+                                    }
+                                </ul>
                             }
 
                             <div class="mt-2">
@@ -87,20 +79,30 @@
 
         <!-- Canceladas -->
         <div class="tab-pane fade" id="canceladas" role="tabpanel" aria-labelledby="canceladas-tab">
-            @if (Model.Any(s => !string.IsNullOrEmpty(s.JustificativaCancelamento)))
+            @if (Model.Any(s => s.Status == Status.Cancelada))
             {
                 <div class="list-group">
-                    @foreach (var solicitacao in Model.Where(s => !string.IsNullOrEmpty(s.JustificativaCancelamento)))
+                    @foreach (var solicitacao in Model.Where(s => s.Status == Status.Cancelada))
                     {
                         <div class="list-group-item mb-3">
                             <h5>Solicitação @solicitacao.Id</h5>
-                            <p><strong>ONG:</strong> @solicitacao.NomeOng</p>
+                            <p><strong>ONG:</strong> @solicitacao.UsuarioOng?.Nome</p>
                             <p><strong>Data da solicitação:</strong> @solicitacao.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</p>
                             <p><strong>Tipo:</strong> @(solicitacao.IsCestaCompleta ? "Cesta completa" : "Itens avulsos")</p>
 
                             @if (solicitacao.IsCestaCompleta)
                             {
                                 <p><strong>Quantidade de cestas:</strong> @solicitacao.QtdeCestas</p>
+                            }
+                            else if (solicitacao.ItensSolicitacao != null && solicitacao.ItensSolicitacao.Any())
+                            {
+                                <strong>Itens:</strong>
+                                <ul>
+                                    @foreach (var item in solicitacao.ItensSolicitacao)
+                                    {
+                                        <li>@item.Alimento.GetDisplayName() - @item.QtdeItem @item.MedidaItem</li>
+                                    }
+                                </ul>
                             }
 
                             <p><strong>Justificativa:</strong> @solicitacao.JustificativaCancelamento</p>
@@ -116,14 +118,14 @@
 
         <!-- Concluídas -->
         <div class="tab-pane fade" id="concluidas" role="tabpanel" aria-labelledby="concluidas-tab">
-            @if (Model.Any(s => s.DataConclusao != null && string.IsNullOrEmpty(s.JustificativaCancelamento)))
+            @if (Model.Any(s => s.Status == Status.Concluida))
             {
                 <div class="list-group">
-                    @foreach (var solicitacao in Model.Where(s => s.DataConclusao != null && string.IsNullOrEmpty(s.JustificativaCancelamento)))
+                    @foreach (var solicitacao in Model.Where(s => s.Status == Status.Concluida))
                     {
                         <div class="list-group-item mb-3">
                             <h5>Solicitação @solicitacao.Id</h5>
-                            <p><strong>ONG:</strong> @solicitacao.NomeOng</p>
+                            <p><strong>ONG:</strong> @solicitacao.UsuarioOng?.Nome</p>
                             <p><strong>Data da solicitação:</strong> @solicitacao.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</p>
                             <p><strong>Data de conclusão:</strong> @solicitacao.DataConclusao?.ToString("dd/MM/yyyy HH:mm")</p>
                             <p><strong>Tipo:</strong> @(solicitacao.IsCestaCompleta ? "Cesta completa" : "Itens avulsos")</p>
@@ -132,6 +134,18 @@
                             {
                                 <p><strong>Quantidade de cestas:</strong> @solicitacao.QtdeCestas</p>
                             }
+                            else if (solicitacao.ItensSolicitacao != null && solicitacao.ItensSolicitacao.Any())
+                            {
+                                <strong>Itens:</strong>
+                                <ul>
+                                    @foreach (var item in solicitacao.ItensSolicitacao)
+                                    {
+                                        <li>@item.Alimento.GetDisplayName() - @item.QtdeItem @item.MedidaItem</li>
+                                    }
+                                </ul>
+                            }
+
+
                         </div>
                     }
                 </div>
@@ -147,7 +161,7 @@
     @if (User.IsInRole("ONG"))
     {
         <div class="mt-4 text-end">
-            <button class="btn btn-verde-logo" data-bs-toggle="modal" data-bs-target="#modalTipoSolicitacao">
+            <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#modalTipoSolicitacao">
                 Solicitar nova doação
             </button>
         </div>
@@ -160,7 +174,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                     </div>
                     <div class="modal-body">
-                        @await Html.PartialAsync("~/Views/SolicitacoesDoacao/_TipoDeSolicitacao.cshtml")
+                        <partial name="~/Views/SolicitacoesDoacao/_TipoDeSolicitacao.cshtml" />
                     </div>
                 </div>
             </div>

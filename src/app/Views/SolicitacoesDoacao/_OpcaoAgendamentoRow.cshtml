@@ -1,7 +1,14 @@
 ﻿@model app.Models.OpcaoAgendamentoSolicit
+@using app.Enums
+@using app.Extensions
 
 <tr class="agendamento-row" data-clientid="@Model.ClientId">
-    <td>@Model.DiaSemana</td>
+    @{
+        var stringDia = Model.DiaSemana;
+        DiaDaSemana enumDia = (DiaDaSemana)Enum.Parse(typeof(DiaDaSemana), stringDia);
+    }
+
+    <td>@enumDia.GetDisplayName()</td>
     <td>@Model.HorarioInicio.ToString(@"hh\:mm") - @Model.HorarioFim.ToString(@"hh\:mm")</td>
     <td>
         <button type="button" class="btn btn-danger" onclick="this.closest('tr').remove()">Remover</button>

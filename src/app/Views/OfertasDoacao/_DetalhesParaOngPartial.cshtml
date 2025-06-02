@@ -41,6 +41,12 @@
         <dt class="col-lg-4">Tipo de transporte</dt>
         <dd class="col-lg-8">@Model.TipoTransporte.GetDisplayName()</dd>
 
+        @if (Model.TipoTransporte == TipoTransporte.Retirada)
+        {
+            <dt class="col-lg-4">Endereço para retirada</dt>
+            <dd class="col-lg-8">@Model.UsuarioDoador?.Rua, nº @Model.UsuarioDoador?.Numero, @Model.UsuarioDoador?.Bairro, @Model.UsuarioDoador?.Cidade/@Model.UsuarioDoador?.Estado</dd>
+        }
+
         <dt class="col-lg-4">Horários disponíveis</dt>
         <dd class="col-lg-8">
             @if (Model.OpcoesAgendamento?.Any() == true)
@@ -57,9 +63,6 @@
                 <em>Não informado</em>
             }
         </dd>
-
-        <dt class="col-lg-4">Localização do doador</dt>
-        <dd class="col-lg-8">@Model.UsuarioDoador?.Cidade, @Model.UsuarioDoador?.Estado</dd>
     </dl>
 
     <div class="row grupo-btn">

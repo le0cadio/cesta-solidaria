@@ -18,7 +18,7 @@
                             @(solicitacao.IsCestaCompleta ? "Solicitação de Cestas Completas" : "Solicitação de Itens Não Perecíveis")
                         </h5>
                         <h6 class="card-subtitle pb-3 mb-3 border-bottom">
-                            @solicitacao.NomeOng
+                            @solicitacao.UsuarioOng?.Nome
                         </h6>
                         <ul>
                             @if (!solicitacao.IsCestaCompleta && solicitacao.ItensSolicitacao?.Any() == true)
@@ -52,10 +52,10 @@
                             </li>
                             <li>
                                 <i class="bi bi-geo-alt"></i>
-                                Cidade, Estado
+                                @solicitacao.UsuarioOng?.Cidade/@solicitacao.UsuarioOng?.Estado
                             </li>
                         </ul>
-                        <button class="btn btn-primary-app" data-bs-toggle="modal" data-bs-target="#detalhes-solicitacao-@solicitacao.Id">Ver detalhes</button>
+                        <button class="btn btn-primary-outline-app" data-bs-toggle="modal" data-bs-target="#detalhes-solicitacao-@solicitacao.Id">Ver detalhes</button>
                     </div>
                 </div>
             </div>

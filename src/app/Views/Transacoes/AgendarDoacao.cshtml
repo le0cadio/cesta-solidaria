@@ -12,8 +12,8 @@
     <div class="wrapper-agendamento col-lg-8 col-xl-7">
         <h1 class="page-title text-center">
             @(Model.TipoDoacao == TipoDoacao.Oferta ? 
-                            "Aceitar Oferta de Doação" : 
-                            "Aceitar Solicitação de Doação")
+                                "Aceitar Oferta de Doação" : 
+                                "Aceitar Solicitação de Doação")
         </h1>
 
         <div class="container-agendamento row">
@@ -22,6 +22,13 @@
             {
                 <div class="resumo col-12">
                     <partial name="_ResumoOfertaPartial" model="Model.Oferta" />
+                </div>
+            }
+
+            @if (Model.Solicitacao != null)
+            {
+                <div class="resumo col-12">
+                    <partial name="_ResumoSolicitacaoPartial" model="Model.Solicitacao" />
                 </div>
             }
 

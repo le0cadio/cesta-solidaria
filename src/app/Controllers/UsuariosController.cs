@@ -54,7 +54,7 @@ namespace app.Controllers
                 usuarioDoadorPf.Perfil = (PerfilDeUsuario)1;
                 _context.Add(usuarioDoadorPf);
                 await _context.SaveChangesAsync();
-                //return RedirectToAction("CreateConfirmed");
+
                 TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
                 return RedirectToAction(nameof(Login));
             }
@@ -73,7 +73,7 @@ namespace app.Controllers
                 usuarioDoadorPj.Perfil = (PerfilDeUsuario)1;
                 _context.Add(usuarioDoadorPj);
                 await _context.SaveChangesAsync();
-                //return RedirectToAction("CreateConfirmed");
+
                 TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
                 return RedirectToAction(nameof(Login));
             }
@@ -92,18 +92,11 @@ namespace app.Controllers
                 usuarioOng.Perfil = (PerfilDeUsuario)2;
                 _context.Add(usuarioOng);
                 await _context.SaveChangesAsync();
-                //return RedirectToAction("CreateConfirmed");
+
                 TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
                 return RedirectToAction(nameof(Login));
             }
             return View(usuarioOng);
-        }
-
-        //GET /Usuarios/CreateConfirmed
-        [AllowAnonymous]
-        public IActionResult CreateConfirmed()
-        {
-            return View();
         }
 
         [AllowAnonymous]
@@ -123,7 +116,7 @@ namespace app.Controllers
 
             if (user == null)
             {
-                ViewBag.Message = "Usuário e/ou senha inválidos!";
+                TempData["Erro"] = "Usuário e/ou senha inválidos!";
                 return View();
             }
 
@@ -155,7 +148,7 @@ namespace app.Controllers
 
             }
 
-            ViewBag.Message = "Usuário e/ou senha inválidos!";
+            TempData["Erro"] = "Usuário e/ou senha inválidos!";
             return View();
         }
 

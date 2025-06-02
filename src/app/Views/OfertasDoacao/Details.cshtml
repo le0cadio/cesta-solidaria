@@ -34,7 +34,7 @@
                 <dt class="col-sm-4">Tipo de oferta</dt>
                 <dd class="col-sm-8">Itens não pereciveis</dd>
 
-                <dt class="col-sm-4">Itens solicitados</dt>
+                <dt class="col-sm-4">Itens oferecidos</dt>
                 <dd class="col-sm-8">
                     <ul>
                         @foreach (var item in Model.ItensOferta)
@@ -66,10 +66,10 @@
             </dd>
         </dl>
         <div class="row grupo-btn">
-            <div class="col-6">
+            <div class="col-6 order-1">
                 <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary-app">Editar</a>
             </div>
-            <div class="col-6">
+            <div class="col-6 order-0">
                 <a asp-action="GerenciarOfertas" class="btn btn-secondary-app">Voltar</a>
             </div>
         </div>
