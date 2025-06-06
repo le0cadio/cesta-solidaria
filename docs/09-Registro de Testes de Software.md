@@ -7,86 +7,210 @@
 |	**Requisito Associado** 	| RF-01 - A aplicação deve permitir que os usuários façam o seu cadastro. |
 |**Objetivo do Teste** 	| verificar se a funcionalidade de cadastro de usuário está operando corretamente, garantindo que os usuários possam se registrar na aplicação com sucesso, de acordo com os requisitos especificados. |
 
+**Registro de evidência**
+
+Cadastro de usuário do tipo Doador: 
+
+https://github.com/user-attachments/assets/4334cf1f-6bd0-4b6b-a77c-bba0a78b262b
+
+Cadastro de usuário do tipo ONG:
+
+https://github.com/user-attachments/assets/ead81ed1-99ef-4a2d-a677-67077ae0582e
+
+<hr>
+
 | **Caso de Teste** 	| **CT02 - Permitir que os usuários cadastrados realizem o login.** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-01 - A aplicação deve permitir que os usuários façam o seu cadastro.<br>F-02 - A aplicação deve permitir que os usuários cadastrados realizem o login. |
 |**Objetivo do Teste** 	| verificar se a funcionalidade de login de usuário está operando corretamente, garantindo que os usuários cadastrados possam acessar a aplicação com sucesso, de acordo com os requisitos especificados.|
 
+**Registro de evidência**
+
+Login do doador:
+
+https://github.com/user-attachments/assets/fed009a0-7441-484a-a837-c924e38ac6d8
+
+
+Login da ONG:
+
+https://github.com/user-attachments/assets/c71ee702-e890-49ad-9ff2-121147aed335
+
+<hr>
 
 | **Caso de Teste** 	| **CT03 - Oferecer uma doação de itens não perecíveis** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-03 - A aplicação deve permitir que doadores ofereçam doações de alimentos não perecíveis e cestas básicas completas. |
 |**Objetivo do Teste** 	| Verificar se o doador consegue cadastrar uma nova oferta de doação de itens não perecíveis com sucesso. |
 
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/10b5b606-9352-4994-805e-13e04548968e
+
+<hr>
+
 | **Caso de Teste** 	| **CT04 - Oferecer uma doação de cesta básica completa** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-03 - A aplicação deve permitir que doadores ofereçam doações de alimentos não perecíveis e cestas básicas completas. |
 |**Objetivo do Teste** 	| Verificar se o doador consegue cadastrar uma nova oferta de doação de cesta básica de alimentos completa com sucesso. |
+
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/3c48fd6b-a36c-4f99-94de-fec539a5c5d1
+
+<hr>
 
 | **Caso de Teste** 	| **CT05 - Solicitar uma doação de itens não perecíveis** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-04 - A aplicação deve permitir que ONGs solicitem doações de alimentos não perecíveis e cestas básicas completas. |
 |**Objetivo do Teste** 	| Verificar se a ONG consegue cadastrar uma nova solicitação de doação de itens não perecíveis com sucesso. |
 
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/79cf7f0f-2c22-48a8-928c-20c3408e577c
+
+<hr>
+
 | **Caso de Teste** 	| **CT06 - Solicitar uma doação de cesta básica completa** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-04 - A aplicação deve permitir que ONGs solicitem doações de alimentos não perecíveis e cestas básicas completas. |
 |**Objetivo do Teste** 	| Verificar se a ONG consegue cadastrar uma nova solicitação de doação de cesta básica de alimentos completa com sucesso. |
+
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/343e6285-d4a0-42d3-84f6-dce8057ddc0d
+
+<hr>
 
 | **Caso de Teste** 	| **CT07 - Gerenciar ofertas de doação cadastradas** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-05 - A aplicação deve permitir que doadores visualizem e gerenciem todas as ofertas de doação que cadastraram. |
 |**Objetivo do Teste** 	| Verificar se a aplicação permite que usuários doadores gerenciem as ofertas de doações que cadastraram.|
 
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/4f008237-c6e4-4518-a672-a47f06e13884
+
+<hr>
+
 | **Caso de Teste** 	| **CT08 - Gerenciar solicitações de doação cadastradas** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-06 - A aplicação deve permitir que ONGs visualizem e gerenciem todas as solicitações de doação que cadastraram. |
 |**Objetivo do Teste** 	| Verificar se a aplicação permite que ONGs gerenciem as solicitações de doações que cadastraram.|
+
+**Registro de evidência**
+
+Foi possível acessar a lista e editar solicitações. Porém, o usuário conseguiu visualizar e editar todas as solicitações cadastradas por qualquer usuário. É necessário restringir o acesso apenas a solicitações cadastradas pelo próprio usuário.
+
+https://github.com/user-attachments/assets/156797a6-4d31-4870-9739-4f839f71faa4
+
+<hr>
+
 
 | **Caso de Teste** 	| **CT09 - Cancelar ofertas de doações** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-07 - A aplicação deve permitir que doadores cancelem ofertas de doações que cadastraram e justifiquem o cancelamento. |
 |**Objetivo do Teste** 	|  Verificar se os usuários conseguem cancelar ofertas de doações e justifiquem o cancelamento.|
 
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/7cc17650-1185-439a-b895-a144c0d90ac1
+
+<hr>
+
 | **Caso de Teste** 	| **CT10 - Cancelar solicitações de doações** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-08 - A aplicação deve permitir que ONGs cancelem solicitações de doações que cadastraram e justifiquem o cancelamento. |
 |**Objetivo do Teste** 	|  Verificar se os usuários conseguem cancelar solicitações de doações e justifiquem o cancelamento.|
+
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/03beaae1-826f-4970-9317-786195ba0dd4
+
+<hr>
 
 | **Caso de Teste** 	| **CT11 - Visualizar as solicitações de doações disponíveis** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-09 - A aplicação deve permitir que doadores visualizem as doações solicitadas por ONGs em aberto no momento em seu estado. |
 |**Objetivo do Teste**  | Verificar se os usuários doadores conseguem visualizar as solicitações de doações disponíveis. |
 
+**Registro de evidência**
+
+![image](https://github.com/user-attachments/assets/bcdb7e33-2d0a-4bfd-98f4-e7a90956e81a)
+
+<hr>
+
 | **Caso de Teste** 	| **CT12 - Visualizar as ofertas de doações disponíveis** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-10 - A aplicação deve permitir que ONGs visualizem as doações oferecidas por doadores em aberto no momento em seu estado. |
 |**Objetivo do Teste**  | Verificar se os usuários de ONGs conseguem visualizar as ofertas de doações disponíveis. |
+
+**Registro de evidência**
+
+![image](https://github.com/user-attachments/assets/9510db20-df9b-4ce7-a500-696185e0ece1)
+
+<hr>
 
 | **Caso de Teste** 	| **CT13 - Agendar a entrega da solicitação de doação** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-11 - A aplicação deve permitir que doadores aceitem uma solicitação de doação disponível e agendem um dos horários disponibilizados para retirada ou entrega. |
 | **Objetivo do Teste** 	| Verificar se os doadores conseguem agendar um horário para entrega da doação solicitada por uma ONG |
 
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/27d12076-67a5-41ec-a63c-693b48838ba2
+
+<hr>
+
 | **Caso de Teste** 	| **CT14 - Agendar a entrega da oferta doação** 	|
 |---	|---	|
 |	**Requisito Associado** 	| RF-12 - A aplicação deve permitir que ONGs aceitem uma oferta de doação disponível e agendem um dos horários disponibilizados para retirada ou entrega. |
 | **Objetivo do Teste** 	| Verificar se ONGs conseguem agendar um horário para entrega da doação cadastrada por um doador. |
+
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/87b91ff5-33d3-44f3-b0ae-c4e3c282bcdd
+
+<hr>
 
 | **Caso de Teste** 	| **CT15 - Gerenciar agendamentos** 	|
 |---	|---	|
 |**Requisito Associado** 	| RF-13 - A aplicação deve permitir que os usuários visualizem e gerenciem todos os seus agendamentos de entrega de doações. |
 |**Objetivo do Teste** 	|  Verificar se os usuários conseguem gerenciar os seus agendamentos com sucesso.|
 
+**Registro de evidência**
+
+Gerenciamento de agendamentos no perfil do doador:
+
+https://github.com/user-attachments/assets/8e4834aa-6d7e-4847-81c1-989facda690a
+
+
+Gerenciamento de agendamentos no perfil da ONG:
+
+https://github.com/user-attachments/assets/78b6fe9b-56b0-441f-873b-ae023cf21112
+
+<hr>
+
 | **Caso de Teste** 	| **CT16 - Concluir uma doação** 	|
 |---	|---	|
 |**Requisito Associado** 	| RF-13 - A aplicação deve permitir que os usuários visualizem e gerenciem todos os seus agendamentos de entrega de doações. |
 |**Objetivo do Teste** 	|  Verificar se os usuários conseguem concluir uma doação com sucesso.|
 
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/a36b2ab9-4de4-4c55-a0e0-39c4545d2af4
+
+<hr>
+
 | **Caso de Teste** 	| **CT17 - Enviar notificações sobre doações** 	|
 |---	|---	|
 |**Requisito Associado** | RF-14 - A aplicação deve enviar notificações a respeito de agendamentos, reagendamentos e cancelamentos de agendamentos de suas transações de doações. |
 |**Objetivo do Teste** | Verificar se os usuários recebem corretamente as notificações em diferentes cenários relacionados às doações. |
+
+**Registro de evidência**
+
+https://github.com/user-attachments/assets/6f85050a-cca8-44df-8e23-b1cfedd5bbb6
+
+<hr>
 
 ## Registros realizados na etapa anterior
 
