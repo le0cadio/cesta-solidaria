@@ -12,19 +12,16 @@ foi utilizado para hospedagem do repositório.
 O projeto segue a seguinte convenção para o nome de branches:
 
 - `main`: versão estável já testada do software
-- `unstable`: versão já testada do software, porém instável
-- `testing`: versão em testes do software
-- `dev`: versão de desenvolvimento do software
+- `develop`: versão de desenvolvimento do software
+- `feat/[nome-da-funcionalidade]` : versão de desenvolvimento de uma funcionalidade especifica 
 
 Quanto à gerência de issues, o projeto adota a seguinte convenção para
 etiquetas:
 
 - `documentation`: melhorias ou acréscimos à documentação
-- `bug`: uma funcionalidade encontra-se com problemas
-- `enhancement`: uma funcionalidade precisa ser melhorada
 - `feature`: uma nova funcionalidade precisa ser introduzida
-
-Discuta como a configuração do projeto foi feita na ferramenta de versionamento escolhida. Exponha como a gerência de tags, merges, commits e branchs é realizada. Discuta como a gerência de issues foi realizada.
+ 
+No início de cada nova sprint, foram criadas as issues relativas ao backlog da respectiva sprint e essas issues foram atribuídas a um ou mais membros da equipe. Para desenvolver novas funcionalidades, foram criadas branches específicas para cada funcionalidade desenvolvida a partir da branch develop. Depois que cada funcionalidade foi completamente desenvolvida e testada, foi realizado o merge com a branch develop. Ao fim de cada sprint, foi realizado o merge da branch develop com a branch main.
 
 ## Gerenciamento de Projeto
 A metodologia ágil escolhida para o desenvolvimento deste projeto foi o SCRUM, pois como citam Amaral, Fleury e Isoni (2019, p. 68), seus benefícios são a
@@ -37,7 +34,7 @@ A equipe utiliza o Scrum com base:
 - Scrum Master: Isabela.
 - Product Owner: Michelle.
 - Equipe de Desenvolvimento: Agamenon, Guilherme,  Harrison,  Isabela,  Marcelo e  Michelle.
-- Equipe de Design: Harrison e Guilherme.
+- Equipe de Design: Harrison, Isabela e Guilherme.
 
 ### Processo
 Utilizando o Github Project como ferramenta de apoio, o processo é estruturado da seguinte maneira:
@@ -54,26 +51,27 @@ Utilizando o Github Project como ferramenta de apoio, o processo é estruturado 
 
 As ferramentas empregadas no projeto são:
 
-- Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
+- GitHub: plataforma utilizada para armazenar o repositório de código-fonte e de documentação. 
+- GitHub Project: utilizado como ferramenta para organizar e acompanhar as tarefas do projeto, por meio de um quadro Kanban.
+- Microsoft Teams: utilizado como ferramenta de comunicação para realização das reuniões em grupo semanais.
+- WhatsApp: utilizado como ferramenta para comunicar de forma rápida e imediata as informações necessárias entre as reuniões de equipe.
+- Figma: utilizado para o design da interface, prototipagem de telas e construção do template padrão da aplicação.
+- Miro: utilizado para construção do fluxo do usuário.
+- Lucid: utilizado para construção dos diagramas da arquitetura da solução.
+- Visual Studio: utilizado como ferramenta de edição de código.
+- Azure: utilizado como plataforma de hospedagem da aplicação.
 
-O editor de código foi escolhido porque ele possui uma integração com o
-sistema de versão. As ferramentas de comunicação utilizadas possuem
-integração semelhante e por isso foram selecionadas. Por fim, para criar
-diagramas utilizamos essa ferramenta por melhor captar as
-necessidades da nossa solução.
+As ferramentas descritas foram escolhidos por permitirem boa integração entre si e com as tecnologias utilizadas para desenvolvimento da aplicação, além de estarem disponíveis para uso gratuito ou por meio da licença de estudante oferecida pela PUC Minas.
 
-As ferramentas empregadas no projeto são:
-| AMBIENTE                            | PLATAFORMA                         | LINK DE ACESSO                         |
+| FUNÇÃO                              | PLATAFORMA                         | LINK DE ACESSO                         |
 |-------------------------------------|------------------------------------|----------------------------------------|
 | Repositório de código fonte         | GitHub                             | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria |
-| Documentos do projeto               | GitHub                             | http://....                            |
-| Projeto de Interface                | Figma                              | https://www.figma.com/files/team/1472257228900137019/project/356507321/Cesta-Solidária?fuid=1485711008903072748                           |
+| Documentos do projeto               | GitHub                             | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/tree/main/docs                           |
+| Projeto de Interface                | Figma                              | https://www.figma.com/design/D9RoQdCIQ07Mcm7xII9Pcq/Plataforma-Cesta-Solid%C3%A1ria?node-id=0-1&t=kogHHAMPRvDzwDqs-1                           |
 | Gerenciamento do Projeto            | GitHub Projects                    | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria/projects?query=is%3Aopen     |
-| Hospedagem                          | Azure                        | http://....                            |
-| Arquitetura de solução                          | Lucid                        | https://lucid.app/lucidchart/25fce9dc-fb48-42d8-9f4e-ae2c3e715541/edit?invitationId=inv_a54c3498-1980-4343-b432-723e62eac170
-| Fluxo do Usuário                          | Miro                        | https://miro.com/app/board/uXjVIPTU9mI=/?share_link_id=351773942226
+| Hospedagem                          | Azure                        | https://cestasolidaria-hvdkhqg4a4enghc3.brazilsouth-01.azurewebsites.net/                           |
+| Arquitetura de solução              | Lucid                        | https://lucid.app/lucidchart/25fce9dc-fb48-42d8-9f4e-ae2c3e715541/edit?viewport_loc=-747%2C-548%2C2032%2C945%2C3iag3E.Wdzv.&invitationId=inv_a54c3498-1980-4343-b432-723e62eac170
+| Fluxo do Usuário                    | Miro                        | https://miro.com/app/board/uXjVIPTU9mI=/?share_link_id=351773942226
 
                              
 

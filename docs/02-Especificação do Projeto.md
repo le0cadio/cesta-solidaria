@@ -47,20 +47,20 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 |ID    | Descrição do Requisito  | Prioridade |
 |------|-----------------------------------------|----|
-|RF-001| A aplicação deve permitir que os usuários façam o seu cadastro. | ALTA | 
+|RF-001| A aplicação deve permitir que os usuários façam o seu cadastro. | ALTA |
 |RF-002| A aplicação deve permitir que os usuários cadastrados realizem o login. | ALTA |
-|RF-003| A aplicação deve exibir funcionalidades específicas de acordo com o perfil cadastrado (doadores de alimentos e organizações que recebem doações de alimentos).  | ALTA |
-|RF-004| A aplicação deve permitir que sejam cadastradas solicitações e ofertas de doações de alimentos não perecíveis e cestas básicas completas, incluindo detalhes de localização e horários disponíveis para entrega ou retirada, e a categorização de acordo com tipo, quantidade, urgência e validade do alimento. | ALTA |
-|RF-005| A aplicação deve permitir a visualização das solicitações e ofertas de doações em aberto no momento. | ALTA |
-|RF-006| A aplicação deve permitir que os usuários filtrem as solicitações e ofertas de doações exibidos de acordo com localização e categorias. | ALTA |
-|RF-007| A aplicação deve permitir que os usuários agendem um dos horários disponibilizados para retirada ou entrega. | ALTA |
-|RF-008| A aplicação deve apresentar uma lista padrão de alimentos aceitos para cadastro de ofertas de doação, baseando-se na composição padrão de uma cesta básica de alimentos.  | MÉDIA |
-|RF-009| A aplicação deve permitir que organizações que recebem doações definam os itens da cesta básica de alimentos que serão aceitos para doação. | MÉDIA |
-|RF-010| A aplicação deve permitir que os usuários acompanhem o progresso das doações em que está contribuindo. | MÉDIA |
-|RF-011| A aplicação deve permitir que os usuários cancelem solicitações e ofertas de doações e justifiquem o cancelamento. | MÉDIA |
-|RF-012| A aplicação deve enviar notificações a respeito de agendamentos, cancelamentos, alterações e novas solicitações ou ofertas de doações cadastrados.  | MÉDIA |
-|RF-013| A aplicação deve permitir que os usuários visualizem o histórico completo de doações em que participou. | BAIXA |
-|RF-014| A aplicação deve exibir gráficos e estatísticas sobre as contribuições realizadas. | BAIXA |
+|RF-003| A aplicação deve permitir que doadores ofereçam doações de alimentos não perecíveis e cestas básicas completas. | ALTA |
+|RF-004| A aplicação deve permitir que ONGs solicitem doações de alimentos não perecíveis e cestas básicas completas. | ALTA |
+|RF-005| A aplicação deve permitir que doadores visualizem e gerenciem todas as ofertas de doação que cadastraram. | MÉDIA |
+|RF-006| A aplicação deve permitir que ONGs visualizem e gerenciem todas as solicitações de doação que cadastraram. | MÉDIA |
+|RF-007| A aplicação deve permitir que doadores cancelem ofertas de doações que cadastraram e justifiquem o cancelamento. | MÉDIA |
+|RF-008| A aplicação deve permitir que ONGs cancelem solicitações de doações que cadastraram e justifiquem o cancelamento. | MÉDIA |
+|RF-009| A aplicação deve permitir que doadores visualizem as doações solicitadas por ONGs em aberto no momento em seu estado. | ALTA |
+|RF-010| A aplicação deve permitir que ONGs visualizem as doações oferecidas por doadores em aberto no momento em seu estado. | ALTA |
+|RF-011| A aplicação deve permitir que doadores aceitem uma solicitação de doação disponível e agendem um dos horários disponibilizados para retirada ou entrega. | ALTA |
+|RF-012| A aplicação deve permitir que ONGs aceitem uma oferta de doação disponível e agendem um dos horários disponibilizados para retirada ou entrega. | ALTA |
+|RF-013| A aplicação deve permitir que os usuários visualizem e gerenciem todos os seus agendamentos de entrega de doações. | MÉDIA |
+|RF-014| A aplicação deve enviar notificações a respeito de agendamentos, reagendamentos e cancelamentos de agendamentos de suas transações de doações.  | MÉDIA |
 
 
 ### Requisitos não Funcionais
@@ -97,4 +97,4 @@ O projeto está restrito pelos itens apresentados nas tabelas a seguir.
 
 ## Diagrama de Casos de Uso
 
-![uc-diagram](https://github.com/user-attachments/assets/1534bebf-f401-41d4-b338-b5213c43f954)
+<img src="img/diagrama-uc.png">

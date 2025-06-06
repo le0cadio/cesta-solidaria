@@ -6,32 +6,43 @@ Definição de como o software é estruturado em termos dos componentes que faze
 
 ## Diagrama de Classes
 
-![diagrama-de-classes](https://github.com/user-attachments/assets/1fecb576-9b2d-4888-8262-767bddf23af2)
+<img src="img/diagrama-classes.png" alt="Diagrama de Classes">
 
 ## Modelo ER (Projeto Conceitual)
 
-![diagrama-ER](https://github.com/user-attachments/assets/758088fd-c73d-47b0-b205-c88afcc2a353)
+<img src="img/diagrama-er.png" alt="Diagrama Entidade-Relacionamento">
 
 
 ## Projeto da Base de Dados
 
-![Screen Shot 2025-04-06 at 20 20 17](https://github.com/user-attachments/assets/7d6e3b5b-8c7a-4219-8eab-eab1527dcd5b)
-
+<img src="img/bd-relacional.png" alt="Projeto da Base de Dados">
 
 
 ## Tecnologias Utilizadas
 
-Descreva aqui qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
+As tecnologias utilizadas para desenvolvimento e implementação da aplicação foram:
 
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+* HTML: utilizado no front-end para definição da estrutura e conteúdo das telas. 
+* CSS: utilizado no front-end para definição do estilo e responsividade das telas.
+* Bootstrap: utilizado no front-end para facilitar a estilização e responsividade.
+* JavaScript: linguagem de programação utilizada para permitir a interatividade, manipulação dinâmica de elementos e validações de dados no lado do cliente.
+* C#: linguagem de programação para implementar o back-end da aplicação.
+* ASPNET Core 8.0: framework de desenvolvimento web utilizado.
+* Entity Framework Core: utilizado como  ORM (Object-Relational Mapping).
+* SQL Server: banco de dados relacional utilizado.
+* Visual Studio: IDE utilizada para desenvolvimento da aplicação.
+* Git e Git Hub: utilizados para versionamento do código e para armazenamento do repositório.
 
 ## Hospedagem
 
-Explique como a hospedagem e o lançamento da plataforma foi feita.
+A aplicação foi hospedada na plataforma Microsoft Azure. Para isso, foram seguidos os seguintes passos:
 
-> **Links Úteis**:
->
-> - [Website com GitHub Pages](https://pages.github.com/)
-> - [Programação colaborativa com Repl.it](https://repl.it/)
-> - [Getting Started with Heroku](https://devcenter.heroku.com/start)
-> - [Publicando Seu Site No Heroku](http://pythonclub.com.br/publicando-seu-hello-world-no-heroku.html)
+* Criação de um novo grupo de recursos, que irá conter a aplicação e o banco de dados;
+* Criação de novo recurso de Serviço de Aplicativo a partir do GitHub Actions; 
+* Configuração do workflow no GitHub Actions;
+* Criação de novo recurso SQL Server;
+* Conexão do Serviço de Aplicativo com o SQL Server criado.
+
+### Link da hospedagem
+
+https://cestasolidaria-hvdkhqg4a4enghc3.brazilsouth-01.azurewebsites.net/
