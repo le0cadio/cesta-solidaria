@@ -10,11 +10,9 @@ O projeto Cesta Solidária é uma plataforma web que conecta doadores de cestas 
 
 ## Integrantes
 
-* Agamenon Salustino dos Santos
 * Guilherme Moreira Leocadio
 * Harrison Costa Oliveira
 * Isabela Borges
-* Marcelo Silverio Barbosa
 * Michelle Rossi Broch
 
 ## Orientador
