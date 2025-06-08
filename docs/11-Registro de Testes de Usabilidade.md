@@ -50,8 +50,7 @@ A facilidade de uso foi avaliada pelos usuários em uma escala de 1 a 5, sendo:
 |--------------|---------------|--------------------|-----------------------------------------------------------------|--------|-----|---|----------|
 | Usuário 1 (Doador)  | Google Chrome | Smartphone Android | Todos os elementos se ajustaram corretamente ao tamanho da tela  | 41seg | Sim | 5 | - |     
 | Usuário 2 (ONG)  | Google Chrome | Notebook Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | 17seg | Sim | 5 | - |     
-| Usuário 3 (Doador) | Microsoft Edge | Desktop Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | 30seg  | Sim | 4 | Agendamento funciona, porém na hora de reagendar não exibe as opções de horário.
- | 
+| Usuário 3 (Doador) | Microsoft Edge | Desktop Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | 30seg  | Sim | 4 | Agendamento funciona, porém na hora de reagendar não exibe as opções de horário.| 
 | Usuário 4    |  |  |   |   |  |  |  | 
 | Usuário 5    |  |  |   |   |  |  |  | 
 
