@@ -59,7 +59,7 @@ A facilidade de uso foi avaliada pelos usuários em uma escala de 1 a 5, sendo:
 |--------------|---------------|--------------------|-----------------------------------------------------------------|--------|-----|---|----------|
 | Usuário 1 (Doador)  | Google Chrome | Smartphone Android | A tabela não está responsiva e excedeu limites da página  | 61seg | Não | 1 | As opções para reagendamento não foram exibidas e não foi possível concluir o reagendamento. |     
 | Usuário 2 (ONG)  | Google Chrome | Notebook Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | 18seg | Sim | 5 | - |     
-| Usuário 3 (Doador) | Microsoft Edge | Desktop Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | 60seg | Sim | 3 | Gerenciar funciona, somente da erro na parte de reagendar pois não exibe as opções de horário.  | 
+| Usuário 3 (Doador) | Microsoft Edge | Desktop Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | 60seg | Sim | 1 | Gerenciar funciona parcialmente conseguindo marcar como concluído e cancelar, porém da erro na parte de reagendar pois não exibe as opções de horários.  | 
 | Usuário 4    |  |  |   |   |  |  |  | 
 | Usuário 5    |  |  |   |   |  |  |  | 
 
