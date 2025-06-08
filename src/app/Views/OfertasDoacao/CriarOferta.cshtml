@@ -383,7 +383,7 @@
 			});
 
             //Remove opção de agendamento
-            $('#listaOpcoesAgendamento').on('click', '.remover-data', function() {
+            $('#listaOpcoesAgendamento').on('click', '.remover-opcao', function() {
                 $(this).closest('tr').remove();
                 if ($('.agendamento-row').length == 0) {
                     $('#listaAgendaVazia').removeClass('d-none');

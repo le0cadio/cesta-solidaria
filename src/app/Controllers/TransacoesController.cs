@@ -152,6 +152,8 @@ namespace app.Controllers
                 .Include(t => t.Oferta.OpcoesAgendamento)
                 .Include(t => t.Ong)
                 .Include(t => t.Solicitacao)
+                .Include(t => t.Solicitacao.ItensSolicitacao)
+                .Include(t => t.Solicitacao.AgendamentosSolicitacao)
                 .FirstOrDefaultAsync(m => m.Id == id);
             
             if (transacao == null)

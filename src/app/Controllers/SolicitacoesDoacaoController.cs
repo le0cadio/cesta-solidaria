@@ -193,7 +193,10 @@ namespace app.Controllers
         [Authorize(Roles = "ONG")]
         public async Task<IActionResult> GerenciarSolicitacoes()
         {
+            var idOng = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
             var solicitacoes = await _context.SolicitacoesDoacao
+                .Where(s => s.IdUsuarioOng == idOng)
                 .Include(s => s.UsuarioOng)
                 .Include(s => s.ItensSolicitacao)
                 .Include(s => s.AgendamentosSolicitacao)

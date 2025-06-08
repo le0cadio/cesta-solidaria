@@ -13,6 +13,14 @@ namespace app.Enums
         AcucarDemerara,
         [Display(Name = "Açúcar mascavo")]
         AcucarMascavo,
+        [Display(Name = "Amendoim in natura")]
+        AmendoimInNatura,
+        [Display(Name = "Arroz branco")]
+        ArrozBranco,
+        [Display(Name = "Arroz integral")]
+        ArrozIntegral,
+        [Display(Name = "Arroz parboilizado")]
+        ArrozParboilizado,
         [Display(Name = "Aveia")]
         Aveia,
         [Display(Name = "Azeite de oliva")]
@@ -83,13 +91,5 @@ namespace app.Enums
         Pimenta,
         [Display(Name = "Sal")]
         Sal,
-        [Display(Name = "Amendoim in natura")]
-        AmendoimInNatura,
-        [Display(Name = "Arroz branco")]
-        ArrozBranco,
-        [Display(Name = "Arroz integral")]
-        ArrozIntegral,
-        [Display(Name = "Arroz parboilizado")]
-        ArrozParboilizado
     }
 }
