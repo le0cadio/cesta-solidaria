@@ -23,7 +23,7 @@ A facilidade de uso foi avaliada pelos usuários em uma escala de 1 a 5, sendo:
 |--------------|---------------|--------------------|-----------------------------------------------------------------|--------|-----|---|----------|
 | Usuário 1 (Doador) | Google Chrome | Smartphone Android | Todos os elementos se ajustaram corretamente ao tamanho da tela | Cadastro: 115seg<br>Login: 16seg | Sim | Cadastro: 4<br>Login: 5 | Considera que a forma de escolher a data no celular prejudicou a usabilidade |     
 | Usuário 2 (ONG)   | Google Chrome | Notebook Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | Cadastro: 62seg<br>Login: 6seg | Sim | Cadastro: 5<br>Login: 5 | - |     
-| Usuário 3 (Doador) | Microsoft edge | Desktop Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | Cadastro: 70seg<br>Login: 15seg | Sim | Cadastro: 5<br>Login : 5 | - | 
+| Usuário 3 (Doador) | Microsoft Edge | Desktop Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | Cadastro: 70seg<br>Login: 15seg | Sim | Cadastro: 5<br>Login : 5 | - | 
 | Usuário 4    |  |  |   |   |  |  |  | 
 | Usuário 5    |  |  |   |   |  |  |  | 
 
