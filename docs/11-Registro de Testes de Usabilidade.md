@@ -3,60 +3,65 @@
 O registro de testes de usabilidade é um documento ou planilha onde são coletadas e organizadas as informações sobre a experiência dos usuários ao interagir com um sistema. Ele inclui dados como tempo de execução de tarefas, taxa de sucesso, dificuldades encontradas, erros cometidos e _feedback_ dos usuários. Esse registro permite identificar padrões de uso, obstáculos/dificuldades encontrados na interface e oportunidades de melhoria, fornecendo _insights_ quantitativos e qualitativos para otimizar a experiência do usuário. Além disso, serve como base para análises, correções e futuras iterações do sistema, garantindo que ele atenda às necessidades do público-alvo de forma eficiente.
 
 ## Perfil dos usuários que participaram do teste
-- Usuário 1: 45 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 18 anos, nível superior incompleto, conhecimento avançado tecnologia
-- Usuário 1: 70 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 25 anos, nível superior completo, conhecimento avançado tecnologia
-- Usuário 2: 28 anos, nível superior completo, conhecimento avançado tecnologia
+- Usuário 1: 32 anos, nível superior completo, conhecimento médio em tecnologia, representou o papel de Doador Pessoa Física nos testes
+- Usuário 2: 18 anos, nível superior incompleto, conhecimento médio em tecnologia, representou o papel de ONG nos testes
+- Usuário 3: 
+- Usuário 4: 
+- Usuário 5: 
 
-## Exemplo de tabela de registro dos testes de usabilidade  
+A facilidade de uso foi avaliada pelos usuários em uma escala de 1 a 5, sendo:
+* 1 - Muito difícil (não consegui concluir a tarefa)
+* 2 - Difícil (conseguir concluir, com muita dificuldade)
+* 3 - Mais ou menos (consegui concluir, com alguma dificuldade)
+* 4 - Fácil (consegui concluir, com quase nada de dificuldade)
+* 5 - Muito fácil (consegui concluir com nenhuma dificuldade)
 
-Para registrar os indicadores de cada cenário, é preciso manter a coerência com os critérios quantitativos e qualitativos que foram definidos no plano de testes de usabilidade.
+## Registro dos testes de usabilidade  
 
-**Cenário 1**: O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.         
-| **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1    |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2    |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3    |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4    |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5    |                    |                                 |                 |                        |                              |                     | 
+**Cenário 1**: O usuário deseja doar ou solicitar doação de alimentos. Para isso, ele deverá escolher o tipo de cadastro a realizar ("Doador Pessoa Física", "Doador Pessoa Jurídica" ou "ONG") se cadastrar e fazer o login na plataforma Cesta Solidária.         
+| **Usuário**   | **Navegador utilizado** | **Dispositivo utilizado** | **Aspectos de responsividade** | **Tempo Total (seg)** | **Tarefa foi concluída?** (Sim/Não) | **Avaliação da facilidade de uso** | **Feedback do Usuário** |
+|--------------|---------------|--------------------|-----------------------------------------------------------------|--------|-----|---|----------|
+| Usuário 1 (Doador) | Google Chrome | Smartphone Android | Todos os elementos se ajustaram corretamente ao tamanho da tela | Cadastro: 115seg<br>Login: 16seg | Sim | Cadastro: 4<br>Login: 5 | Considera que a forma de escolher a data no celular prejudicou a usabilidade |     
+| Usuário 2 (ONG)   | Google Chrome | Notebook Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | Cadastro: 62seg<br>Login: 6seg | Sim | Cadastro: 5<br>Login: 5 | - |     
+| Usuário 3    |  |  |   |   |  |  |  | 
+| Usuário 4    |  |  |   |   |  |  |  | 
+| Usuário 5    |  |  |   |   |  |  |  | 
 
-**Cenário 2**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+**Cenário 2**: O usuário deseja oferecer (caso seja um doador) ou solicitar (caso seja uma ONG) uma ou mais doações de alimentos. Para isso, ele deverá escolher o tipo de doação (Cesta Completa ou Itens Avulsos) e preencher as informações solicitadas.         
+| **Usuário**   | **Navegador utilizado** | **Dispositivo utilizado** | **Aspectos de responsividade** | **Tempo Total (seg)** | **Tarefa foi concluída?** (Sim/Não) | **Avaliação da facilidade de uso** | **Feedback do Usuário** |
+|--------------|---------------|--------------------|-----------------------------------------------------------------|--------|-----|---|----------|
+| Usuário 1 (Doador) | Google Chrome | Smartphone Android | Todos os elementos se ajustaram corretamente ao tamanho da tela | Cestas: 39.8seg <br>Itens: 72seg | Sim | Cestas: 5<br>Itens: 4 | As opções de arroz na lista de itens não seguem a ordem alfabética e isso dificuldade encontrar |     
+| Usuário 2 (ONG)   | Google Chrome | Notebook Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | Cestas: 18seg<br>Itens: 15seg | Sim | Cestas: 5<br>Itens: 5 | - |     
+| Usuário 3    |  |  |   |   |  |  |  | 
+| Usuário 4    |  |  |   |   |  |  |  | 
+| Usuário 5    |  |  |   |   |  |  |  | 
 
-**Cenário 3**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+**Cenário 3**: O usuário deseja gerenciar uma oferta (caso seja um doador) ou uma solicitação (caso seja uma ONG) que cadastrou. Para isso, ele deverá acessar a tela de gerenciamento de doações e selecionar as opções de ver detalhes, editar e/ou cancelar.         
+| **Usuário**   | **Navegador utilizado** | **Dispositivo utilizado** | **Aspectos de responsividade** | **Tempo Total (seg)** | **Tarefa foi concluída?** (Sim/Não) | **Avaliação da facilidade de uso** | **Feedback do Usuário** |
+|--------------|---------------|--------------------|-----------------------------------------------------------------|--------|-----|---|----------|
+| Usuário 1 (Doador) | Google Chrome | Smartphone Android | Não há espaçamento entre os botões "Voltar" e "Confirmar Cancelamento"  | 59.8seg | Sim | 5 | Não percebeu que haviam abas na lista de ofertas cadaastradas |     
+| Usuário 2 (ONG)   | Google Chrome | Notebook Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | 33seg | Sim | 5 | - |     
+| Usuário 3    |  |  |   |   |  |  |  | 
+| Usuário 4    |  |  |   |   |  |  |  | 
+| Usuário 5    |  |  |   |   |  |  |  | 
 
-**Cenário 4**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+**Cenário 4**: O usuário deseja agendar a entrega ou retirada de uma doação. Para isso, ele deverá acessar a seção de ofertas ou solicitações disponíveis, escolher uma doação, aceitá-la e escolher um dos horários disponíveis para agendamento.         
+| **Usuário**   | **Navegador utilizado** | **Dispositivo utilizado** | **Aspectos de responsividade** | **Tempo Total (seg)** | **Tarefa foi concluída?** (Sim/Não) | **Avaliação da facilidade de uso** | **Feedback do Usuário** |
+|--------------|---------------|--------------------|-----------------------------------------------------------------|--------|-----|---|----------|
+| Usuário 1 (Doador)  | Google Chrome | Smartphone Android | Todos os elementos se ajustaram corretamente ao tamanho da tela  | 41seg | Sim | 5 | - |     
+| Usuário 2 (ONG)  | Google Chrome | Notebook Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | 17seg | Sim | 5 | - |     
+| Usuário 3    |  |  |   |   |  |  |  | 
+| Usuário 4    |  |  |   |   |  |  |  | 
+| Usuário 5    |  |  |   |   |  |  |  | 
 
-**Cenário 5**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+**Cenário 5**: O usuário deseja gerenciar um agendamento. Para isso, ele deverá acessar a seção de gerenciamento de agendamentos, escolher um agendamento para gerenciar, e reagendar, cancelar e/ou marcar como concluído.          
+| **Usuário**   | **Navegador utilizado** | **Dispositivo utilizado** | **Aspectos de responsividade** | **Tempo Total (seg)** | **Tarefa foi concluída?** (Sim/Não) | **Avaliação da facilidade de uso** | **Feedback do Usuário** |
+|--------------|---------------|--------------------|-----------------------------------------------------------------|--------|-----|---|----------|
+| Usuário 1 (Doador)  | Google Chrome | Smartphone Android | A tabela não está responsiva e excedeu limites da página  | 61seg | Não | 1 | As opções para reagendamento não foram exibidas e não foi possível concluir o reagendamento. |     
+| Usuário 2 (ONG)  | Google Chrome | Notebook Windows | Todos os elementos se ajustaram corretamente ao tamanho da tela | 18seg | Sim | 5 | - |     
+| Usuário 3    |  |  |   |   |  |  |  | 
+| Usuário 4    |  |  |   |   |  |  |  | 
+| Usuário 5    |  |  |   |   |  |  |  | 
 
 ## Relatório dos testes de usabilidade 
 
