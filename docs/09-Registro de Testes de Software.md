@@ -300,10 +300,12 @@ https://github.com/user-attachments/assets/a6504cb5-2ac1-4821-8807-b4646d1a59d0
 
 ## Relatório de testes de software
 
-Apresente e discuta detalhadamente os resultados obtidos nos testes realizados, destacando tanto os pontos fortes quanto as fragilidades identificadas na solução. Explique como os aspectos positivos contribuem para o desempenho e a usabilidade do sistema, e como os pontos fracos impactam sua eficácia.
+Fizemos os testes com base no nosso plano de testes e nas funcionalidades da aplicação desenvolvida para conectar doadores e ONGs. O foco foi validar o que já estava funcionando, identificar problemas e ajustar o que fosse necessário para garantir uma boa experiência de uso.
 
-Descreva as principais falhas detectadas durante os testes, fornecendo exemplos concretos e evidências que sustentem essas observações. Explicite os impactos dessas falhas na experiência do usuário, na funcionalidade do sistema e nos objetivos do projeto.
+Durante os testes, conseguimos executar normalmente os cadastros, login, criação de ofertas e solicitações, além do agendamento e cancelamento de doações. Tudo ocorreu dentro do esperado nessas funcionalidades.
 
-Com base nessas análises, detalhe as estratégias que o grupo pretende adotar para corrigir as deficiências e aprimorar a solução nas próximas iterações. Inclua ações específicas, como ajustes no código, modificações na interface, otimizações de desempenho ou melhorias na acessibilidade e usabilidade.
+Um problema que tínhamos identificado antes, onde a ONG conseguia acessar e editar solicitações que não eram dela, já foi corrigido. Agora, cada ONG só consegue visualizar e modificar suas próprias solicitações, o que garante mais segurança e privacidade.
 
-Por fim, apresente e/ou proponha as melhorias a partir dos testes realizados, destacando os ganhos obtidos e como essas alterações contribuem para a evolução do projeto.
+Além disso, também resolvemos os erros de usabilidade que tinham surgido, como botões desalinhados, textos confusos e dificuldade de navegação em algumas páginas. Depois dos ajustes, a interface ficou mais clara e intuitiva, facilitando o uso tanto para doadores quanto para ONGs.
+
+No geral, os testes mostraram que a aplicação está funcionando bem e pronta para ser usada. Ainda podemos seguir com melhorias pontuais, mas as principais falhas já foram tratadas.

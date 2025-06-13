@@ -65,28 +65,43 @@ A facilidade de uso foi avaliada pelos usuários em uma escala de 1 a 5, sendo:
 
 ## Relatório dos testes de usabilidade 
 
-O relatório de testes de usabilidade deve ser um documento claro e estruturado, contendo análises dos testes realizados, identificação de problemas, propostas de correção, melhorias e sugestões para a evolução do sistema. 
-Ele servirá como base para refinamentos no sistema e futuras iterações de testes.
-Deve incluir: 
-- Taxa de sucesso por cenário
-- Tempo médio para completar cada cenário
-- Número médio de erros cometidos por tarefa
-- Taxa de abandono (usuários que não conseguiram concluir a tarefa do cenário)
-- Feedback qualitativo
-  
-A partir disso, organize os resultados e identifique padrões:
-- Principais dificuldades enfrentadas pelos usuários.
-- Quais tarefas foram concluídas sem problemas e quais apresentaram falhas.
-- Sugestões de melhorias para interface, navegação e acessibilidade.
+Este relatório apresenta uma análise consolidada dos testes de usabilidade realizados com 5 usuários, que representaram os perfis de "Doador Pessoa Física" e "ONG". O objetivo foi avaliar a facilidade de uso, identificar problemas de interface e navegação, e coletar feedbacks para a otimização e evolução da plataforma.
 
-Dica: Agrupe problemas em níveis de prioridade:
-- Crítico: Impede o uso do sistema.
-- Moderado: Dificulta a experiência, mas não impede o uso.
-- Leve: Pode ser melhorado, mas não compromete a usabilidade.
+Os testes foram estruturados em 5 cenários que cobrem o fluxo principal do sistema, desde o cadastro até o gerenciamento de doações e agendamentos.
 
-Apresente propostas de ações para corrigir os problemas críticos e recorrentes identificados e proponha melhorias incrementais para otimizar a experiência do usuário.
+### Análise Quantitativa
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Registro de Testes de Usabilidade”.
+| Cenário | Tarefa | Taxa de Sucesso | Taxa de Abandono | Tempo Médio de Conclusão* |
+| :--- | :--- | :---: | :---: | :---: |
+| **1** | Cadastro e Login | 100% | 0% | 89,6 seg |
+| **2** | Oferecer ou Solicitar Doação | 100% | 0% | 87,2 seg |
+| **3** | Gerenciar Oferta ou Solicitação | 100% | 0% | 45,6 seg |
+| **4** | Agendar Entrega ou Retirada | 100% | 0% | 29,0 seg |
+| **5** | Gerenciar Agendamento | 80% | 20% | 36,0 seg |
 
-> **Links Úteis**:
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+_*O tempo médio para o Cenário 5 considera apenas os usuários que concluíram a tarefa._
+
+**Padrões Identificados**
+
+A análise dos feedbacks e das dificuldades observadas revelou padrões claros, que foram agrupados por área de impacto na experiência do usuário.
+
+**Principais Dificuldades Enfrentadas**
+
+Fluxo de Reagendamento Quebrado: A dificuldade mais grave e recorrente foi a impossibilidade de reagendar uma doação. Usuários de diferentes perfis e dispositivos (Doador e ONG, Desktop e Mobile) relataram que as opções de horário não eram exibidas, impedindo a conclusão da tarefa. Este problema foi o único que levou um usuário a abandonar completamente a tarefa (Cenário 5).
+
+**Problemas de Exibição e Integridade de Dados:**
+
+Visualização de Dados de Terceiros: Foi identificado um problema de segurança crítico onde um usuário (ONG) visualizou solicitações de outras ONGs em sua própria tela de gerenciamento (Cenário 3).
+Reset de Informações: Ao editar uma doação, o sistema zerava os campos de data e hora, forçando o usuário a preenchê-los novamente, o que prejudica a usabilidade (Cenário 3).
+Falhas de Responsividade e Interface (UI):
+
+Tabela Não Responsiva: No Cenário 5, a tabela de gerenciamento de agendamentos não se ajustou à tela do smartphone, impossibilitando a visualização e interação completas.
+Componentes Pouco Intuitivos: A usabilidade do seletor de data no celular foi criticada (Cenário 1) e um usuário não percebeu a existência de abas na tela de gerenciamento (Cenário 3), indicando uma falha de design (discoverability).
+Falta de Espaçamento: Em telas móveis, a ausência de espaçamento entre botões ("Voltar" e "Confirmar Cancelamento") prejudica a interação (Cenário 3).
+Questões de Navegação e Usabilidade:
+
+Botões Não Funcionais: O botão "Remover" nas opções de agendamento não funcionou para um usuário (Cenário 2).
+Redirecionamento Inesperado: Após concluir uma solicitação, o botão "Voltar" levou o usuário a uma página diferente da esperada (Cenário 2).
+Tarefas Concluídas com Sucesso
+O cadastro de usuários (Doador e ONG) e o login foram realizados com sucesso por todos, sendo considerados rápidos e fáceis pela maioria.
+O fluxo inicial de oferecer/solicitar doações e de realizar o primeiro agendamento (Cenários 2 e 4) foi concluído sem grandes impedimentos, embora com alguns pontos de atrito mencionados acima.
