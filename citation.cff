@@ -1,29 +1,21 @@
 message: Please cite this software using these metadata.
-title:
+title: Cesta Solidária
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
+  - family-names: Moreira Leocadio
+    given-names: Guilherme
+  - family-names: Costa Oliveira
+    given-names: Harrison
+  - family-names: Borges
+    given-names: Isabela
+  - family-names: Rossi Broch
+    given-names: Michelle
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: Ribeiro da Mota
+    given-names: Rosilane 
 keywords:
-  - 
-  - 
-repository-code: 
+  - doações
+  - alimentos
+repository-code: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e2-proj-int-t1-cesta-solidaria
 version: 1.0.0
-date-released: 2023-10-31
+date-released: 2025-06-08
