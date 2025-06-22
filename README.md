@@ -1,10 +1,10 @@
 # CESTA SOLIDÁRIA
 
-`Análise e desenvolvimento de sistemas`
+`Análise e Desenvolvimento de Sistemas`
 
 `Eixo 2 - Projeto: Desenvolvimento de uma Aplicação Interativa `
 
-`Segundo`
+`01/2025`
 
 O projeto Cesta Solidária é uma plataforma web que conecta doadores de cestas básicas e alimentos não perecíveis a ONGs e instituições beneficentes, facilitando a redistribuição para famílias em situação de insegurança alimentar. A solução otimiza a logística de doação, permitindo que empresas, mercados, restaurantes e pessoas físicas cadastrem doações, enquanto instituições podem visualizar, reservar e coordenar a retirada dos alimentos. Com funcionalidades como notificações automáticas, rastreamento de doações e geração de relatórios de impacto, a plataforma busca reduzir o desperdício e combater a fome, alinhando-se aos Objetivos de Desenvolvimento Sustentável
 
@@ -21,7 +21,17 @@ O projeto Cesta Solidária é uma plataforma web que conecta doadores de cestas 
 
 ## Instruções de utilização
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+### Link de acesso
+https://cestasolidaria-hvdkhqg4a4enghc3.brazilsouth-01.azurewebsites.net/
+
+### Credenciais de acesso 
+Usuário Doador 
+- E-mail: doador@exemplo.com 
+- Senha: acessodoador
+
+Usuário ONG
+- E-mail: ong@exemplo.com 
+- Senha: acessoong
 
 
 # Documentação
